@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{Server 1}}/api/updateConsultantPT"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Personality_Type\": {\r
+
+    \    \"iAgility_Personality_Type\": \"Nawab\"\r
+
+    \  }\r
+
+    }"
+order: 32000

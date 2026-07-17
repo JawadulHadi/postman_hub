@@ -1,0 +1,56 @@
+$kind: http-request
+description: Create a new hiring pipeline. Sets `{{pipelineId}}` via test script.
+url: "{{baseUrl}}pipelines"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "name": "Nova Hired Pipeline",
+        "type": "position",
+        "stages": [
+            {
+                "_id": "65b000000000000000000001",
+                "name": "Applied",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000008"
+            },
+            {
+                "_id": "65b000000000000000000002",
+                "name": "Feedback",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000001"
+            },
+            {
+                "_id": "65b000000000000000000003",
+                "name": "Interviewing",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000002"
+            },
+            {
+                "_id": "65b000000000000000000004",
+                "name": "Made Offer",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000004"
+            },
+            {
+                "_id": "65b000000000000000000005",
+                "name": "Disqualified",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000005"
+            },
+            {
+                "_id": "65b000000000000000000006",
+                "name": "Hired",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000006"
+            }
+        ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

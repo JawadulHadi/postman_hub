@@ -1,0 +1,1256 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}applicants"
+  method: POST
+  body:
+    type: formdata
+    content:
+      - type: text
+        key: jobId
+        value: "{{jobId}}"
+      - type: text
+        key: currentStageId
+        value: 65b000000000000000000001
+      - type: file
+        key: resume
+        src:
+          - postman-cloud:///1f17e709-37fc-4fe0-a3f5-06ddfb688460
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    :status: "201"
+    server: nginx/1.18.0 (Ubuntu)
+    date: Mon, 13 Jul 2026 04:09:43 GMT
+    Content-Type: application/json
+    content-security-policy: "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    cross-origin-opener-policy: same-origin
+    cross-origin-resource-policy: same-origin
+    origin-agent-cluster: ?1
+    referrer-policy: no-referrer
+    strict-transport-security: max-age=31536000; includeSubDomains
+    x-content-type-options: nosniff
+    x-dns-prefetch-control: off
+    x-download-options: noopen
+    x-frame-options: SAMEORIGIN
+    x-permitted-cross-domain-policies: none
+    x-xss-protection: "0"
+    x-ratelimit-limit: "1000"
+    x-ratelimit-remaining: "995"
+    x-ratelimit-reset: "1783916433"
+    x-request-id: 6711a115-eedf-468b-b4ec-091657f6d39b
+    vary: Origin, Accept-Encoding
+    access-control-allow-credentials: "true"
+    etag: W/"c0da-CmA1Ab7kCupvAzo8RrDb8iLvjm0"
+    content-encoding: br
+  body:
+    type: json
+    content: |-
+      {
+          "success": true,
+          "data": {
+              "isPublic": false,
+              "isArchived": false,
+              "status": "new",
+              "applicantId": "6a5464f493b9986550db1d26",
+              "firstName": "Jawad",
+              "lastName": "Ul-Hadi",
+              "email": "jawadulhadicc@gmail.com",
+              "headline": "Senior Backend Engineer \b Solution Architect \b AI Systems Integrator",
+              "summary": "Backend engineer and solutions architect with 7+ years of experience designing systems that are built to outlast the team that built them. Specialises in cloud-native, multi-tenant SaaS platforms where reliability, scalability, and developer ergonomics are non-negotiable. Brings together a deep NestJS/TypeScript foundation with hands-on expertise in AI integration (OpenAI GPT-4o), async job orchestration (BullMQ + Redis), real-time communication (WebSockets), and modern CI/CD pipelines, all shaped by a 360° architectural mindset that considers the database, the API consumer, the operations team, and the end user simultaneously.",
+              "location": "Islamabad, Pakistan",
+              "currentStageId": "65b000000000000000000001",
+              "currentStage": {
+                  "stageTypeId": "65a000000000000000000008",
+                  "name": "Applied",
+                  "icon": "pi pi-users"
+              },
+              "attachments": [
+                  {
+                      "attachmentId": "6a5464f493b9986550db1d27",
+                      "fileName": "resume-jawad-ul-hadi.docx",
+                      "type": "resume",
+                      "url": "https://storage.googleapis.com/iagility-apac/ats_1783915764054_resume-jawad-ul-hadi.docx?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=stroageaccesskey%40artful-talon-269415.iam.gserviceaccount.com%2F20260713%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260713T040924Z&X-Goog-Expires=518400&X-Goog-SignedHeaders=host&X-Goog-Signature=1e1b9392b11f0c95f8a22cbebae4ae38d96d5396bb4fdcb3a392d48abe6c13e0f10ae8bd2a1a0e72396d034daa08df150998be56b5f6025e6a7110e1b237a65b51d4720d5a34c8b9062fe94bb33faddb8ff020fe12ce840fcd4136ea14e285b900487864e5f95ec5a04288074afce0b8ccae9c21fa5b10cfbd107b76a4568c03ee288d5c450d93bb1d90b7eac66ebc5573b9f21c0d8f6e5b319f055f6406fa758f65741abbb453b4c67f931dda9fdf6b75ab8cab8ad5e13bb4d202b80a79cc871b0d14733042e2f920166cb80b748158759f2136afb5338f4240e45b08bab08461d15515028e2564e8ea3f14fbf33759d19b319b8f6b3dd8593761d9991f4218"
+                  }
+              ],
+              "skills": [
+                  "NestJS",
+                  "Node.js",
+                  "TypeScript",
+                  "Express.js",
+                  "REST APIs",
+                  "GraphQL",
+                  "WebSocket Gateways",
+                  "MongoDB",
+                  "Mongoose",
+                  "PostgreSQL",
+                  "MySQL",
+                  "Redis (caching)",
+                  "Redis (pub/sub)",
+                  "Redis (session)",
+                  "OpenAI GPT-4o",
+                  "Tool Use",
+                  "Function Calling",
+                  "Streaming Completions",
+                  "RAG Pipelines",
+                  "Prompt Engineering",
+                  "GCP GCS",
+                  "GCP Cloud Run",
+                  "AWS Lambda",
+                  "AWS API Gateway",
+                  "AWS S3",
+                  "Docker",
+                  "GitHub Actions CI/CD",
+                  "BullMQ",
+                  "Redis Queues",
+                  "Event-driven Architecture",
+                  "Background Job Pipelines",
+                  "Multi-tenant SaaS",
+                  "Domain-driven Design",
+                  "SOLID Principles",
+                  "Microservices",
+                  "Serverless",
+                  "Agile / Scrum",
+                  "Code Review",
+                  "Technical Documentation",
+                  "Team Mentoring",
+                  "GCP",
+                  "Redis",
+                  "WebSockets",
+                  "GitHub Actions",
+                  "RAG",
+                  "Socket.IO",
+                  "AWS",
+                  "API Gateway",
+                  "Python",
+                  "JWT",
+                  "OAuth",
+                  "Agile"
+              ],
+              "linkedinUrl": "linkedin.com/in/jawad-ul-hadi",
+              "totalworkHistoryYears": 8.5,
+              "languages": [
+                  "English (Professional Working Proficiency)",
+                  "Urdu (Native)"
+              ],
+              "tags": [],
+              "isAvailableForHire": true,
+              "matchScore": 56,
+              "aiScores": {
+                  "overall": 56,
+                  "skills": 15,
+                  "experience": 100,
+                  "details": {
+                      "educationScore": 100,
+                      "locationScore": 75,
+                      "matchingSkills": [
+                          "rest apis",
+                          "microservices"
+                      ],
+                      "missingSkills": [],
+                      "missingRequired": [],
+                      "weights": {
+                          "skills": 0.5,
+                          "experience": 0.3,
+                          "education": 0.15,
+                          "location": 0.05
+                      },
+                      "verdict": "fair"
+                  },
+                  "scoringVerdict": {
+                      "educationScore": 100,
+                      "locationScore": 75,
+                      "matchingSkills": [
+                          "rest apis",
+                          "microservices"
+                      ],
+                      "missingSkills": [],
+                      "missingRequired": [],
+                      "weights": {
+                          "skills": 0.5,
+                          "experience": 0.3,
+                          "education": 0.15,
+                          "location": 0.05
+                      },
+                      "verdict": "fair"
+                  },
+                  "_id": "6a5464f493b9986550db1d28",
+                  "matchEvaluationsByJob": {
+                      "6a5457ae93b9986550db1525": {
+                          "jobId": "6a5457ae93b9986550db1525",
+                          "aiFitScore": 56,
+                          "confidenceLevel": "High",
+                          "confidenceReason": "Both the candidate's profile and the job description provide a detailed and clear set of requirements and qualifications for an accurate assessment.",
+                          "pillars": [
+                              {
+                                  "name": "Core Backend Development",
+                                  "earnedScore": 15,
+                                  "maxScore": 25,
+                                  "jdRequirement": "The role requires expertise in at least one of Python/Java/Go/Node.js for designing and developing scalable REST APIs.",
+                                  "candidateBasis": "Jawad demonstrates strong proficiency in Node.js, TypeScript, NestJS, Express.js, and Python, alongside extensive experience with REST APIs. The lack of Java/Go limits the breadth but Node.js/Python cover key requirements."
+                              },
+                              {
+                                  "name": "System Architecture & Scalability",
+                                  "earnedScore": 25,
+                                  "maxScore": 35,
+                                  "jdRequirement": "A Senior Engineer must be able to architect and implement microservices, event-driven systems, and optimize data models for performance and scalability.",
+                                  "candidateBasis": "Jawad brings expertise in Microservices, Serverless, Event-driven Architecture, Multi-tenant SaaS, Domain-driven Design, and async job orchestration, reflecting a strong architectural mindset."
+                              },
+                              {
+                                  "name": "Cloud & DevOps",
+                                  "earnedScore": 10,
+                                  "maxScore": 25,
+                                  "jdRequirement": "The role demands experience with cloud platforms (AWS/GCP/Azure) and containerization tools like Docker/Kubernetes for building and deploying robust systems.",
+                                  "candidateBasis": "Jawad has hands-on experience with Docker, GCP (Cloud Run, GCS), AWS (Lambda, API Gateway, S3), and GitHub Actions CI/CD; however, explicit experience with Kubernetes, a key requirement, is not listed."
+                              },
+                              {
+                                  "name": "Technical Leadership & Best Practices",
+                                  "earnedScore": 6,
+                                  "maxScore": 15,
+                                  "jdRequirement": "Senior candidates are expected to lead technical discussions, mentor junior developers, and enforce best practices in coding, security, and reliability.",
+                                  "candidateBasis": "Jawad's background includes Team Mentoring, Code Review, Technical Documentation, Agile/Scrum, and adherence to SOLID Principles, indicating a good grasp of leadership and best practices for a senior role."
+                              }
+                          ],
+                          "finalVerdict": "Partial Match: Jawad Ul-Hadi demonstrates strong foundational backend development and architectural skills for a Senior Software Engineer (Backend) role. The lack of explicit Kubernetes experience is a notable gap, suggesting further evaluation or consideration for roles with less emphasis on that specific technology.",
+                          "narrativeText": "AI Fit Score: 56%\nComparing: Jawad Ul-Hadi ↔️ Senior Software Engineer (Backend)\nConfidence Level: High (Both the candidate's profile and the job description provide a detailed and clear set of requirements and qualifications for an accurate assessment.)\n\nBreakdown of Match Evaluation:\n(The criteria below have been dynamically extracted from the specific requirements of the Job Description)\n\n📌 Pillar 1: Core Backend Development — 15/25\nWhat the Job Requires: The role requires expertise in at least one of Python/Java/Go/Node.js for designing and developing scalable REST APIs.\nCandidate Alignment & Basis: Jawad demonstrates strong proficiency in Node.js, TypeScript, NestJS, Express.js, and Python, alongside extensive experience with REST APIs. The lack of Java/Go limits the breadth but Node.js/Python cover key requirements.\n\n📌 Pillar 2: System Architecture & Scalability — 25/35\nWhat the Job Requires: A Senior Engineer must be able to architect and implement microservices, event-driven systems, and optimize data models for performance and scalability.\nCandidate Alignment & Basis: Jawad brings expertise in Microservices, Serverless, Event-driven Architecture, Multi-tenant SaaS, Domain-driven Design, and async job orchestration, reflecting a strong architectural mindset.\n\n📌 Pillar 3: Cloud & DevOps — 10/25\nWhat the Job Requires: The role demands experience with cloud platforms (AWS/GCP/Azure) and containerization tools like Docker/Kubernetes for building and deploying robust systems.\nCandidate Alignment & Basis: Jawad has hands-on experience with Docker, GCP (Cloud Run, GCS), AWS (Lambda, API Gateway, S3), and GitHub Actions CI/CD; however, explicit experience with Kubernetes, a key requirement, is not listed.\n\n📌 Pillar 4: Technical Leadership & Best Practices — 6/15\nWhat the Job Requires: Senior candidates are expected to lead technical discussions, mentor junior developers, and enforce best practices in coding, security, and reliability.\nCandidate Alignment & Basis: Jawad's background includes Team Mentoring, Code Review, Technical Documentation, Agile/Scrum, and adherence to SOLID Principles, indicating a good grasp of leadership and best practices for a senior role.\n\n⚖️ Final Verdict\nPartial Match: Jawad Ul-Hadi demonstrates strong foundational backend development and architectural skills for a Senior Software Engineer (Backend) role. The lack of explicit Kubernetes experience is a notable gap, suggesting further evaluation or consideration for roles with less emphasis on that specific technology.",
+                          "generatedAt": "2026-07-13T04:09:41.301Z"
+                      }
+                  },
+                  "createdAt": "2026-07-13T04:09:24.642Z",
+                  "updatedAt": "2026-07-13T04:09:41.305Z"
+              },
+              "parsingConfidence": 0.9500000000000001,
+              "parsingMethod": "ai",
+              "source": "recruiter",
+              "sourceType": "recruiter_upload",
+              "lastActivityAt": "2026-07-13T04:09:24.630Z",
+              "education": [
+                  {
+                      "institution": "Government College University, Faisalabad",
+                      "fieldOfStudy": "Computer Science",
+                      "summary": "B.Sc.",
+                      "startDate": "2014",
+                      "endDate": "2017"
+                  }
+              ],
+              "workHistory": [
+                  {
+                      "company": "MicroAgility Services (Pvt) Ltd.",
+                      "title": "Senior Backend Engineer & Solution Architect",
+                      "summary": "Own the full backend architecture of a cloud-native, multi-tenant recruitment platform serving Asia-Pacific markets, from schema design and API contracts through to GCP deployment and post-release monitoring, operating as the sole backend decision-maker on the product. Integrated a conversational AI assistant powered by OpenAI GPT-4o with tool-use capabilities into the core hiring workflow, enabling natural-language resume analysis, intelligent job description generation, and AI-driven candidate shortlisting without leaving the recruiter's interface. Reconstructed a fragmented AI layer into a single, unified service with dual-mode operation (streaming and non-streaming), consolidating duplicated modules and reducing AI-related code surface by ~60% while establishing a clear extension path for future model integrations. Designed async document processing pipelines using BullMQ and Redis, decoupling heavy operations (PDF/DOCX ingestion, AI inference, email delivery) from synchronous API responses to keep p95 latencies under control at scale. Shipped a real-time WebSocket gateway for streaming AI responses and live event broadcasting, enabling a native chat-like experience within the platform without polling or refresh cycles. Took over CI/CD responsibility after team departure, audited and hardened the pipeline by migrating all secrets from committed config files into GitHub Secrets, and established a safe, branch-based deployment flow from development through production. Delivered internal knowledge sessions on production AI engineering: covering retrieval-augmented generation (RAG), multi-agent design, context budgeting, memory strategies, and guardrails, translating theory into team-applicable patterns on live codebases. Produced executive-level advisory reports evaluating AI tooling options for non-engineering teams, enabling management to make confident, data-backed adoption decisions. Designed and shipped a full conversational AI assistant embedded into a live recruitment workflow with tool-calling for structured resume parsing, JD drafting, and candidate evaluation. Implemented dual-mode architecture (streaming for chat UX, non-streaming for batch) within a single unified service. Architected a multi-stage async pipeline to ingest unstructured resumes (PDF, DOCX), extract structured data via AI, and update candidate records, all fully decoupled from the synchronous API layer using BullMQ job queues and Redis-backed state management. Sole backend architect on a production SaaS platform for Asia-Pacific markets designed the full multi-tenant data isolation model, role-based access control system, real-time event gateway, and a branch-based CI/CD pipeline that ships safely to GCP without a dedicated DevOps team.",
+                      "startDate": "Jan 2024",
+                      "endDate": "",
+                      "currentWork": true,
+                      "location": "Islamabad, Pakistan",
+                      "achievements": [
+                          "Own the full backend architecture of a cloud-native, multi-tenant recruitment platform serving Asia-Pacific markets, from schema design and API contracts through to GCP deployment and post-release monitoring, operating as the sole backend decision-maker on the product.",
+                          "Integrated a conversational AI assistant powered by OpenAI GPT-4o with tool-use capabilities into the core hiring workflow, enabling natural-language resume analysis, intelligent job description generation, and AI-driven candidate shortlisting without leaving the recruiter's interface.",
+                          "Reconstructed a fragmented AI layer into a single, unified service with dual-mode operation (streaming and non-streaming), consolidating duplicated modules and reducing AI-related code surface by ~60% while establishing a clear extension path for future model integrations.",
+                          "Designed async document processing pipelines using BullMQ and Redis, decoupling heavy operations (PDF/DOCX ingestion, AI inference, email delivery) from synchronous API responses to keep p95 latencies under control at scale.",
+                          "Shipped a real-time WebSocket gateway for streaming AI responses and live event broadcasting, enabling a native chat-like experience within the platform without polling or refresh cycles.",
+                          "Took over CI/CD responsibility after team departure, audited and hardened the pipeline by migrating all secrets from committed config files into GitHub Secrets, and established a safe, branch-based deployment flow from development through production.",
+                          "Delivered internal knowledge sessions on production AI engineering: covering retrieval-augmented generation (RAG), multi-agent design, context budgeting, memory strategies, and guardrails, translating theory into team-applicable patterns on live codebases.",
+                          "Produced executive-level advisory reports evaluating AI tooling options for non-engineering teams, enabling management to make confident, data-backed adoption decisions.",
+                          "Designed and shipped a full conversational AI assistant embedded into a live recruitment workflow with tool-calling for structured resume parsing, JD drafting, and candidate evaluation. Implemented dual-mode architecture (streaming for chat UX, non-streaming for batch) within a single unified service.",
+                          "Architected a multi-stage async pipeline to ingest unstructured resumes (PDF, DOCX), extract structured data via AI, and update candidate records, all fully decoupled from the synchronous API layer using BullMQ job queues and Redis-backed state management.",
+                          "Sole backend architect on a production SaaS platform for Asia-Pacific markets designed the full multi-tenant data isolation model, role-based access control system, real-time event gateway, and a branch-based CI/CD pipeline that ships safely to GCP without a dedicated DevOps team."
+                      ],
+                      "skillsUsed": [
+                          "GCP",
+                          "OpenAI GPT-4o",
+                          "BullMQ",
+                          "Redis",
+                          "WebSockets",
+                          "NestJS",
+                          "Node.js",
+                          "TypeScript",
+                          "GitHub Actions",
+                          "RAG",
+                          "MongoDB"
+                      ]
+                  },
+                  {
+                      "company": "MicroAgility Services (Pvt) Ltd.",
+                      "title": "Backend Software Engineer",
+                      "summary": "Contributed backend engineering to a multi-country HR and payroll platform serving clients across the Asia-Pacific region, designing NestJS/TypeScript APIs that handled jurisdiction-specific payroll rules, bulk employee operations, and compliance reporting workflows. Built real-time collaboration and notification features using Socket.IO for a live project management platform, enabling instant sprint updates, task assignments, and cross-team event broadcasting without page refresh. Designed and optimised multi-tenant MongoDB schemas and PostgreSQL databases for high-throughput workloads, applying compound indexing strategies, aggregation pipeline optimisation, and query plan analysis to reduce response times consistently. Executed production database and server migrations with zero downtime across multiple environments, maintaining full data integrity and service continuity throughout transitions. Containerised and deployed services to AWS and GCP using Docker, standardising deployment artefacts and enabling reproducible environments across development, staging, and production.",
+                      "startDate": "Mar 2022",
+                      "endDate": "Jan 2024",
+                      "currentWork": false,
+                      "location": "Islamabad, Pakistan",
+                      "achievements": [
+                          "Contributed backend engineering to a multi-country HR and payroll platform serving clients across the Asia-Pacific region, designing NestJS/TypeScript APIs that handled jurisdiction-specific payroll rules, bulk employee operations, and compliance reporting workflows.",
+                          "Built real-time collaboration and notification features using Socket.IO for a live project management platform, enabling instant sprint updates, task assignments, and cross-team event broadcasting without page refresh.",
+                          "Designed and optimised multi-tenant MongoDB schemas and PostgreSQL databases for high-throughput workloads, applying compound indexing strategies, aggregation pipeline optimisation, and query plan analysis to reduce response times consistently.",
+                          "Executed production database and server migrations with zero downtime across multiple environments, maintaining full data integrity and service continuity throughout transitions.",
+                          "Containerised and deployed services to AWS and GCP using Docker, standardising deployment artefacts and enabling reproducible environments across development, staging, and production."
+                      ],
+                      "skillsUsed": [
+                          "NestJS",
+                          "TypeScript",
+                          "Socket.IO",
+                          "MongoDB",
+                          "PostgreSQL",
+                          "AWS",
+                          "GCP",
+                          "Docker"
+                      ]
+                  },
+                  {
+                      "company": "Market Icon",
+                      "title": "Software Developer",
+                      "summary": "Designed and delivered a serverless backend architecture on AWS Lambda and API Gateway with MongoDB, removing fixed infrastructure overhead entirely and enabling auto-scaling for a client SaaS product that experienced unpredictable traffic spikes. Built secure, well-documented REST APIs with JWT and OAuth authentication using Node.js, Express.js, and Python serving as the API layer across multiple concurrent client delivery projects. Operated across the full backend lifecycle on each engagement: database schema design, query optimisation, API development, deployment configuration, and post-launch monitoring without a dedicated DevOps resource. Collaborated directly with frontend developers and product managers in tight Agile sprints to ship full features end-to-end, iterating rapidly on feedback without sacrificing production stability. Replaced a fixed-cost backend infrastructure with a fully serverless architecture for a client's SaaS, reducing hosting costs significantly while adding automatic scaling. Covered schema design, Lambda function development, API Gateway configuration, and authentication end-to-end.",
+                      "startDate": "Jan 2018",
+                      "endDate": "Mar 2022",
+                      "currentWork": false,
+                      "location": "Rawalpindi, Pakistan",
+                      "achievements": [
+                          "Designed and delivered a serverless backend architecture on AWS Lambda and API Gateway with MongoDB, removing fixed infrastructure overhead entirely and enabling auto-scaling for a client SaaS product that experienced unpredictable traffic spikes.",
+                          "Built secure, well-documented REST APIs with JWT and OAuth authentication using Node.js, Express.js, and Python serving as the API layer across multiple concurrent client delivery projects.",
+                          "Operated across the full backend lifecycle on each engagement: database schema design, query optimisation, API development, deployment configuration, and post-launch monitoring without a dedicated DevOps resource.",
+                          "Collaborated directly with frontend developers and product managers in tight Agile sprints to ship full features end-to-end, iterating rapidly on feedback without sacrificing production stability.",
+                          "Replaced a fixed-cost backend infrastructure with a fully serverless architecture for a client's SaaS, reducing hosting costs significantly while adding automatic scaling. Covered schema design, Lambda function development, API Gateway configuration, and authentication end-to-end."
+                      ],
+                      "skillsUsed": [
+                          "AWS Lambda",
+                          "API Gateway",
+                          "MongoDB",
+                          "Node.js",
+                          "Express.js",
+                          "Python",
+                          "JWT",
+                          "OAuth",
+                          "Agile"
+                      ]
+                  }
+              ],
+              "organizationId": "6a501f7231e80ceca0b3d373",
+              "organization": {
+                  "orgId": "6a501f7231e80ceca0b3d373",
+                  "name": "Aero The Nexxus.Inc",
+                  "slug": "aero-nexus-inc",
+                  "email": "novanexus414@gmail.com",
+                  "type": "parent",
+                  "isActive": true,
+                  "timeZone": null,
+                  "businessAddresses": [
+                      {
+                          "address": "123 Main Street, USA",
+                          "isHeadOffice": true
+                      }
+                  ]
+              },
+              "thread": [],
+              "job": {
+                  "jobId": "6a5457ae93b9986550db1525",
+                  "publicSlug": "6a5457-senior-software-engineer-backend",
+                  "title": "Senior Software Engineer (Backend)",
+                  "description": "We are looking for a Senior Backend Engineer to design, build, and scale robust backend systems and APIs that power our core products and services.\n\nKey Responsibilities:\n- Design and develop scalable, high-performance backend services and APIs.\n- Architect and implement microservices and event-driven systems.\n- Optimize database queries and data models for performance and scalability.\n- Collaborate with frontend teams to integrate APIs and ensure seamless user experiences.\n- Write clean, maintainable, and well-tested code following best practices.\n- Lead technical design discussions and mentor junior developers.\n- Implement security best practices and ensure data protection across services.\n- Troubleshoot production issues and contribute to system reliability and observability.\n\nRequirements:\n- 5+ years of experience in backend software development.\n- Strong proficiency in at least one backend language (Python, Java, Go, Node.js).\n- Experience with web frameworks (Django, Spring Boot, Express, or similar).\n- Deep understanding of relational and NoSQL databases (PostgreSQL, MongoDB, Redis).\n- Experience designing and building RESTful APIs and microservices.\n- Familiarity with message queues and event streaming (Kafka, RabbitMQ).\n- Knowledge of cloud platforms (AWS, GCP, Azure) and containerization.\n- Strong understanding of software design patterns and system architecture.\n\nNice to Have:\n- Experience with GraphQL and gRPC.\n- Background in performance optimization and distributed systems.\n- Experience with Kubernetes and service mesh technologies.\n- Contributions to open-source projects.\n\nWhat We Offer:\n- Competitive salary and performance bonus.\n- Flexible hybrid work arrangement.\n- Health insurance and wellness benefits.\n- Learning and conference budget.\n- Opportunity to work on high-traffic, mission-critical systems.",
+                  "organizationId": "6a501f7231e80ceca0b3d373",
+                  "internalId": "AI-2026-005",
+                  "isRemote": false,
+                  "remoteType": "",
+                  "workMode": "hybrid",
+                  "positionType": "full_time",
+                  "type": "position",
+                  "experienceLevel": "mid_level",
+                  "educationLevel": "professional",
+                  "salaryMin": 200000,
+                  "salaryMax": 400000,
+                  "salaryRate": "MONTHLY",
+                  "salaryCurrency": "PKR",
+                  "tags": [
+                      "Backend",
+                      "Python",
+                      "Microservices",
+                      "AWS",
+                      "PostgreSQL",
+                      "Kafka"
+                  ],
+                  "requiredSkills": [
+                      "Python/Java/Go/Node.js",
+                      "REST APIs",
+                      "PostgreSQL/MongoDB",
+                      "Microservices Architecture",
+                      "Docker/Kubernetes",
+                      "AWS/GCP/Azure",
+                      "System Design"
+                  ],
+                  "benefits": [
+                      "Health Insurance",
+                      "Flexible Hours",
+                      "Annual Bonus",
+                      "Learning Budget",
+                      "Conference Budget"
+                  ],
+                  "industries": [
+                      "Technology",
+                      "SaaS",
+                      "Recruitment"
+                  ],
+                  "keywords": [
+                      "backend engineer",
+                      "senior software engineer",
+                      "api developer",
+                      "microservices",
+                      "python backend",
+                      "cloud engineer"
+                  ],
+                  "applicationSettings": {
+                      "applicationMethod": "internal",
+                      "personalInfo": {
+                          "name": "required",
+                          "email": "required",
+                          "phoneNumber": "optional",
+                          "address": "optional",
+                          "desiredSalary": "optional",
+                          "preferredLocation": "optional"
+                      },
+                      "experience": {
+                          "resumeUpload": "required",
+                          "experienceSummary": "optional",
+                          "workHistory": "optional",
+                          "education": "optional"
+                      },
+                      "general": {
+                          "coverLetter": "optional"
+                      }
+                  },
+                  "pipelineStages": [],
+                  "scorecardMode": "single",
+                  "externalRecruiters": [],
+                  "stagePermissions": [],
+                  "internalNotes": "Senior backend hire to scale core platform architecture. Budget pre-approved.",
+                  "status": "active",
+                  "isPublished": true,
+                  "applicantCount": 1,
+                  "viewCount": 0,
+                  "jobBoardPostings": [],
+                  "isTemplate": false,
+                  "templateTags": [],
+                  "cloneCount": 0,
+                  "createdAt": "2026-07-13T03:12:46.535Z",
+                  "updatedAt": "2026-07-13T04:09:25.322Z",
+                  "locations": [
+                      {
+                          "locationId": "6a5457ae93b9986550db1526",
+                          "city": "Islamabad",
+                          "country": "PK",
+                          "isPrimary": true,
+                          "address": "Islamabad"
+                      }
+                  ],
+                  "department": {
+                      "deptId": "6a544b7593b9986550db12a2",
+                      "name": "Data Analyst Department"
+                  },
+                  "positionCategory": null,
+                  "pipeline": {
+                      "pipelineId": "6a54499293b9986550db127b",
+                      "organizationId": "6a501f7231e80ceca0b3d373",
+                      "name": "Hired Pipeline",
+                      "isDefault": false,
+                      "expanded": false,
+                      "jobs": [],
+                      "stages": [
+                          {
+                              "stageId": "65b000000000000000000001",
+                              "name": "Applied",
+                              "isOnlyForHiringManagers": false,
+                              "stageType": {
+                                  "stageTypeId": "65a000000000000000000008",
+                                  "name": "Referrals",
+                                  "icon": "pi pi-users"
+                              }
+                          },
+                          {
+                              "stageId": "65b000000000000000000002",
+                              "name": "Feedback",
+                              "isOnlyForHiringManagers": false,
+                              "stageType": {
+                                  "stageTypeId": "65a000000000000000000001",
+                                  "name": "Feedback",
+                                  "icon": "pi pi-users"
+                              }
+                          },
+                          {
+                              "stageId": "65b000000000000000000003",
+                              "name": "Interviewing",
+                              "isOnlyForHiringManagers": false,
+                              "stageType": {
+                                  "stageTypeId": "65a000000000000000000002",
+                                  "name": "Interview",
+                                  "icon": "pi pi-comments"
+                              }
+                          },
+                          {
+                              "stageId": "65b000000000000000000004",
+                              "name": "Made Offer",
+                              "isOnlyForHiringManagers": false,
+                              "stageType": {
+                                  "stageTypeId": "65a000000000000000000004",
+                                  "name": "Make Offer",
+                                  "icon": "pi pi-gift"
+                              }
+                          },
+                          {
+                              "stageId": "65b000000000000000000005",
+                              "name": "Disqualified",
+                              "isOnlyForHiringManagers": false,
+                              "stageType": {
+                                  "stageTypeId": "65a000000000000000000005",
+                                  "name": "Disqualified",
+                                  "icon": "pi pi-user-minus"
+                              }
+                          },
+                          {
+                              "stageId": "65b000000000000000000006",
+                              "name": "Hired",
+                              "isOnlyForHiringManagers": false,
+                              "stageType": {
+                                  "stageTypeId": "65a000000000000000000006",
+                                  "name": "Hired",
+                                  "icon": "pi pi-trophy"
+                              }
+                          }
+                      ]
+                  },
+                  "scorecard": {
+                      "scorecardId": "6a544acd93b9986550db129c",
+                      "name": "Data Analyst Scorecard",
+                      "folderId": "6a544a0093b9986550db1284",
+                      "sections": [
+                          {
+                              "sectionId": "6a544acd93b9986550db1295",
+                              "name": "Technical Skills",
+                              "order": 0,
+                              "items": [
+                                  {
+                                      "itemId": "6a544acd93b9986550db1296",
+                                      "text": "PHP",
+                                      "order": 0
+                                  },
+                                  {
+                                      "itemId": "6a544acd93b9986550db1297",
+                                      "text": "WordPress Core",
+                                      "order": 1
+                                  },
+                                  {
+                                      "itemId": "6a544acd93b9986550db1298",
+                                      "text": "MySQL",
+                                      "order": 2
+                                  }
+                              ]
+                          },
+                          {
+                              "sectionId": "6a544acd93b9986550db1299",
+                              "name": "Soft Skills",
+                              "order": 1,
+                              "items": [
+                                  {
+                                      "itemId": "6a544acd93b9986550db129a",
+                                      "text": "Communication",
+                                      "order": 0
+                                  },
+                                  {
+                                      "itemId": "6a544acd93b9986550db129b",
+                                      "text": "Problem Solving",
+                                      "order": 1
+                                  }
+                              ]
+                          }
+                      ],
+                      "createdAt": "2026-07-13T02:17:49.652Z",
+                      "updatedAt": "2026-07-13T02:17:49.652Z"
+                  },
+                  "teams": [
+                      {
+                          "teamId": "6a544df493b9986550db12ce",
+                          "name": "Engineering Team",
+                          "slug": "engineering-team",
+                          "description": "Team responsible for engineering recruitment",
+                          "organizationId": "6a501f7231e80ceca0b3d373",
+                          "type": "hiring",
+                          "status": "active",
+                          "isDefault": null,
+                          "memberships": [
+                              {
+                                  "userId": "6a544e3393b9986550db12e5",
+                                  "user": {
+                                      "userId": "6a544e3393b9986550db12e5",
+                                      "status": "active",
+                                      "email": "jawadbukhari100@gmail.com",
+                                      "firstName": "Jawad",
+                                      "lastName": "Bukhari",
+                                      "fullName": null,
+                                      "phone": null,
+                                      "avatar": null,
+                                      "language": "en-us",
+                                      "lastLogin": null,
+                                      "loginCount": null,
+                                      "organization": {
+                                          "orgId": "6a501f7231e80ceca0b3d373",
+                                          "administrators": "6a501f7331e80ceca0b3d377",
+                                          "name": "Aero The Nexxus.Inc",
+                                          "slug": "aero-nexus-inc",
+                                          "email": "novanexus414@gmail.com",
+                                          "website": "https://nexxustech.com",
+                                          "type": "parent",
+                                          "isActive": true,
+                                          "timeZone": "UTC",
+                                          "businessAddresses": [
+                                              {
+                                                  "address": "123 Main Street, USA",
+                                                  "isHeadOffice": true
+                                              }
+                                          ],
+                                          "parent": {
+                                              "orgId": "69c6e51e259cc3c2b188dfa2",
+                                              "administrators": "69c6e520259cc3c2b188dfb6",
+                                              "name": "Talentnix - ATS",
+                                              "slug": "talentnix-ats",
+                                              "email": "system@talentnix.com",
+                                              "website": null,
+                                              "type": "root",
+                                              "isActive": true,
+                                              "timeZone": "UTC",
+                                              "businessAddresses": [
+                                                  {
+                                                      "address": "1 Demo Avenue, Level 10",
+                                                      "city": "Islamabad",
+                                                      "country": "Pakistan",
+                                                      "postalCode": "+92",
+                                                      "isHeadOffice": true
+                                                  }
+                                              ]
+                                          }
+                                      },
+                                      "role": {
+                                          "name": "Recruiter",
+                                          "roleId": "6a544c2e93b9986550db12af",
+                                          "description": "Experienced recruiter with advanced permissions",
+                                          "type": "company",
+                                          "isReadonly": false,
+                                          "isDefault": false,
+                                          "permissions": {
+                                              "approvals": "CAN_EDIT",
+                                              "authentication": "CAN_EDIT",
+                                              "organizations": "NONE",
+                                              "generalSettings": "CAN_EDIT",
+                                              "integrations": "CAN_EDIT",
+                                              "helloMessenger": "CAN_EDIT",
+                                              "careerPortal": "CAN_EDIT",
+                                              "recruiterPortal": "CAN_EDIT",
+                                              "eeoc": "CAN_EDIT",
+                                              "gdpr": "CAN_EDIT",
+                                              "socialDiscovery": "CAN_EDIT",
+                                              "disPositioning": "CAN_EDIT",
+                                              "companyPermissions": "CAN_EDIT",
+                                              "teams": "CAN_EDIT",
+                                              "users": "CAN_EDIT",
+                                              "mergeCandidate": "CAN_EDIT",
+                                              "interviewGuides": "CAN_EDIT",
+                                              "questionnaires": "CAN_EDIT",
+                                              "pipelines": "CAN_EDIT",
+                                              "scheduling": "CAN_EDIT",
+                                              "scorecards": "CAN_EDIT",
+                                              "tags": "CAN_EDIT",
+                                              "messageTemplates": "CAN_EDIT",
+                                              "positionTemplates": "CAN_EDIT",
+                                              "nurtureCampaigns": "CAN_EDIT",
+                                              "eDocuments": "CAN_EDIT",
+                                              "askAi": true,
+                                              "createPositions": true,
+                                              "viewAllPositions": "CAN_EDIT"
+                                          }
+                                      },
+                                      "createdAt": "2026-07-13T04:09:42.224Z",
+                                      "updatedAt": "2026-07-13T04:09:42.224Z"
+                                  },
+                                  "joinedAt": "2026-07-13T02:33:34.186Z",
+                                  "status": "active",
+                                  "roleId": "6a544c2e93b9986550db12af"
+                              },
+                              {
+                                  "userId": "6a501f7331e80ceca0b3d377",
+                                  "user": {
+                                      "userId": "6a501f7331e80ceca0b3d377",
+                                      "status": "active",
+                                      "email": "novanexus414@gmail.com",
+                                      "firstName": "John",
+                                      "lastName": "Smith",
+                                      "fullName": null,
+                                      "phone": null,
+                                      "avatar": null,
+                                      "language": "en-us",
+                                      "lastLogin": null,
+                                      "loginCount": null,
+                                      "organization": {
+                                          "orgId": "6a501f7231e80ceca0b3d373",
+                                          "administrators": "6a501f7331e80ceca0b3d377",
+                                          "name": "Aero The Nexxus.Inc",
+                                          "slug": "aero-nexus-inc",
+                                          "email": "novanexus414@gmail.com",
+                                          "website": "https://nexxustech.com",
+                                          "type": "parent",
+                                          "isActive": true,
+                                          "timeZone": "UTC",
+                                          "businessAddresses": [
+                                              {
+                                                  "address": "123 Main Street, USA",
+                                                  "isHeadOffice": true
+                                              }
+                                          ],
+                                          "parent": {
+                                              "orgId": "69c6e51e259cc3c2b188dfa2",
+                                              "administrators": "69c6e520259cc3c2b188dfb6",
+                                              "name": "Talentnix - ATS",
+                                              "slug": "talentnix-ats",
+                                              "email": "system@talentnix.com",
+                                              "website": null,
+                                              "type": "root",
+                                              "isActive": true,
+                                              "timeZone": "UTC",
+                                              "businessAddresses": [
+                                                  {
+                                                      "address": "1 Demo Avenue, Level 10",
+                                                      "city": "Islamabad",
+                                                      "country": "Pakistan",
+                                                      "postalCode": "+92",
+                                                      "isHeadOffice": true
+                                                  }
+                                              ]
+                                          }
+                                      },
+                                      "role": {
+                                          "name": "Administrator",
+                                          "roleId": "6a3436971c526ab2c55f69e4",
+                                          "description": "Full administrative access to settings and data across all organization levels.",
+                                          "type": "company",
+                                          "isReadonly": true,
+                                          "isDefault": true,
+                                          "permissions": {
+                                              "approvals": "CAN_EDIT",
+                                              "authentication": "CAN_EDIT",
+                                              "organizations": "CAN_EDIT",
+                                              "generalSettings": "CAN_EDIT",
+                                              "integrations": "CAN_EDIT",
+                                              "helloMessenger": "CAN_EDIT",
+                                              "careerPortal": "CAN_EDIT",
+                                              "recruiterPortal": "CAN_EDIT",
+                                              "eeoc": "CAN_EDIT",
+                                              "gdpr": "CAN_EDIT",
+                                              "socialDiscovery": "CAN_EDIT",
+                                              "disPositioning": "CAN_EDIT",
+                                              "companyPermissions": "CAN_EDIT",
+                                              "teams": "CAN_EDIT",
+                                              "users": "CAN_EDIT",
+                                              "mergeCandidate": "CAN_EDIT",
+                                              "interviewGuides": "CAN_EDIT",
+                                              "questionnaires": "CAN_EDIT",
+                                              "pipelines": "CAN_EDIT",
+                                              "scheduling": "CAN_EDIT",
+                                              "scorecards": "CAN_EDIT",
+                                              "tags": "CAN_EDIT",
+                                              "messageTemplates": "CAN_EDIT",
+                                              "positionTemplates": "CAN_EDIT",
+                                              "nurtureCampaigns": "CAN_EDIT",
+                                              "eDocuments": "CAN_EDIT",
+                                              "askAi": true,
+                                              "createPositions": true,
+                                              "viewAllPositions": "CAN_EDIT"
+                                          }
+                                      },
+                                      "createdAt": "2026-07-13T04:09:42.224Z",
+                                      "updatedAt": "2026-07-13T04:09:42.224Z"
+                                  },
+                                  "joinedAt": "2026-07-13T02:35:38.874Z",
+                                  "status": "active",
+                                  "roleId": "6a3436971c526ab2c55f69e4"
+                              }
+                          ],
+                          "createdAt": "2026-07-13T02:31:16.112Z",
+                          "updatedAt": "2026-07-13T02:35:38.877Z"
+                      }
+                  ],
+                  "hiringManager": null,
+                  "createdBy": {
+                      "userId": "6a501f7331e80ceca0b3d377",
+                      "status": "active",
+                      "email": "novanexus414@gmail.com",
+                      "firstName": "John",
+                      "lastName": "Smith",
+                      "fullName": "John Smith",
+                      "phone": "+1234567890",
+                      "avatar": null,
+                      "language": "en-us",
+                      "lastLogin": "2026-07-13T03:20:07.229Z",
+                      "loginCount": 15,
+                      "organization": {
+                          "orgId": "6a501f7231e80ceca0b3d373",
+                          "administrators": "6a501f7331e80ceca0b3d377",
+                          "name": "Aero The Nexxus.Inc",
+                          "slug": "aero-nexus-inc",
+                          "email": "novanexus414@gmail.com",
+                          "website": "https://nexxustech.com",
+                          "type": "parent",
+                          "isActive": true,
+                          "timeZone": "UTC",
+                          "businessAddresses": [
+                              {
+                                  "address": "123 Main Street, USA",
+                                  "isHeadOffice": true
+                              }
+                          ],
+                          "parent": {
+                              "orgId": "69c6e51e259cc3c2b188dfa2",
+                              "administrators": "69c6e520259cc3c2b188dfb6",
+                              "name": "Talentnix - ATS",
+                              "slug": "talentnix-ats",
+                              "email": "system@talentnix.com",
+                              "website": null,
+                              "type": "root",
+                              "isActive": true,
+                              "timeZone": "UTC",
+                              "businessAddresses": [
+                                  {
+                                      "address": "1 Demo Avenue, Level 10",
+                                      "city": "Islamabad",
+                                      "country": "Pakistan",
+                                      "postalCode": "+92",
+                                      "isHeadOffice": true
+                                  }
+                              ]
+                          }
+                      },
+                      "role": {
+                          "name": "Administrator",
+                          "roleId": "6a3436971c526ab2c55f69e4",
+                          "description": "Full administrative access to settings and data across all organization levels.",
+                          "type": "company",
+                          "isReadonly": true,
+                          "isDefault": true,
+                          "permissions": {
+                              "approvals": "CAN_EDIT",
+                              "authentication": "CAN_EDIT",
+                              "organizations": "CAN_EDIT",
+                              "generalSettings": "CAN_EDIT",
+                              "integrations": "CAN_EDIT",
+                              "helloMessenger": "CAN_EDIT",
+                              "careerPortal": "CAN_EDIT",
+                              "recruiterPortal": "CAN_EDIT",
+                              "eeoc": "CAN_EDIT",
+                              "gdpr": "CAN_EDIT",
+                              "socialDiscovery": "CAN_EDIT",
+                              "disPositioning": "CAN_EDIT",
+                              "companyPermissions": "CAN_EDIT",
+                              "teams": "CAN_EDIT",
+                              "users": "CAN_EDIT",
+                              "mergeCandidate": "CAN_EDIT",
+                              "interviewGuides": "CAN_EDIT",
+                              "questionnaires": "CAN_EDIT",
+                              "pipelines": "CAN_EDIT",
+                              "scheduling": "CAN_EDIT",
+                              "scorecards": "CAN_EDIT",
+                              "tags": "CAN_EDIT",
+                              "messageTemplates": "CAN_EDIT",
+                              "positionTemplates": "CAN_EDIT",
+                              "nurtureCampaigns": "CAN_EDIT",
+                              "eDocuments": "CAN_EDIT",
+                              "askAi": true,
+                              "createPositions": true,
+                              "viewAllPositions": "CAN_EDIT"
+                          }
+                      },
+                      "createdAt": "2026-07-09T22:23:47.554Z",
+                      "updatedAt": "2026-07-13T03:20:07.230Z"
+                  },
+                  "hiringTeam": {
+                      "individuals": [
+                          {
+                              "user": {
+                                  "userId": "6a544e3393b9986550db12e5",
+                                  "status": "active",
+                                  "email": "jawadbukhari100@gmail.com",
+                                  "firstName": "Jawad",
+                                  "lastName": "Bukhari",
+                                  "fullName": "Jawad Bukhari",
+                                  "phone": null,
+                                  "avatar": null,
+                                  "language": "en-us",
+                                  "lastLogin": "2026-07-13T03:45:51.756Z",
+                                  "loginCount": 4,
+                                  "organization": {
+                                      "orgId": "6a501f7231e80ceca0b3d373",
+                                      "administrators": "6a501f7331e80ceca0b3d377",
+                                      "name": "Aero The Nexxus.Inc",
+                                      "slug": "aero-nexus-inc",
+                                      "email": "novanexus414@gmail.com",
+                                      "website": "https://nexxustech.com",
+                                      "type": "parent",
+                                      "isActive": true,
+                                      "timeZone": "UTC",
+                                      "businessAddresses": [
+                                          {
+                                              "address": "123 Main Street, USA",
+                                              "isHeadOffice": true
+                                          }
+                                      ],
+                                      "parent": {
+                                          "orgId": "69c6e51e259cc3c2b188dfa2",
+                                          "administrators": "69c6e520259cc3c2b188dfb6",
+                                          "name": "Talentnix - ATS",
+                                          "slug": "talentnix-ats",
+                                          "email": "system@talentnix.com",
+                                          "website": null,
+                                          "type": "root",
+                                          "isActive": true,
+                                          "timeZone": "UTC",
+                                          "businessAddresses": [
+                                              {
+                                                  "address": "1 Demo Avenue, Level 10",
+                                                  "city": "Islamabad",
+                                                  "country": "Pakistan",
+                                                  "postalCode": "+92",
+                                                  "isHeadOffice": true
+                                              }
+                                          ]
+                                      }
+                                  },
+                                  "createdAt": "2026-07-13T02:32:19.303Z",
+                                  "updatedAt": "2026-07-13T03:45:51.756Z"
+                              },
+                              "role": {
+                                  "roleId": "6a544c2e93b9986550db12af",
+                                  "name": "Recruiter",
+                                  "description": "Experienced recruiter with advanced permissions",
+                                  "type": "company",
+                                  "isReadonly": false,
+                                  "isDefault": false,
+                                  "permissions": {
+                                      "approvals": "CAN_EDIT",
+                                      "authentication": "CAN_EDIT",
+                                      "organizations": "NONE",
+                                      "generalSettings": "CAN_EDIT",
+                                      "integrations": "CAN_EDIT",
+                                      "helloMessenger": "CAN_EDIT",
+                                      "careerPortal": "CAN_EDIT",
+                                      "recruiterPortal": "CAN_EDIT",
+                                      "eeoc": "CAN_EDIT",
+                                      "gdpr": "CAN_EDIT",
+                                      "socialDiscovery": "CAN_EDIT",
+                                      "disPositioning": "CAN_EDIT",
+                                      "companyPermissions": "CAN_EDIT",
+                                      "teams": "CAN_EDIT",
+                                      "users": "CAN_EDIT",
+                                      "mergeCandidate": "CAN_EDIT",
+                                      "interviewGuides": "CAN_EDIT",
+                                      "questionnaires": "CAN_EDIT",
+                                      "pipelines": "CAN_EDIT",
+                                      "scheduling": "CAN_EDIT",
+                                      "scorecards": "CAN_EDIT",
+                                      "tags": "CAN_EDIT",
+                                      "messageTemplates": "CAN_EDIT",
+                                      "positionTemplates": "CAN_EDIT",
+                                      "nurtureCampaigns": "CAN_EDIT",
+                                      "eDocuments": "CAN_EDIT",
+                                      "askAi": true,
+                                      "createPositions": true,
+                                      "viewAllPositions": "CAN_EDIT"
+                                  },
+                                  "organizationId": "6a501f7231e80ceca0b3d373",
+                                  "status": "ACTIVE",
+                                  "createdAt": "2026-07-13T02:23:42.681Z",
+                                  "updatedAt": "2026-07-13T02:23:42.681Z"
+                              }
+                          }
+                      ],
+                      "teams": [
+                          {
+                              "role": {
+                                  "roleId": "6a544c2e93b9986550db12af",
+                                  "name": "Recruiter",
+                                  "description": "Experienced recruiter with advanced permissions",
+                                  "type": "company",
+                                  "isReadonly": false,
+                                  "isDefault": false,
+                                  "permissions": {
+                                      "approvals": "CAN_EDIT",
+                                      "authentication": "CAN_EDIT",
+                                      "organizations": "NONE",
+                                      "generalSettings": "CAN_EDIT",
+                                      "integrations": "CAN_EDIT",
+                                      "helloMessenger": "CAN_EDIT",
+                                      "careerPortal": "CAN_EDIT",
+                                      "recruiterPortal": "CAN_EDIT",
+                                      "eeoc": "CAN_EDIT",
+                                      "gdpr": "CAN_EDIT",
+                                      "socialDiscovery": "CAN_EDIT",
+                                      "disPositioning": "CAN_EDIT",
+                                      "companyPermissions": "CAN_EDIT",
+                                      "teams": "CAN_EDIT",
+                                      "users": "CAN_EDIT",
+                                      "mergeCandidate": "CAN_EDIT",
+                                      "interviewGuides": "CAN_EDIT",
+                                      "questionnaires": "CAN_EDIT",
+                                      "pipelines": "CAN_EDIT",
+                                      "scheduling": "CAN_EDIT",
+                                      "scorecards": "CAN_EDIT",
+                                      "tags": "CAN_EDIT",
+                                      "messageTemplates": "CAN_EDIT",
+                                      "positionTemplates": "CAN_EDIT",
+                                      "nurtureCampaigns": "CAN_EDIT",
+                                      "eDocuments": "CAN_EDIT",
+                                      "askAi": true,
+                                      "createPositions": true,
+                                      "viewAllPositions": "CAN_EDIT"
+                                  },
+                                  "organizationId": "6a501f7231e80ceca0b3d373",
+                                  "status": "ACTIVE",
+                                  "createdAt": "2026-07-13T02:23:42.681Z",
+                                  "updatedAt": "2026-07-13T02:23:42.681Z"
+                              },
+                              "team": {
+                                  "teamId": "6a544df493b9986550db12ce",
+                                  "name": "Engineering Team",
+                                  "slug": "engineering-team",
+                                  "description": "Team responsible for engineering recruitment",
+                                  "organizationId": "6a501f7231e80ceca0b3d373",
+                                  "type": "hiring",
+                                  "status": "active",
+                                  "isDefault": null,
+                                  "memberships": [
+                                      {
+                                          "userId": "6a544e3393b9986550db12e5",
+                                          "user": {
+                                              "userId": "6a544e3393b9986550db12e5",
+                                              "status": "active",
+                                              "email": "jawadbukhari100@gmail.com",
+                                              "firstName": "Jawad",
+                                              "lastName": "Bukhari",
+                                              "fullName": null,
+                                              "phone": null,
+                                              "avatar": null,
+                                              "language": "en-us",
+                                              "lastLogin": null,
+                                              "loginCount": null,
+                                              "organization": {
+                                                  "orgId": "6a501f7231e80ceca0b3d373",
+                                                  "administrators": "6a501f7331e80ceca0b3d377",
+                                                  "name": "Aero The Nexxus.Inc",
+                                                  "slug": "aero-nexus-inc",
+                                                  "email": "novanexus414@gmail.com",
+                                                  "website": "https://nexxustech.com",
+                                                  "type": "parent",
+                                                  "isActive": true,
+                                                  "timeZone": "UTC",
+                                                  "businessAddresses": [
+                                                      {
+                                                          "address": "123 Main Street, USA",
+                                                          "isHeadOffice": true
+                                                      }
+                                                  ],
+                                                  "parent": {
+                                                      "orgId": "69c6e51e259cc3c2b188dfa2",
+                                                      "administrators": "69c6e520259cc3c2b188dfb6",
+                                                      "name": "Talentnix - ATS",
+                                                      "slug": "talentnix-ats",
+                                                      "email": "system@talentnix.com",
+                                                      "website": null,
+                                                      "type": "root",
+                                                      "isActive": true,
+                                                      "timeZone": "UTC",
+                                                      "businessAddresses": [
+                                                          {
+                                                              "address": "1 Demo Avenue, Level 10",
+                                                              "city": "Islamabad",
+                                                              "country": "Pakistan",
+                                                              "postalCode": "+92",
+                                                              "isHeadOffice": true
+                                                          }
+                                                      ]
+                                                  }
+                                              },
+                                              "role": {
+                                                  "name": "Recruiter",
+                                                  "roleId": "6a544c2e93b9986550db12af",
+                                                  "description": "Experienced recruiter with advanced permissions",
+                                                  "type": "company",
+                                                  "isReadonly": false,
+                                                  "isDefault": false,
+                                                  "permissions": {
+                                                      "approvals": "CAN_EDIT",
+                                                      "authentication": "CAN_EDIT",
+                                                      "organizations": "NONE",
+                                                      "generalSettings": "CAN_EDIT",
+                                                      "integrations": "CAN_EDIT",
+                                                      "helloMessenger": "CAN_EDIT",
+                                                      "careerPortal": "CAN_EDIT",
+                                                      "recruiterPortal": "CAN_EDIT",
+                                                      "eeoc": "CAN_EDIT",
+                                                      "gdpr": "CAN_EDIT",
+                                                      "socialDiscovery": "CAN_EDIT",
+                                                      "disPositioning": "CAN_EDIT",
+                                                      "companyPermissions": "CAN_EDIT",
+                                                      "teams": "CAN_EDIT",
+                                                      "users": "CAN_EDIT",
+                                                      "mergeCandidate": "CAN_EDIT",
+                                                      "interviewGuides": "CAN_EDIT",
+                                                      "questionnaires": "CAN_EDIT",
+                                                      "pipelines": "CAN_EDIT",
+                                                      "scheduling": "CAN_EDIT",
+                                                      "scorecards": "CAN_EDIT",
+                                                      "tags": "CAN_EDIT",
+                                                      "messageTemplates": "CAN_EDIT",
+                                                      "positionTemplates": "CAN_EDIT",
+                                                      "nurtureCampaigns": "CAN_EDIT",
+                                                      "eDocuments": "CAN_EDIT",
+                                                      "askAi": true,
+                                                      "createPositions": true,
+                                                      "viewAllPositions": "CAN_EDIT"
+                                                  }
+                                              },
+                                              "createdAt": "2026-07-13T04:09:42.864Z",
+                                              "updatedAt": "2026-07-13T04:09:42.864Z"
+                                          },
+                                          "joinedAt": "2026-07-13T02:33:34.186Z",
+                                          "status": "active",
+                                          "roleId": "6a544c2e93b9986550db12af"
+                                      },
+                                      {
+                                          "userId": "6a501f7331e80ceca0b3d377",
+                                          "user": {
+                                              "userId": "6a501f7331e80ceca0b3d377",
+                                              "status": "active",
+                                              "email": "novanexus414@gmail.com",
+                                              "firstName": "John",
+                                              "lastName": "Smith",
+                                              "fullName": null,
+                                              "phone": null,
+                                              "avatar": null,
+                                              "language": "en-us",
+                                              "lastLogin": null,
+                                              "loginCount": null,
+                                              "organization": {
+                                                  "orgId": "6a501f7231e80ceca0b3d373",
+                                                  "administrators": "6a501f7331e80ceca0b3d377",
+                                                  "name": "Aero The Nexxus.Inc",
+                                                  "slug": "aero-nexus-inc",
+                                                  "email": "novanexus414@gmail.com",
+                                                  "website": "https://nexxustech.com",
+                                                  "type": "parent",
+                                                  "isActive": true,
+                                                  "timeZone": "UTC",
+                                                  "businessAddresses": [
+                                                      {
+                                                          "address": "123 Main Street, USA",
+                                                          "isHeadOffice": true
+                                                      }
+                                                  ],
+                                                  "parent": {
+                                                      "orgId": "69c6e51e259cc3c2b188dfa2",
+                                                      "administrators": "69c6e520259cc3c2b188dfb6",
+                                                      "name": "Talentnix - ATS",
+                                                      "slug": "talentnix-ats",
+                                                      "email": "system@talentnix.com",
+                                                      "website": null,
+                                                      "type": "root",
+                                                      "isActive": true,
+                                                      "timeZone": "UTC",
+                                                      "businessAddresses": [
+                                                          {
+                                                              "address": "1 Demo Avenue, Level 10",
+                                                              "city": "Islamabad",
+                                                              "country": "Pakistan",
+                                                              "postalCode": "+92",
+                                                              "isHeadOffice": true
+                                                          }
+                                                      ]
+                                                  }
+                                              },
+                                              "role": {
+                                                  "name": "Administrator",
+                                                  "roleId": "6a3436971c526ab2c55f69e4",
+                                                  "description": "Full administrative access to settings and data across all organization levels.",
+                                                  "type": "company",
+                                                  "isReadonly": true,
+                                                  "isDefault": true,
+                                                  "permissions": {
+                                                      "approvals": "CAN_EDIT",
+                                                      "authentication": "CAN_EDIT",
+                                                      "organizations": "CAN_EDIT",
+                                                      "generalSettings": "CAN_EDIT",
+                                                      "integrations": "CAN_EDIT",
+                                                      "helloMessenger": "CAN_EDIT",
+                                                      "careerPortal": "CAN_EDIT",
+                                                      "recruiterPortal": "CAN_EDIT",
+                                                      "eeoc": "CAN_EDIT",
+                                                      "gdpr": "CAN_EDIT",
+                                                      "socialDiscovery": "CAN_EDIT",
+                                                      "disPositioning": "CAN_EDIT",
+                                                      "companyPermissions": "CAN_EDIT",
+                                                      "teams": "CAN_EDIT",
+                                                      "users": "CAN_EDIT",
+                                                      "mergeCandidate": "CAN_EDIT",
+                                                      "interviewGuides": "CAN_EDIT",
+                                                      "questionnaires": "CAN_EDIT",
+                                                      "pipelines": "CAN_EDIT",
+                                                      "scheduling": "CAN_EDIT",
+                                                      "scorecards": "CAN_EDIT",
+                                                      "tags": "CAN_EDIT",
+                                                      "messageTemplates": "CAN_EDIT",
+                                                      "positionTemplates": "CAN_EDIT",
+                                                      "nurtureCampaigns": "CAN_EDIT",
+                                                      "eDocuments": "CAN_EDIT",
+                                                      "askAi": true,
+                                                      "createPositions": true,
+                                                      "viewAllPositions": "CAN_EDIT"
+                                                  }
+                                              },
+                                              "createdAt": "2026-07-13T04:09:42.865Z",
+                                              "updatedAt": "2026-07-13T04:09:42.865Z"
+                                          },
+                                          "joinedAt": "2026-07-13T02:35:38.874Z",
+                                          "status": "active",
+                                          "roleId": "6a3436971c526ab2c55f69e4"
+                                      }
+                                  ],
+                                  "createdAt": "2026-07-13T02:31:16.112Z",
+                                  "updatedAt": "2026-07-13T02:35:38.877Z"
+                              }
+                          }
+                      ]
+                  },
+                  "jobNotes": [],
+                  "organization": {
+                      "orgId": "6a501f7231e80ceca0b3d373",
+                      "name": "Aero The Nexxus.Inc",
+                      "slug": "aero-nexus-inc",
+                      "email": "novanexus414@gmail.com",
+                      "type": "parent",
+                      "isActive": true,
+                      "timeZone": "UTC",
+                      "businessAddresses": [
+                          {
+                              "address": "123 Main Street, USA",
+                              "isHeadOffice": true
+                          }
+                      ]
+                  }
+              },
+              "assignedRecruiter": null,
+              "createdBy": {
+                  "userId": "6a544e3393b9986550db12e5",
+                  "fullName": "Jawad Bukhari",
+                  "email": "jawadbukhari100@gmail.com",
+                  "role": "6a544c2e93b9986550db12af"
+              },
+              "createdAt": "2026-07-13T04:09:24.638Z",
+              "updatedAt": "2026-07-13T04:09:41.305Z",
+              "resumeText": "JAWAD-UL-HADI\n\nSenior Backend Engineer · Solution Architect · AI Systems Integrator\n\nIslamabad, Pakistan | jawadulhadicc@gmail.com | linkedin.com/in/jawad-ul-hadi\n\nPROFESSIONAL SUMMARY\n\nBackend engineer and solutions architect with 7+ years of experience designing systems that are built to outlast the team that built them. Specialises in cloud-native, multi-tenant SaaS platforms where reliability, scalability, and developer ergonomics are non-negotiable. Brings together a deep NestJS/TypeScript foundation with hands-on expertise in AI integration (OpenAI GPT-4o), async job orchestration (BullMQ + Redis), real-time communication (WebSockets), and modern CI/CD pipelines, all shaped by a 360° architectural mindset that considers the database, the API consumer, the operations team, and the end user simultaneously.\n\nCORE COMPETENCIES\n\nBackend\n\nNestJS · Node.js · TypeScript · Express.js · REST APIs · GraphQL · WebSocket Gateways\n\nDatabases\n\nMongoDB / Mongoose · PostgreSQL · MySQL · Redis (caching, pub/sub, session)\n\nAI & LLMs\n\nOpenAI GPT-4o · Tool Use / Function Calling · Streaming Completions · RAG Pipelines · Prompt Engineering\n\nCloud & Infra\n\nGCP (GCS, Cloud Run) · AWS (Lambda, API Gateway, S3) · Docker · GitHub Actions CI/CD\n\nAsync Systems\n\nBullMQ · Redis Queues · Event-driven Architecture · Background Job Pipelines\n\nArchitecture\n\nMulti-tenant SaaS · Domain-driven Design · SOLID Principles · Microservices · Serverless\n\nPractices\n\nAgile / Scrum · Code Review · Technical Documentation · Team Mentoring\n\nPROFESSIONAL EXPERIENCE\n\nSenior Backend Engineer & Solution Architect · MicroAgility Services (Pvt) Ltd. | Jan 2024 – Present Islamabad, Pakistan\n\nOwn the full backend architecture of a cloud-native, multi-tenant recruitment platform serving Asia-Pacific markets, from schema design and API contracts through to GCP deployment and post-release monitoring, operating as the sole backend decision-maker on the product.\n\nIntegrated a conversational AI assistant powered by OpenAI GPT-4o with tool-use capabilities into the core hiring workflow, enabling natural-language resume analysis, intelligent job description generation, and AI-driven candidate shortlisting without leaving the recruiter's interface.\n\nReconstructed a fragmented AI layer into a single, unified service with dual-mode operation (streaming and non-streaming), consolidating duplicated modules and reducing AI-related code surface by ~60% while establishing a clear extension path for future model integrations.\n\nDesigned async document processing pipelines using BullMQ and Redis, decoupling heavy operations (PDF/DOCX ingestion, AI inference, email delivery) from synchronous API responses to keep p95 latencies under control at scale.\n\nShipped a real-time WebSocket gateway for streaming AI responses and live event broadcasting, enabling a native chat-like experience within the platform without polling or refresh cycles.\n\nTook over CI/CD responsibility after team departure, audited and hardened the pipeline by migrating all secrets from committed config files into GitHub Secrets, and established a safe, branch-based deployment flow from development through production.\n\nDelivered internal knowledge sessions on production AI engineering: covering retrieval-augmented generation (RAG), multi-agent design, context budgeting, memory strategies, and guardrails, translating theory into team-applicable patterns on live codebases.\n\nProduced executive-level advisory reports evaluating AI tooling options for non-engineering teams, enabling management to make confident, data-backed adoption decisions.\n\nBackend Software Engineer · MicroAgility Services (Pvt) Ltd. | Mar 2022 – Jan 2024 Islamabad, Pakistan\n\nContributed backend engineering to a multi-country HR and payroll platform serving clients across the Asia-Pacific region, designing NestJS/TypeScript APIs that handled jurisdiction-specific payroll rules, bulk employee operations, and compliance reporting workflows.\n\nBuilt real-time collaboration and notification features using Socket.IO for a live project management platform, enabling instant sprint updates, task assignments, and cross-team event broadcasting without page refresh.\n\nDesigned and optimised multi-tenant MongoDB schemas and PostgreSQL databases for high-throughput workloads, applying compound indexing strategies, aggregation pipeline optimisation, and query plan analysis to reduce response times consistently.\n\nExecuted production database and server migrations with zero downtime across multiple environments, maintaining full data integrity and service continuity throughout transitions.\n\nContainerised and deployed services to AWS and GCP using Docker, standardising deployment artefacts and enabling reproducible environments across development, staging, and production.\n\nSoftware Developer · Market Icon | Jan 2018 – Mar 2022 Rawalpindi, Pakistan\n\nDesigned and delivered a serverless backend architecture on AWS Lambda and API Gateway with MongoDB, removing fixed infrastructure overhead entirely and enabling auto-scaling for a client SaaS product that experienced unpredictable traffic spikes.\n\nBuilt secure, well-documented REST APIs with JWT and OAuth authentication using Node.js, Express.js, and Python serving as the API layer across multiple concurrent client delivery projects.\n\nOperated across the full backend lifecycle on each engagement: database schema design, query optimisation, API development, deployment configuration, and post-launch monitoring without a dedicated DevOps resource.\n\nCollaborated directly with frontend developers and product managers in tight Agile sprints to ship full features end-to-end, iterating rapidly on feedback without sacrificing production stability.\n\nENGINEERING HIGHLIGHTS\n\nAI-Powered Hiring Assistant — OpenAI GPT-4o · Tool Use · Streaming · NestJS\n\nDesigned and shipped a full conversational AI assistant embedded into a live recruitment workflow with tool-calling for structured resume parsing, JD drafting, and candidate evaluation. Implemented dual-mode architecture (streaming for chat UX, non-streaming for batch) within a single unified service.\n\nAsync Document Intelligence Pipeline — BullMQ · Redis · PDF/DOCX Processing · GCP\n\nArchitected a multi-stage async pipeline to ingest unstructured resumes (PDF, DOCX), extract structured data via AI, and update candidate records, all fully decoupled from the synchronous API layer using BullMQ job queues and Redis-backed state management.\n\nMulti-tenant SaaS Platform Architecture — NestJS · MongoDB · Redis · WebSockets · GitHub Actions\n\nSole backend architect on a production SaaS platform for Asia-Pacific markets designed the full multi-tenant data isolation model, role-based access control system, real-time event gateway, and a branch-based CI/CD pipeline that ships safely to GCP without a dedicated DevOps team.\n\nServerless Cost-Reduction Architecture — AWS Lambda · API Gateway · MongoDB · Node.js\n\nReplaced a fixed-cost backend infrastructure with a fully serverless architecture for a client's SaaS, reducing hosting costs significantly while adding automatic scaling. Covered schema design, Lambda function development, API Gateway configuration, and authentication end-to-end.\n\nEDUCATION\n\nB.Sc. Computer Science · Government College University, Faisalabad | 2014 – 2017\n\nCERTIFICATIONS (12+ · IBM & GOOGLE CLOUD)\n\nIntroduction to Generative AI — Google Cloud Training\n\nGenerative AI Fundamentals — Google Cloud Training\n\nCloud Computing Foundations — IBM / Google Cloud\n\nAI Fundamentals & Emerging Technologies — IBM\n\nCybersecurity Essentials — IBM\n\nWeb Development Fundamentals — IBM\n\nInformation Technology Fundamentals — IBM\n\nLANGUAGES\n\nEnglish (Professional Working Proficiency) Urdu (Native)"
+          },
+          "message": "Applicant created and applied successfully",
+          "statusCode": 201,
+          "timestamp": "2026-07-13T04:09:43.639Z",
+          "requestId": "6711a115-eedf-468b-b4ec-091657f6d39b"
+      }
+order: 1000

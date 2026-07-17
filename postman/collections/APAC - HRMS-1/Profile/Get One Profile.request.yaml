@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}profiles/me"
+method: GET
+headers:
+  Content-Type: application/json
+queryParams:
+  - key: email
+    value: samir@mailinator.com
+    disabled: true
+order: 6000

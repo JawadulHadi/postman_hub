@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}pipelines/{{pipelineId}}/duplicate"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

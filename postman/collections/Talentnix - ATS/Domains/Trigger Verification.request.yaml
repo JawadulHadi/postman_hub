@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}custom-domains/{{domainId}}/verify"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: ./.resources/Trigger Verification.resources/examples
+order: 3000

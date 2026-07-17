@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}messaging/templates/{{templateId}}"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 5000

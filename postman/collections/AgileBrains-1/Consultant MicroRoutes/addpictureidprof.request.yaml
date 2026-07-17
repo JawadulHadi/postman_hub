@@ -1,0 +1,21 @@
+$kind: http-request
+description: "As per the requirment consultant_profile can only be multiple types...other file fieldswill be singal file "
+url: "{{Server 1}}/api/addpictureidprof"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+body:
+  type: formdata
+  content:
+    - type: text
+      key: idtype
+      value: cnic
+    - type: file
+      key: idpic
+      src: []
+    - type: text
+      key: " fileorginalName"
+      value: ""
+examples: ./.resources/addpictureidprof.resources/examples
+order: 38000

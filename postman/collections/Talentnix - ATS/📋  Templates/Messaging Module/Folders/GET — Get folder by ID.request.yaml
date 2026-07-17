@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}messaging/folders/{{folderId}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

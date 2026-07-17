@@ -1,0 +1,13 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getAllApprovedConsaltantList
+method: POST
+headers:
+  Accept: "*/*"
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 7000

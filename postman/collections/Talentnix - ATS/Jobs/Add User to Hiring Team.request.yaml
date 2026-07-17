@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}jobs/{{jobId}}/hiring-team"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"userId\": \"{{userId}}\",\r
+
+    \    \"roleId\": \"{{roleId}}\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 6000

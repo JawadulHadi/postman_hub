@@ -1,0 +1,18 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/approve-consultant
+method: POST
+headers:
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+body:
+  type: json
+  content: |-
+    {
+        "consultantUserId": "6471ad908de6b80014a52da5"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 44000

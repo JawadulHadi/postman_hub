@@ -1,0 +1,52 @@
+$kind: http-request
+url: localhost:5002/api/UpadateProject
+method: POST
+body:
+  type: json
+  content: |-
+    {
+       "_id": "62852db2063d333538fbe024", 
+      "jobID": "io-ssm",
+      "projectTitleA": "Dev JOB A",
+      "projectTitleB": "Dev JOB B",
+      "workLocation": "ISB",
+      "carrerLevel": "senior",
+      "noOfPositions": "5",
+      "projectType": "native",
+      "duration": "one year",
+      "projectCategory": "Free Lancing",
+      "compensation": "Full",
+      "industry": "IT",
+      "projectdescription": "wela kam",
+      "projectResponsibilities": "koi ni",
+      "requiredSkills": [
+        {
+          "skillName": "C++",
+          "yearsOfExperience": 5
+        },
+        {
+          "skillName": "C++",
+          "yearsOfExperience": 5
+        }
+
+      ],
+      "optionalSkills": [
+        {
+          "skillName": "C++",
+          "yearsOfExperience": 5
+        },
+        {
+          "skillName": "C++",
+          "yearsOfExperience": 5
+        }
+      ],
+      "projectSeo": {
+        "metaTitle": "koi bi ni hai",
+        "metaDescription": "kea bolien hum ab"
+      }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 2000

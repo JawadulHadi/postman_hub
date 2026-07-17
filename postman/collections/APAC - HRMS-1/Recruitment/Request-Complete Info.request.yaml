@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}recruitment/complete-info/:CandidateId"
+method: POST
+pathVariables:
+  CandidateId: 695d1a07db03702d7ca1c1a6
+body:
+  type: json
+  content: ""
+order: 5000

@@ -1,0 +1,156 @@
+$kind: collection
+name: Talentnix - ATS
+description: |-
+  # 🎪 Talentnix || **Applicant Tracking System || Complete Project Guide**
+
+  The ATS API work in Postman has reached a strong structural milestone. The collection now covers the main ATS domains, including authentication, organisations, roles, teams, members, jobs, applications, candidates, tasks, careers, analytics, templates, messaging, scorecards, pipelines, and position templates. The Jobs area has been further broken down into clear workflow sections such as core CRUD, lifecycle, hiring team, notes, templates, job boards, company invitations, and public career page support.
+
+  From a delivery perspective, this means the API surface for the ATS platform is now largely mapped into a usable and organized Postman collection. The current setup also supports reusable environment-driven testing through shared variables and collection-level authentication, which makes it easier to validate workflows and collaborate across modules.
+
+  **Base URL variable:** `{{baseUrl}}`
+
+  Example:  
+  `https://apac-atsbe-dev.agilebrains.com/api/`
+
+  ## Authentication
+
+  All requests inherit Bearer token authentication from this collection.
+
+  Before running protected endpoints:
+
+  1. Select the correct environment
+      
+  2. Set `{{baseUrl}}`
+      
+  3. Run **Authentication → Login**
+      
+
+  The login flow is expected to populate:
+
+  - `{{jwtToken}}`
+      
+  - `{{userId}}`
+      
+  - `{{organizationId}}`
+      
+
+  ## Core Variables
+
+  | Variable | Purpose |
+  | --- | --- |
+  | `{{baseUrl}}` | API base URL including `/api/` |
+  | `{{jwtToken}}` | Bearer token for authenticated requests |
+  | `{{userId}}` | Current authenticated user |
+  | `{{organizationId}}` | Current organization |
+  | `{{jobId}}` | Active job |
+  | `{{candidateId}}` | Active candidate |
+  | `{{applicationId}}` | Active application |
+  | `{{pipelineId}}` | Active pipeline |
+  | `{{roleId}}` | Active role |
+  | `{{teamId}}` | Active team |
+  | `{{taskId}}` | Active task |
+  | `{{templateId}}` | Active messaging or job template |
+  | `{{folderId}}` | Active folder |
+  | `{{scorecardId}}` | Active scorecard |
+  | `{{positionId}}` | Active category or department ID |
+  | `{{jobTemplateId}}` | Active job template |
+  | `{{positionFolderId}}` | Active position template folder |
+  | `{{attachmentId}}` | Active attachment |
+  | `{{invitationToken}}` | Invitation token for member/company flows |
+  | `{{resetToken}}` | Password reset token |
+  | `{{categoryId}}` | Category ID for job posting |
+  | `{{departmentId}}` | Department ID for job posting |
+  | `{{hiringManagerId}}` | Hiring Manager ID for job posting |
+variables:
+  - key: applicationId
+    value: ""
+    secret: false
+  - key: attachmentId
+    value: ""
+    secret: false
+  - key: baseUrl
+    value: http://localhost:3030/api/
+    secret: false
+  - key: candidateId
+    value: ""
+    secret: false
+  - key: categoryId
+    value: ""
+    secret: false
+  - key: departmentId
+    value: ""
+    secret: false
+  - key: domainId
+    value: ""
+    secret: false
+  - key: emailId
+    value: ""
+    secret: false
+  - key: folderId
+    value: ""
+    secret: false
+  - key: hiringManagerId
+    value: ""
+    secret: false
+  - key: invitationToken
+    value: ""
+    secret: false
+  - key: jobId
+    value: ""
+    secret: false
+  - key: jobTemplateId
+    value: ""
+    secret: false
+  - key: jwtToken
+    value: ""
+    secret: false
+  - key: organizationId
+    value: ""
+    secret: false
+  - key: pipelineId
+    value: ""
+    secret: false
+  - key: positionFolderId
+    value: ""
+    secret: false
+  - key: positionId
+    value: ""
+    secret: false
+  - key: resetToken
+    value: ""
+    secret: false
+  - key: roleId
+    value: ""
+    secret: false
+  - key: scorecardId
+    value: ""
+    secret: false
+  - key: sessionId
+    value: ""
+    secret: false
+  - key: submissionId
+    value: ""
+    secret: false
+  - key: taskId
+    value: ""
+    secret: false
+  - key: teamId
+    value: ""
+    secret: false
+  - key: templateId
+    value: ""
+    secret: false
+  - key: userId
+    value: ""
+    secret: false
+  - key: email
+    value: ""
+    secret: false
+  - key: supabase_service_role_api_key_0vau
+    secret: true
+auth:
+  - id: bdfec163-d057-4dc6-bb90-7bb0f7955a93
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{jwtToken}}"

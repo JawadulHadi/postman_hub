@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://34.117.134.91/api/findOneProjectByJobId
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "jobid":"io-ssm-425"
+    }
+order: 6000

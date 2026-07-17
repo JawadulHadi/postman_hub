@@ -1,0 +1,21 @@
+$kind: http-request
+url: https://server.iagility.com/api/UpdateClientTimeZone
+method: POST
+headers:
+  Origin: https://www.iagility.com
+body:
+  type: json
+  content: "{\r
+
+    \    \"client\": {\r
+
+    \        \"client_timeZone\": \"ESTttt\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 28000

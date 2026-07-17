@@ -1,0 +1,9 @@
+$kind: collection
+description: "Endpoints related to user mission statements: adding new statements and reviewing/updating existing ones. Use these requests to manage goal or mission-oriented content tied to user profiles."
+auth:
+  - id: fb2d01ac-f835-4dcc-977b-0902f30c5ad0
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"
+order: 1000

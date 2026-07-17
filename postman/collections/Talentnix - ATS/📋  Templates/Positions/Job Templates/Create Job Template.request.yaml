@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}positionstemplate/job-templates"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: >-
+    {
+        "name": "Data Analyst",
+        "template": "We are looking for a detail-oriented Data Analyst to turn raw data into actionable insights...",
+        "folderId": "{{folderId}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

@@ -1,0 +1,30 @@
+$kind: http-request
+url: localhost:3080/api/UpadateJob
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+body:
+  type: json
+  content: " {\r
+
+    \            \"Job\": {\r
+
+    \                 \"_id\":  \"6579206fdf757a0015c50f67\",\r
+
+    \               \"status\": \"Closed\"\r
+
+    \              \r
+
+    \             \r
+
+    \            }\r
+
+    \        }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ycy}}"
+examples: ./.resources/updateJob.resources/examples
+order: 9000

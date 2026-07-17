@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}support"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"mnoor@apac.microagility.com\",\r
+
+    \    \"body\": \"<p>With Out Token</p>\"\r
+
+    }"
+auth:
+  type: noauth
+order: 1000

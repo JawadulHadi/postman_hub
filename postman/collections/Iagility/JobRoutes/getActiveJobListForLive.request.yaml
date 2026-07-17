@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{API_URL}}/user/getActiveJobListForLive"
+method: POST
+order: 11000

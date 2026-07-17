@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}tasks/{{taskId}}"
+method: PATCH
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "completed",
+      "notes": "Task completed - candidate moved to interview stage",
+      "completedAt": "2026-04-09T14:30:00.000Z"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 6000

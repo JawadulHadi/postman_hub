@@ -1,0 +1,15 @@
+$kind: http-request
+url: localhost:3080/api/getPendingJobCount
+method: POST
+headers:
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_15ku}}"
+examples: ./.resources/getPendingJobCount.resources/examples
+order: 1000

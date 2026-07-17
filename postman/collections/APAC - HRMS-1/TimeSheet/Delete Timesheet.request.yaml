@@ -1,0 +1,67 @@
+$kind: http-request
+description: |-
+  ## Delete Timesheet
+
+  Performs a **soft delete** on a timesheet record by setting its `isDeleted` flag to `true`. The record is not permanently removed from the database and can be restored if needed. Returns a `200 OK` with `data: null` on success.
+
+  **Endpoint:** `DELETE {{baseUrl}}timesheets/:id`
+
+  ---
+
+  ### Authentication
+  Requires a valid Bearer token passed via the `Authorization` header.
+  - **Header:** `Authorization: Bearer {{token}}`
+
+  ---
+
+  ### Path Parameters
+
+  | Parameter | Type | Required | Description |
+  |-----------|------|----------|-------------|
+  | `id` | String (ObjectId) | ✅ Yes | The unique MongoDB ObjectId of the timesheet to delete. Set via the `timesheetId` environment variable. |
+
+  ---
+
+  ### Request Body
+  None required.
+
+  ---
+
+  ### Response
+
+  #### ✅ 200 OK — Soft Delete Successful
+  ```json
+  {
+    "status": "success",
+    "message": "Timesheet deleted successfully.",
+    "data": null
+  }
+  ```
+  > The record is **not permanently removed**. The `isDeleted` field is set to `true` in the database.
+
+  ---
+
+  ### Error Responses
+
+  | Status | Reason |
+  |--------|--------|
+  | `400 Bad Request` | The provided `:id` is not a valid MongoDB ObjectId format. |
+  | `403 Forbidden` | The authenticated user does not own this timesheet. |
+  | `404 Not Found` | No timesheet found with the given `:id`, or it has already been deleted. |
+  | `401 Unauthorized` | Missing or invalid Bearer token. |
+
+  ---
+
+  ### Notes
+  - This is a **soft delete** — the timesheet record remains in the database with `isDeleted: true` and will no longer appear in list or get responses.
+  - To use this endpoint, set the `timesheetId` environment variable (automatically populated by the Upload Timesheet test script).
+  - Only the owner of the timesheet can delete it. Attempting to delete another user's timesheet returns `403 Forbidden`.
+url: "{{baseUrl}}timesheets/:id"
+method: DELETE
+pathVariables:
+  id: "{{timesheetId}}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 3000

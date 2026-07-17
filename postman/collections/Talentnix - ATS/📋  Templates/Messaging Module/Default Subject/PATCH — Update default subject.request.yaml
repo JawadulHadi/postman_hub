@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}messaging/default-subject"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: >-
+    {
+      "defaultSubject": "Re: [[company_name]] - [[company_user]] — [[position_title]] opportunity"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: ./.resources/PATCH — Update default subject.resources/examples
+order: 2000

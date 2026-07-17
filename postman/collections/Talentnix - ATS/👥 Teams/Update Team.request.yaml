@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}teams/{{teamId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "name": "Engineering Team",
+        "description": "Team responsible for engineering recruitment",
+        "members": {
+            "add": [
+                "{{userId}}"
+            ]
+        }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 5000

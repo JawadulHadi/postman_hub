@@ -1,0 +1,24 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getOneClient
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: "*/*"
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+body:
+  type: text
+  content: "{\r
+
+    \  \"id\": \"636a90fbf471570032b1ec83\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0cht}}"
+examples: ./.resources/getOneClient.resources/examples
+order: 7000

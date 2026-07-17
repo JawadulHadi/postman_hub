@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{API_URL}}/user/clientActivation"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "activationCode": "458224",
+        "_id": "68826cefc576c6b6a86aec8f"
+    }
+order: 12000

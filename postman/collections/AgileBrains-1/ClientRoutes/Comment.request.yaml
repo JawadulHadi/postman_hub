@@ -1,0 +1,37 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/Comment
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Comment\": {\r
+
+    \        \"CommetingPersonId\": \"635802f7afcf2d0014d06910\",\r
+
+    \        \"Flexibility\": \"Flexible\",\r
+
+    \        \"Negotiable\": \"Not Negotiable\",\r
+
+    \        \"consaltantComment\": \"sadsa\",\r
+
+    \        \"displayingId\": \"635802f7afcf2d0014d06913\",\r
+
+    \        \"maxRate\": \"40\",\r
+
+    \        \"minRate\": \"30\",\r
+
+    \        \"recruiterFeedback\": \"sadasdsa\",\r
+
+    \        \"type\": \"feed\",\r
+
+    \        \"_id\": \"635802f7afcf2d0014d06913\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0o0j}}"
+order: 27000

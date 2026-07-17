@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "name": "New flow",
+  "description": "",
+  "flow": {
+    "nodes": {
+      "SqqvnUsA": {
+        "type": "ev/endpoint@3",
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "config": {
+          "inputs": [],
+          "data": "",
+          "language": "json",
+          "allowAnyType": false
+        },
+        "ui": {
+          "data": {
+            "triggerType": "ev/endpoint@3"
+          },
+          "namedInputsExpanded": true
+        }
+      }
+    },
+    "modules": {},
+    "connections": {},
+    "annotations": {},
+    "forms": {},
+    "groups": {},
+    "ports": {},
+    "io": {},
+    "description": "",
+    "webhook": {
+      "payloadContent": "body-only",
+      "responseType": "default"
+    },
+    "meta": {},
+    "scenes": {},
+    "scenarios": {},
+    "config": {
+      "definitions": {},
+      "constants": {}
+    },
+    "attributes": {
+      "name": "New flow",
+      "latestVersion": null,
+      "parent": null,
+      "createdBy": 31569104,
+      "createdOn": "2026-04-12T08:23:31.118Z",
+      "updatedOn": "2026-05-04T18:02:56.370Z",
+      "fork": null,
+      "type": "module",
+      "workspace": "d33a45d2-04e4-4130-8ce8-d4c8f2bfb606",
+      "permissions": {
+        "canView": true,
+        "canExecute": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canDeploy": true,
+        "canUpdateRoles": false,
+        "canFork": false,
+        "canEditForkDetails": false,
+        "canAddComment": false,
+        "canResolveComment": false,
+        "canDeleteComment": false
+      },
+      "activeTargets": null
+    }
+  },
+  "lockbox": {},
+  "info": {
+    "_postman_id": "2bad7bf0-e31a-4458-b772-9c69177e3b72",
+    "_postman_cloud_id": "69db568289cb1aef8f251dd0"
+  },
+  "_postman_exported_at": "2026-07-15T01:55:47.002Z",
+  "_postman_exported_using": "Postman/Local Mode"
+}

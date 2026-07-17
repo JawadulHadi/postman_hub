@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--text-family-default, system-ui, sans-serif); color: var(--content-color-primary); padding: 16px; font-size: 13px; }
+  h1 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { font-size: 11px; color: var(--content-color-secondary); margin-bottom: 16px; }
+  h2 { font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  .section { margin-bottom: 16px; }
+
+  /* Summary pills */
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .pill { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .pill-ok   { background: #d4edda; color: #155724; }
+  .pill-warn { background: #fff3cd; color: #856404; }
+  .pill-err  { background: #f8d7da; color: #721c24; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { text-align: left; padding: 6px 8px; background: var(--background-color-secondary, #f5f5f5); font-weight: 600; border-bottom: 2px solid var(--border-color-default, #ddd); }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--border-color-default, #eee); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Status badges */
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+  .badge-blank  { background: #fff3cd; color: #856404; }
+  .badge-missing { background: #f8d7da; color: #721c24; }
+  .badge-ok     { background: #d4edda; color: #155724; }
+  .badge-auto   { background: #cce5ff; color: #004085; }
+
+  .req-list { font-size: 11px; color: var(--content-color-secondary); }
+  .req-list span { display: inline-block; background: var(--background-color-secondary, #f0f0f0); border-radius: 4px; padding: 1px 5px; margin: 1px 2px 1px 0; }
+
+  .note { font-size: 11px; color: var(--content-color-secondary); margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--border-color-default, #ccc); background: var(--background-color-secondary, #f9f9f9); border-radius: 0 4px 4px 0; }
+
+  .scroll-wrap { max-height: 420px; overflow-y: auto; }
+</style>
+</head>
+<body>
+
+<h1>🔍 TalentNix-ATS-3030 — Environment Audit</h1>
+<p class="subtitle">Checked against all {{variables}} used in the Talentnix - ATS collection</p>
+
+<div class="pills">
+  <div class="pill pill-ok">✅ 22 variables defined</div>
+  <div class="pill pill-warn">⚠️ 8 blank / empty</div>
+  <div class="pill pill-err">🚫 4 missing entirely</div>
+</div>
+
+<!-- MISSING VARIABLES -->
+<div class="section">
+  <h2>🚫 Missing Variables (not in environment at all)</h2>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>Variable</th><th>Status</th><th>Requests Affected</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>candidateId</code></td>
+        <td><span class="badge badge-missing">MISSING</span></td>
+        <td class="req-list"><span>Create Application</span></td>
+      </tr>
+      <tr>
+        <td><code>emailId</code></td>
+        <td><span class="badge badge-missing">MISSING</span></td>
+        <td class="req-list"><span>Get Email Tracking</span></td>
+      </tr>
+      <tr>
+        <td><code>sessionId</code></td>
+        <td><span class="badge badge-missing">MISSING</span></td>
+        <td class="req-list"><span>Archive a Session</span> <span>End Session</span></td>
+      </tr>
+      <tr>
+        <td><code>submissionId</code></td>
+        <td><span class="badge badge-missing">MISSING</span></td>
+        <td class="req-list"><span>Delete Submission</span> <span>Get Submission</span> <span>Update Submission</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- BLANK VARIABLES -->
+<div class="section">
+  <h2>⚠️ Blank Variables (defined but empty value)</h2>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>Variable</th><th>Status</th><th>Note</th><th>Requests Affected</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>applicationId</code></td>
+        <td><span class="badge badge-blank">BLANK</span></td>
+        <td><span class="badge badge-auto">auto-populated</span></td>
+        <td class="req-list"><span>Add Application Note</span> <span>Assign Application</span> <span>Create Task</span> <span>Delete Application</span> <span>Get Application by ID</span> <span>Get Submissions by Application</span> <span>Incoming Webhook</span> <span>Job Scorecard Submission</span> <span>Move Application Stage</span> <span>Update Application Status</span></td>
+      </tr>
+      <tr>
+        <td><code>taskId</code></td>
+        <td><span class="badge badge-blank">BLANK</span></td>
+        <td><span class="badge badge-auto">auto-populated</span></td>
+        <td class="req-list"><span>Add Task Comment</span> <span>Delete Task</span> <span>Get Task by ID</span> <span>Update Task</span></td>
+      </tr>
+      <tr>
+        <td><code>attachmentId</code></td>
+        <td><span class="badge badge-blank">BLANK</span></td>
+        <td><span class="badge badge-auto">auto-populated</span></td>
+        <td class="req-list"><span>Upload Attachments</span></td>
+      </tr>
+      <tr>
+        <td><code>invitationToken</code></td>
+        <td><span class="badge badge-blank">BLANK</span></td>
+        <td><span class="badge badge-auto">auto-populated</span></td>
+        <td class="req-list"><span>Accept Invitation</span> <span>Get Invitation Details</span></td>
+      </tr>
+      <tr>
+        <td><code>resetToken</code></td>
+        <td><span class="badge badge-blank">BLANK</span></td>
+        <td><span class="badge badge-auto">auto-populated</span></td>
+        <td class="req-list"><span>Reset Password</span> <span>Validate Reset Token</span></td>
+      </tr>
+      <tr>
+        <td><code>positionId</code></td>
+        <td><span class="badge badge-blank">BLANK</span></td>
+        <td>Needs manual seed</td>
+        <td class="req-list"><span>Positions module requests</span></td>
+      </tr>
+      <tr>
+        <td><code>jobTemplateId</code></td>
+        <td><span class="badge badge-blank">BLANK</span></td>
+        <td>Needs manual seed</td>
+        <td class="req-list"><span>Delete Job Template</span> <span>Get Job Template by ID</span> <span>Update Job Template</span></td>
+      </tr>
+      <tr>
+        <td><code>positionFolderId</code></td>
+        <td><span class="badge badge-blank">BLANK</span></td>
+        <td>Needs manual seed</td>
+        <td class="req-list"><span>Delete Folder</span> <span>Get Folder by ID</span> <span>Update Folder</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- HEALTHY VARIABLES -->
+<div class="section">
+  <h2>✅ Populated Variables (all good)</h2>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>Variable</th><th>Value (truncated)</th></tr></thead>
+    <tbody>
+      <tr><td><code>baseUrl</code></td><td>http://localhost:3030/api/</td></tr>
+      <tr><td><code>jwtToken</code></td><td>eyJhbGci… (JWT present)</td></tr>
+      <tr><td><code>userId</code></td><td>6a544e33…</td></tr>
+      <tr><td><code>organizationId</code></td><td>6a501f72…</td></tr>
+      <tr><td><code>email</code></td><td>jawadbukhari100@gmail.com</td></tr>
+      <tr><td><code>password</code></td><td>••••••••</td></tr>
+      <tr><td><code>roleId</code></td><td>6a544c2e…</td></tr>
+      <tr><td><code>pipelineId</code></td><td>6a544992…</td></tr>
+      <tr><td><code>scorecardId</code></td><td>6a544acd…</td></tr>
+      <tr><td><code>folderId</code></td><td>6a544a00…</td></tr>
+      <tr><td><code>templateId</code></td><td>69ff5fa6…</td></tr>
+      <tr><td><code>jobId</code></td><td>6a546ada…</td></tr>
+      <tr><td><code>teamId</code></td><td>6a544df4…</td></tr>
+      <tr><td><code>testEmail</code></td><td>jawadbukahri100@gmail.com</td></tr>
+      <tr><td><code>testPhone</code></td><td>+923467248414</td></tr>
+      <tr><td><code>orgSlug</code></td><td>aero-nexus-inc</td></tr>
+      <tr><td><code>categoryId</code></td><td>6a546062…</td></tr>
+      <tr><td><code>departmentId</code></td><td>6a546062…</td></tr>
+      <tr><td><code>department</code></td><td>APAC - Collection</td></tr>
+      <tr><td><code>applicantId</code></td><td>69ffe09a…</td></tr>
+      <tr><td><code>hiringManagerId</code></td><td>6a544e33…</td></tr>
+      <tr><td><code>message_folder_Id</code></td><td>6a546121…</td></tr>
+      <tr><td><code>publicSlug</code></td><td>6a5457-senior-software-engineer-backend</td></tr>
+      <tr><td><code>domainId</code></td><td>6a5466c5…</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="note">
+  ⚠️ <strong>testEmail typo detected:</strong> <code>testEmail</code> is set to <code>jawadbukahri100@gmail.com</code> — note the transposed letters (<em>bukahri</em> vs <em>bukhari</em>). Verify this is intentional or correct it.
+</div>
+
+</body>
+</html>

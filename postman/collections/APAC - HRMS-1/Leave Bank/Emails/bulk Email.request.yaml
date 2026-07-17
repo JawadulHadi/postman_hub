@@ -1,0 +1,39 @@
+$kind: http-request
+url: "{{baseUrl}}leavebank/emails/bulk/?month=december&year=2025"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: "{{token}}"
+queryParams:
+  - key: month
+    value: december
+  - key: department
+    value: Solutions Delivery Team
+    disabled: true
+  - key: year
+    value: "2025"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      // Bulk Email
+      pm.test("Status code is 200 or 400", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 400]);
+      });
+
+      if (pm.response.code === 200) {
+          var jsonData = pm.response.json();
+          pm.test("Response has message field", function () {
+              pm.expect(jsonData).to.have.property("message");
+          });
+      } else if (pm.response.code === 400) {
+          var jsonData = pm.response.json();
+          pm.test("Error response has message field", function () {
+              pm.expect(jsonData).to.have.property("message");
+          });
+      }
+    language: text/javascript
+order: 1000

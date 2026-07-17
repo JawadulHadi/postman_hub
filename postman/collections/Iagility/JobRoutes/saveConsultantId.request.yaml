@@ -1,0 +1,25 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/saveConsultantId
+method: POST
+headers:
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": \"6564635d8e91ab001432e17e\",\r
+
+    \    \"Consultant_Jobs\":  [\r
+
+    \            \"65644ee8fd9a890013fda2cb\", \"6555c75c5cbc7135b41c9ac9\"\r
+
+    \        ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 20000

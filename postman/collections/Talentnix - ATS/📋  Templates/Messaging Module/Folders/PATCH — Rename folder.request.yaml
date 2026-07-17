@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}messaging/folders/{{folderId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Onboarding & Welcome Templates"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

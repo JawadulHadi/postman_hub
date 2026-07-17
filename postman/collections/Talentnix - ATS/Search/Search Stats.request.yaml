@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}search/stats"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 2000

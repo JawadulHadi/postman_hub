@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{Server 1}}/api/addResumeConsultant"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+body:
+  type: formdata
+  content:
+    - type: file
+      key: consultant_resume
+      src: []
+    - type: text
+      key: Resume_Title
+      value: |-
+        {
+        	
+        		"Resume_Title": "jessff"
+        	
+        }
+order: 13000

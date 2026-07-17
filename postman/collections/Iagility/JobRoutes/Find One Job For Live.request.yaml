@@ -1,0 +1,11 @@
+$kind: http-request
+url: https://devserver.iagility.com/user/findOneJobForLive
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"62fa3c36a3882400155979a3\"\r
+
+    }"
+order: 13000

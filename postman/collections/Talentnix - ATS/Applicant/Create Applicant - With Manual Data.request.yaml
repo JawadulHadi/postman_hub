@@ -1,0 +1,28 @@
+$kind: http-request
+name: "Create Applicant : With Manual Data"
+url: "{{baseUrl}}applicants"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: jobId
+      value: "{{jobId}}"
+    - type: text
+      key: currentStageId
+      value: 65b000000000000000000001
+    - type: text
+      key: applicant
+      value: '{"firstName":"John","lastName":"Doe","email":"jawadbukhari50@gmail.com","preferredLocation":"Singapore
+        / Remote
+        APAC","desiredSalary":{"currency":"SGD","amount":9500,"period":"monthly"},"currentSalary":8200,"expectedSalary":10000,"skills":["NestJS","TypeScript"],"workHistory":[{"company":"Acme
+        Pte Ltd","title":"Senior Backend
+        Engineer","startDate":"2022-03-01","currentWork":true}],"education":[{"institution":"NUS","fieldOfStudy":"Computer
+        Science","startDate":"2014-08-01","endDate":"2018-05-31"}]}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 7000

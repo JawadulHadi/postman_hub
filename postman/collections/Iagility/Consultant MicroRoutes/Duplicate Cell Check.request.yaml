@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{API_URL}}/user/duplicatieCellCheack"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"cell\":\"+923117248414\"\r
+
+    }"
+order: 46000

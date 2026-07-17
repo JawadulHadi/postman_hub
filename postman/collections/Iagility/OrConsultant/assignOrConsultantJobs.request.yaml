@@ -1,0 +1,29 @@
+$kind: http-request
+url: https://server.iagility.com/api/assignOrConsultantJobs
+method: POST
+headers:
+  Origin: https://www.iagility.com
+body:
+  type: json
+  content: "{\r
+
+    \     \"OrconsultantIDs\": [\"655b43b70678c4001408ceb8\"],\r
+
+    \   \"Consultant_jobs\": {\r
+
+    \       \"JOBID\": \"654b2b1efcd8610014054c65\",\r
+
+    \       \"status\": \"Pending\",\r
+
+    \       \"Project_Summry\": \"testing Project Summry\"\r
+
+    \       \r
+
+    \   }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 10000

@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}scorecards/folders/{{folderId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: json
+  content: |-
+    {
+      "name": "Updated Folder Name"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 5000

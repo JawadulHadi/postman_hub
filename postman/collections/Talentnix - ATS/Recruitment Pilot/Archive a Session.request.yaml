@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}pilot/sessions/{{sessionId}}/archive"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

@@ -1,0 +1,19 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/OrgetConsultantByUserId
+method: POST
+headers:
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"653804215e10850014e9122f\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 8000

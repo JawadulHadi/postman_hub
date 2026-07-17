@@ -1,0 +1,16 @@
+$kind: http-request
+url: https://server.agilebrains.com/api/deleteOr
+method: POST
+headers:
+  Origin: https://www.agilebrains.com
+body:
+  type: json
+  content: |-
+    {
+        "userid":"6576e5f09662a20014493cda"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0a2n}}"
+order: 6000

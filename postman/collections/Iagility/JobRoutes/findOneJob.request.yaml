@@ -1,0 +1,18 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/findOneJob
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"id\": \"65543cc470d9180015f9faa0\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 8000

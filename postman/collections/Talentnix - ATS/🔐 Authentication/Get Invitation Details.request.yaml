@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}auth/invitation/{{invitationToken}}"
+method: GET
+auth:
+  type: noauth
+examples: .resources/Get Invitation Details.resources/examples
+order: 4000

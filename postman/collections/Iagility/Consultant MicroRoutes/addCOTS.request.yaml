@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{Server 1}}/api/addCotsConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"COTS\": {\r
+
+    \    \"cots_skill_type\": \"main\",\r
+
+    \    \"cots_skill_id_if_type_defulat\": \"5dbb0d3d2cbc9c1260c7eb6f\",\r
+
+    \    \"cots_skill_name_other\": \"rich guys\"\r
+
+    \  }\r
+
+    }"
+order: 19000

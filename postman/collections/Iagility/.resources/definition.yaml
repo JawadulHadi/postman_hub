@@ -1,0 +1,33 @@
+$kind: collection
+description: |-
+  The Iagility collection is a parallel and extended version of the AgileBrains collection, covering the complete backend API surface of the iAgility consulting platform. It contains 217 requests organized across 14 folders:
+
+  - **Technical Skill Route** — CRUD operations for managing technical skills (create, list, search, find one).
+  - **Business Skill Route** — Endpoints for managing business and soft skills linked to consultant profiles.
+  - **ClientRoutes** — 32 endpoints for client management: listing clients, time zones, comments, meetings, and dashboard routing.
+  - **JobRoutes** — 23 endpoints covering the full job posting lifecycle: create, update, delete, search, status transitions, and submission skill lookups.
+  - **User microRoutes** — Core user account operations: registration, login, profile updates, and account management.
+  - **Consultant MicroRoutes** — The largest folder (70 requests) covering the full consultant lifecycle: onboarding, profile management, availability, submissions, and dashboard flows. Includes a nested **ALL Consultant Filter** sub-folder.
+  - **OrConsultant** — 11 endpoints for organization-level consultant management and assignment workflows.
+  - **Application** — 33 endpoints managing the job application lifecycle: submission, interview scheduling (suggest/accept), offer generation, hiring decisions, and acknowledgement flows.
+  - **COTS Routes** — Commercial Off-The-Shelf integration routes.
+  - **adminRoutes** — 11 administrative endpoints for user management, platform configuration, and oversight.
+  - **PublicProjects** — Endpoints for managing and displaying public-facing project listings.
+  - **talentSearch** — Talent discovery and search functionality.
+  - **FCM** — Firebase Cloud Messaging endpoints for push notification delivery.
+  - **Contact Us Form** — Public contact form submission endpoint.
+
+  Requests target both local development servers (`localhost:3080`) and the live `devserver.iagility.com` endpoint, with some requests using the `{{API_URL}}` environment variable.
+variables:
+  Server 1: http://35.190.41.205
+  Server 2: localhost:3080/api
+  id: ""
+  ids: ""
+  email: ""
+  emails: ""
+auth:
+  - id: 73a2b90d-169b-4326-a7f1-c7a4b6cc412b
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: <<token>>

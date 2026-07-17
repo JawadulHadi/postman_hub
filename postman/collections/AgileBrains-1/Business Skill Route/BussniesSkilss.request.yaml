@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{Server 1}}/api/BussniesSkilss"
+method: GET
+headers:
+  Accept: "*/*"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_148d}}"
+examples: ./.resources/BussniesSkilss.resources/examples
+order: 1000

@@ -1,0 +1,42 @@
+$kind: http-request
+url: "{{API_URL}}/user/login"
+method: POST
+headers:
+  - key: Cache-Control
+    value: no-cache
+  - key: Postman-Token
+    value: <calculated when request is sent>
+  - key: Content-Type
+    value: application/json
+  - key: Content-Length
+    value: <calculated when request is sent>
+  - key: Host
+    value: <calculated when request is sent>
+  - key: User-Agent
+    value: PostmanRuntime/7.39.1
+  - key: Accept
+    value: "*/*"
+  - key: Accept-Encoding
+    value: gzip, deflate, br
+  - key: Connection
+    value: keep-alive
+  - key: user-agent
+    value: Mozilla
+    disabled: true
+body:
+  type: json
+  content: |-
+    {
+        "username": "jawadulhadi@iagility.com",
+        "password": "ABC123456"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 6000

@@ -1,0 +1,35 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/saveCharity
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Application\": {\r
+
+    \        \"_id\": \"641839b26d28620b08506cb0\",\r
+
+    \    \"charity\": {\r
+
+    \         \"disasterRelief\": \"10%\",\r
+
+    \            \"foodSecurity\": \"30%\",\r
+
+    \            \"giftOfSight\": \"20%\",\r
+
+    \            \"globalHealth\": \"20%\",\r
+
+    \            \"knowledgeOfLife\": \"10%\",\r
+
+    \            \"waterForLife\": \"10%\"\r
+
+    \            }\r
+
+    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 28000

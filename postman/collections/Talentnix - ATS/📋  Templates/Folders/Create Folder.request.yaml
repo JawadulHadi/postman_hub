@@ -1,0 +1,17 @@
+$kind: http-request
+description: Create a new scorecard folder. Sets `{{folderId}}` via test script.
+url: "{{baseUrl}}scorecards/folders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Job Scorecard"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

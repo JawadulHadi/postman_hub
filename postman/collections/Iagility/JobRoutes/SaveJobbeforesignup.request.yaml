@@ -1,0 +1,113 @@
+$kind: http-request
+url: https://server.iagility.com/api/SaveJobbeforesignup
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+  origin: https://www.iagility.com
+body:
+  type: json
+  content: "{\r
+
+    \    \"Job\": {\r
+
+    \        \"title\": \"Marketing Manager\",\r
+
+    \        \"JobType\": \"permanent\",\r
+
+    \        \"Duration\": {\r
+
+    \            \"year\": \"3\",\r
+
+    \            \"month\": \"1\"\r
+
+    \        },\r
+
+    \        \"location\": \"G-11, Markaz, Islamabad\",\r
+
+    \        \"careerLevel\": \"entry\",\r
+
+    \        \"companyName\": \"PPUIO\",\r
+
+    \        \"NoofPostions\": \"1\",\r
+
+    \        \"JobCategory\": \"Web Development\",\r
+
+    \        \"industry\": \"I.T\",\r
+
+    \        \"Projecttype\": \"Web Development\",\r
+
+    \        \"expected_start_date\": \"27/05/2022\",\r
+
+    \        \"JobResponsibilites\": \"Web Development\",\r
+
+    \        \"status\": \"Pending\",\r
+
+    \        \"ApprovelStatus\": \"Not Active\",\r
+
+    \        \"remote_work_option\": {\r
+
+    \            \"status\": \"Yes\",\r
+
+    \            \"percentage\": \"50\"\r
+
+    \        },\r
+
+    \        \"hourly_rate\": {\r
+
+    \            \"min\": \"5\",\r
+
+    \            \"max\": \"10\"\r
+
+    \        },\r
+
+    \        \"skills\": [\r
+
+    \            {\r
+
+    \                \"title\": \"Talikng\",\r
+
+    \                \"no_of_years\": \"1\"\r
+
+    \            }\r
+
+    \        ],\r
+
+    \        \"optionalskills\": [\r
+
+    \            {\r
+
+    \                \"title\": \"Managemnet\",\r
+
+    \                \"no_of_years\": \"1\"\r
+
+    \            }\r
+
+    \        ],\r
+
+    \        \"traveling\": {\r
+
+    \            \"status\": \"Yes\",\r
+
+    \            \"reason\": \"Affordable\"\r
+
+    \        },\r
+
+    \        \"projectSeo\": {\r
+
+    \            \"metaTitle\": \"X\",\r
+
+    \            \"metaDescription\": \"Y\"\r
+
+    \        },\r
+
+    \        \"ClientID\": \"6471abc5ea6e7a003245bc5f\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 17000

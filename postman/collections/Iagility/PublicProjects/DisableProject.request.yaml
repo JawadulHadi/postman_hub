@@ -1,0 +1,14 @@
+$kind: http-request
+url: localhost:3080/api/DisableProject
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "id":"61d6e480c53fef45409b5abb"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 5000

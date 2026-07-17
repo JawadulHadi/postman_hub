@@ -1,0 +1,19 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/saveReviewJobs
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \"Review_jobs\": {\r
+
+    \    \"JOBID\": \"6391e3a82f1d180014eee43e\"\r
+
+    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 60000

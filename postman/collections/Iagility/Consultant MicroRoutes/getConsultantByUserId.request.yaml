@@ -1,0 +1,23 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getConsultantByUserId
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: "*/*"
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+body:
+  type: text
+  content: "{\r
+
+    \  \"id\": \"65376567375ef4001426dcb5\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 49000

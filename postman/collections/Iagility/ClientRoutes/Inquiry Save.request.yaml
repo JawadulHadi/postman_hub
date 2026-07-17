@@ -1,0 +1,23 @@
+$kind: http-request
+url: localhost:3080/api/InquirySave
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Inquiry\": {\r
+
+    \        \"InquiryType\": \"Client Inquiry\",\r
+
+    \        \"InquiryText\": \"Tobacco was discovered in America for the first time. Its widespread cultivation with the assistance of negro-slaves made it one of the most important export items in the American economy. Tobacco was also grown in other parts of the world, including Burma and Cuba. Cigarettes made of tobacco rolled in tissue paper aided in the spread of a very harmful habit among the West’s so-called advanced countries. It then spread to various other countries around the world. Attractive packaging and expert advertising aided in spreading the addiction to smoking cigarettes even among the poorest segments of the populationHowever, it has recently been discovered that smoking causes a variety of serious physical ailments, that include from coughing, sore throat, laryngitis, and asthma to the fatal disease cancer. Furthermore, even people who are unintentionally exposed to cigarette smoke while in the company of a smoker can develop any of these diseases. This demonstrates how hazardous the habit of smoking cigarettes is. It has been discovered that quitting smoking can cure a variety of diseases. As a result, we should all avoid the bad habit of smoking cigaretteTobacco was discovered in America for the first time. Its widespread cultivation with the assistance of negro-slaves made it one of the most important export items in the American economy. Tobacco was also grown in other parts of the world, including Burma and Cuba. Cigarettes made of tobacco rolled in tissue paper aided in the spread of a very harmful habit among the West’s so-called advanced countries. It then spread to various other countries around the world. Attractive packaging and expert advertising aided in spreading the addiction to smoking cigarettes even among the poorest segments of the populationHowever, it has recently been discovered that smoking causes a variety of serious physical ailments, that include from coughing, sore throat, laryngitis, and asthma to the fatal disease cancer. Furthermore, even people who are unintentionally exposed to cigarette smoke while in the company of a smoker can develop any of these diseases. This demonstrates how hazardous the habit of smoking cigarettes is. It has been discovered that quitting smoking can cure a variety of diseases. As a result, we should all avoid the bad habit of smoking cigarette\"\r
+
+    \r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 23000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/RemoveReviewJobs
+method: POST
+body:
+  type: json
+  content: "{ \r
+
+    \    \"JOBID\": \"6346927ee6344a0013f00a64\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11n2}}"
+order: 62000

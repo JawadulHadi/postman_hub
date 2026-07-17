@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getHiring
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\" : \"642165a93d13b00048d6c6d8\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRoRGF0YSI6eyJpZCI6IjYyYjJmOGNlM2U1ZjE2MzAzYzgxZmIzMSIsInBlcm1pc3Npb24iOiJhZG1pbiIsInVzZXJUeXBlIjoiYWRtaW4iLCJMb2dpbkNvdW50IjoxMDI0LCJMYXN0TG9naW4iOiJNb24gTWFyIDI3IDIwMjMgMDk6MjE6MTYgR01UKzAwMDAgKENvb3JkaW5hdGVkIFVuaXZlcnNhbCBUaW1lKSIsImVtYWlsIjoibXVudGF6aXJtZWhkaUBpYWdpbGl0eS5jb20iLCJuYW1lIjoiTWVoZGkgQnVraGFyaSIsImZjbV90b2tlbiI6ImNleG1UNzU4Unl5cEVpT1VKckZoalY6QVBBOTFiSG9LSTE1T0dhbHlLZHlwc3p4dFBXTDZYWnRBRkZsUVFTOGFUYlNiMmdlNlhKOG1jTlprd0hQRjNiVWtadERjS2I4UjFMQkZSWjZYQlRrZnB0VzY5SXFaOWF2RnliTDN3aFJxencweE13cndqaWRFbVE2X1cwNWo4ZGJfbzdUdjQyMUYtT24ifSwiaWF0IjoxNjc5OTA4ODc3LCJleHAiOjIyMzQ5MDg4Nzd9.ZgyXUio6CopQmUQK43wQHngFkUe4mWD62-r7Deda3_w
+order: 32000

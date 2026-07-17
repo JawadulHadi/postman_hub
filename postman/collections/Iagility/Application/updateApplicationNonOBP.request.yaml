@@ -1,0 +1,23 @@
+$kind: http-request
+url: localhost:3080/api/updateApplicationNonOBP
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Application\": {\r
+
+    \        \"_id\": \"63f89a4e103d65001329ceed\",\r
+
+    \        \"status\": \"acknowledgement_sent_to_consultant(N_OBP)\"\r
+
+    \r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 24000

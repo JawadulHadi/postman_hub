@@ -1,0 +1,19 @@
+$kind: http-request
+url: localhost:3080/api/updateProfilePicConsultant
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+body:
+  type: formdata
+  content:
+    - type: file
+      key: profile_picture
+      src:
+        - /D:/Pictures/5512c13361cf0e4596b745b86212fe1a.jpg
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 7000

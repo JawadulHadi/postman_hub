@@ -1,0 +1,10 @@
+$kind: http-request
+url: localhost:3010/api/getOpenJobCount
+method: POST
+headers:
+  Accept: "*/*"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 14000

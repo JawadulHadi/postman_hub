@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{API_URL}}/api/getConsultantjobscount"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": \"65f40aa349c599001411f8df\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 62000

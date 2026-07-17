@@ -1,0 +1,133 @@
+owner: "31569104"
+team: "5864687"
+lastUpdatedBy: "31569104"
+lastRevision: 1784080320000
+name: TalentNix-ATS-Dev
+color: 0
+values:
+  - key: baseUrl
+    value: https://apac-atsbe-dev.agilebrains.com/api/
+    enabled: true
+    description: Base URL for API requests (include trailing slash)
+  - key: jwtToken
+    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YTU0NGUzMzkzYjk5ODY1NTBkYjEyZTUiLCJlbWFpbCI6Imphd2FkYnVraGFyaTEwMEBnbWFpbC5jb20iLCJmdWxsTmFtZSI6Ikphd2FkIEJ1a2hhcmkiLCJhdmF0YXIiOm51bGwsIm9yZ2FuaXphdGlvbklkIjoiNmE1MDFmNzIzMWU4MGNlY2EwYjNkMzczIiwicm9sZSI6IjZhNTQ0YzJlOTNiOTk4NjU1MGRiMTJhZiIsImlhdCI6MTc4MzkxNzYzNSwiZXhwIjoxNzg2NTA5NjM1fQ.3YyaqhiPy_m4YusQj6UfqUMn0c2iyIEPJfrIi0SNvLE
+    enabled: true
+  - key: userId
+    value: 6a544e3393b9986550db12e5
+    enabled: true
+    description: Authenticated user ID — auto-populated by Login
+  - key: organizationId
+    value: 6a501f7231e80ceca0b3d373
+    enabled: true
+    description: Organization ID — auto-populated by Login
+  - key: email
+    value: jawadbukhari100@gmail.com
+    enabled: true
+    description: Login email
+  - key: password
+    value: 3m]>[P%,Fr/JhMa
+    enabled: true
+    description: Login password
+  - key: invitationToken
+    value: ""
+    enabled: true
+    description: Invitation token — auto-populated by Invite Member
+  - key: resetToken
+    value: ""
+    enabled: true
+    description: Password-reset token — auto-populated by Forgot Password
+  - key: roleId
+    value: 6a544c2e93b9986550db12af
+    enabled: true
+    description: Role ID — auto-populated by Create/List Role
+  - key: pipelineId
+    value: 6a54499293b9986550db127b
+    enabled: true
+    description: Pipeline ID — auto-populated by Create Pipeline
+  - key: scorecardId
+    value: 6a544acd93b9986550db129c
+    enabled: true
+    description: Scorecard ID — auto-populated by Create Scorecard
+  - key: folderId
+    value: 6a544a0093b9986550db1284
+    enabled: true
+    description: Folder ID (scorecards/messaging) — auto-populated by Create Folder
+  - key: templateId
+    value: 69ff5fa6dbb2f885ae0254ef
+    enabled: true
+    description: Messaging template ID — auto-populated by Create Template
+  - key: attachmentId
+    value: ""
+    enabled: true
+    description: Attachment ID — auto-populated by Upload Attachment
+  - key: positionId
+    value: ""
+    enabled: true
+    description: Position template record ID (category/dept) — auto-populated
+  - key: jobTemplateId
+    value: ""
+    enabled: true
+    description: Job template ID for position templates — auto-populated
+  - key: positionFolderId
+    value: ""
+    enabled: true
+    description: Position template folder ID — auto-populated
+  - key: jobId
+    value: 6a546ada93b9986550db2047
+    enabled: true
+    description: Job ID — auto-populated by Create/List Job
+  - key: applicationId
+    value: ""
+    enabled: true
+    description: Application ID — auto-populated by Create Application
+  - key: teamId
+    value: 6a544df493b9986550db12ce
+    enabled: true
+    description: Team ID — auto-populated by Create Team
+  - key: taskId
+    value: ""
+    enabled: true
+    description: Task ID — auto-populated by Create Task
+  - key: testEmail
+    value: jawadbukahri100@gmail.com
+    enabled: true
+    description: Test email address for creating test data
+  - key: testPhone
+    value: "+923467248414"
+    enabled: true
+    description: Test phone number for creating test data
+  - key: orgSlug
+    value: aero-nexus-inc
+    enabled: true
+    description: Organization slug
+  - key: categoryId
+    value: 6a54606293b9986550db197e
+    enabled: true
+    description: Category ID for job posting
+  - key: departmentId
+    value: 6a54606293b9986550db1980
+    enabled: true
+    description: Department ID for job posting
+  - key: department
+    value: APAC - Collection
+    enabled: true
+    description: Department name
+  - key: applicantId
+    value: 69ffe09a011d51d5d6e22232
+    enabled: true
+    description: Applicant ID
+  - key: hiringManagerId
+    value: 6a544e3393b9986550db12e5
+    enabled: true
+    description: Hiring Manager ID for job posting
+  - key: message_folder_Id
+    value: 6a54612493b9986550db198e
+    enabled: true
+  - key: publicSlug
+    value: 6a5457-senior-software-engineer-backend
+    enabled: true
+  - key: domainId
+    value: 6a5466c593b9986550db1e98
+    enabled: true
+createdAt: 2026-07-13T03:25:06.000Z
+updatedAt: 2026-07-15T01:52:00.000Z

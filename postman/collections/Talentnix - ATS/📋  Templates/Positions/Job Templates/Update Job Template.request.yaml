@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}positionstemplate/job-templates/{{jobTemplateId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "Updated Template Name",
+      "template": "<h1>Updated Content</h1>",
+      "folderId": "new_folder_id"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

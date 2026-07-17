@@ -1,0 +1,90 @@
+$kind: http-request
+description: |-
+  # Request: Add Profile Picture
+
+  `POST {{baseUrl}}profiles/profile-picture`
+
+  **Purpose**  
+  Upload or set the profile picture for the currently authenticated user.
+
+  **Headers**
+
+  - `Authorization: Bearer {{token}}`
+      
+  - `Content-Type: multipart/form-data`
+      
+
+  **Body (form-data)**
+
+  | Key | Type | Required | Description |
+  | --- | --- | --- | --- |
+  | `file` | File | Yes | Image file to be used as avatar. |
+  | `cropX` | Text | No | Optional crop start X coordinate. |
+  | `cropY` | Text | No | Optional crop start Y coordinate. |
+  | `cropWidth` | Text | No | Optional crop width. |
+  | `cropHeight` | Text | No | Optional crop height. |
+
+  **Sample Response (200)**
+
+  ``` json
+  {    "message": "Profile picture uploaded successfully",    "profile": {        "id": "123",        "fullName": "John Doe",        "email": "john.doe@example.com",        "avatarUrl": "https://.../avatars/123.png"    }}
+
+   ```
+
+  **Error Responses**
+
+  - `400 Bad Request` – Invalid file or unsupported format.
+      
+  - `401 Unauthorized` – Missing/invalid auth token.
+      
+  - `500 Internal Server Error` – Server-side issue while processing the upload.
+      
+
+  ---
+
+  ## Request: Remove Profile Picture
+
+  `DELETE {{baseUrl}}profiles/profile-picture`
+
+  **Purpose**  
+  Remove the current user’s profile picture and optionally revert to a default avatar.
+
+  **Headers**
+
+  - `Authorization: Bearer {{token}}`
+      
+
+  **Body**  
+  No body.
+
+  **Sample Response (200)**
+
+  ``` json
+  {    "message": "Profile picture removed successfully",    "profile": {        "id": "123",        "fullName": "John Doe",        "email": "john.doe@example.com",        "avatarUrl": null    }}
+
+   ```
+
+  **Error Responses**
+
+  - `401 Unauthorized` – Missing/invalid auth token.
+      
+  - `404 Not Found` – No profile picture to remove.
+      
+  - `500 Internal Server Error` – Server-side error.
+url: "{{baseUrl}}profiles/profile-picture"
+method: POST
+headers:
+  Authorization: Bearer YOUR_JWT_TOKEN
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: postman-cloud:///1f1754ea-8003-4200-841c-5fceef16f210
+      description: "Profile Pictures "
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+examples: ./.resources/Add Profile Picture.resources/examples
+order: 3000

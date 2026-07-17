@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}messaging/templates"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: Application Received
+    - type: text
+      key: subject
+      value: Thank you for applying — [[position_title]] at [[company_name]]
+    - type: text
+      key: body
+      value: <p>Hi [[candidate_first_name]],</p><p>We have received your application
+        for <strong>[[position_title]]</strong>. Our team will review it
+        shortly.</p><p>Best regards,<br>[[company_user_first_name]]</p>
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

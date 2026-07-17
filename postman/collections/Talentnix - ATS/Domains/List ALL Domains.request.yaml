@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}custom-domains"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: .resources/List ALL Domains.resources/examples
+order: 2000

@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}users/all"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: ./.resources/List ALL Users.resources/examples
+order: 13000

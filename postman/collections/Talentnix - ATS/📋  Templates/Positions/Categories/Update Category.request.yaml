@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}positionstemplate/categories/{{categoryId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "Manufacturing Updated"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

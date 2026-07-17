@@ -1,0 +1,17 @@
+$kind: http-example
+request:
+  url: https://devserver.iagility.com/api/getActiveClientList
+  method: POST
+  headers:
+    - key: Accept
+      value: "*/*"
+    - key: Origin
+      value: https://www.iagility.com
+      disabled: true
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

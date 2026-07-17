@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getConsultantjobsList
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \"userid\": \"63d3e850540ec30014fcb024\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{supabase_service_role_api_key_05zg}}"
+order: 55000

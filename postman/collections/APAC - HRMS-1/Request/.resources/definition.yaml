@@ -1,0 +1,9 @@
+$kind: collection
+description: Endpoints for creating, listing, processing, and annotating internal APAC requests (such as approvals or workflow actions). These are typically used by administrators or managers to review and act on submitted requests.
+auth:
+  - id: a3090d97-257f-4924-a010-b8f75b7e0c13
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"
+order: 3000

@@ -1,0 +1,29 @@
+$kind: http-request
+url: localhost:3080/api/SaveSubmission
+method: POST
+headers:
+  Origin: https://www.iagility.com
+body:
+  type: json
+  content: "{\r
+
+    \    \"Submission\": {\r
+
+    \        \"availbility\": \"1 Week\",\r
+
+    \        \"bill_rate\": \"20\",\r
+
+    \        \"JOBID\": \"6555ca845891a10015a46a25\",\r
+
+    \        \"applicationid\": \"6555dc385891a10015a473a7\",\r
+
+    \        \"adminId\": \"6479ce1d62f0130032bb5af6\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 13000

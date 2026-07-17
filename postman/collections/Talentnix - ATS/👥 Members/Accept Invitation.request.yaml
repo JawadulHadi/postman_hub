@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}teams/accept"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "token": "{{invitationToken}}",
+      "firstName": "Jawad",
+      "lastName": "Bukhari",
+      "password": "{{password}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

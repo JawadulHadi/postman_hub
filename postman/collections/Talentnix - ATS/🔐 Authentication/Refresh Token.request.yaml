@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}auth/refresh"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+auth:
+  type: noauth
+order: 7000

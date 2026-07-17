@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{API_URL}}api/getPendingClientCount"
+method: POST
+headers:
+  Accept: "*/*"
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 3000

@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{API_URL}}/api/approve-client"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+  Origin: https://www.iagility.com
+body:
+  type: json
+  content: "{\r
+
+    \    \"clientUserId\": \"687c41ea98b475abc0e7302c\",\r
+
+    \    \"contactPersonid\": \"687c4335a87c38e7f32a0f02\",\r
+
+    \    \"Industry\": \"ma_Services\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 9000

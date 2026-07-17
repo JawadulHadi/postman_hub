@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/removeFavouriteJobs
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"JOBID\": \"6346928ee6344a0013f00a68\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 59000

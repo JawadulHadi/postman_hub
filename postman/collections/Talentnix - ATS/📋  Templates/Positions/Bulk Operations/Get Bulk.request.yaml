@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}positionstemplate"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: ./.resources/Get Bulk.resources/examples
+order: 3000

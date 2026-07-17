@@ -1,0 +1,13 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getAllApprovedConsaltantList
+method: POST
+headers:
+  Origin: https://www.iagility.com
+body:
+  type: json
+  content: "{\r\n    \"skip\":0\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 55000

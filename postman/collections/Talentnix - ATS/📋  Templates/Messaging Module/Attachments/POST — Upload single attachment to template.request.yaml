@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}messaging/templates/{{templateId}}/attachments"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: []
+      description: "Select a file (max 10 MB). Supported: PDF, PNG, JPG, GIF, DOC,
+        DOCX, etc."
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

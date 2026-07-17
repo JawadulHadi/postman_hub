@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: https://devserver.iagility.com/api/getConsultantByUserId
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: "*/*"
+    - key: Origin
+      value: https://www.iagility.com
+      disabled: true
+  body:
+    type: text
+    content: "{\r
+
+      \  \"id\": \"646c46adde5353001c607d23\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

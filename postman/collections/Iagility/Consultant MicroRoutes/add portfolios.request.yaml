@@ -1,0 +1,25 @@
+$kind: http-request
+url: localhost:3080/api/add-portfolios
+method: POST
+queryParams:
+  - key: ""
+    value: ""
+    disabled: true
+  - key: ""
+    value: ""
+    disabled: true
+body:
+  type: formdata
+  content:
+    - type: text
+      key: Portfolio_Title
+      value: xxxxxxxxx
+    - type: file
+      key: Portfolio_File_URL
+      src:
+        - /D:/astronomy-1867616_640.jpg
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 70000

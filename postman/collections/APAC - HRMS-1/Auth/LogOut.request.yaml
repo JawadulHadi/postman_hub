@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}auth/logout"
+method: POST
+headers:
+  Authorization: "{{token}}"
+  Content-Type: application/json
+order: 6000

@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{Server 1}}/api/updateEducationConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Education\": {\r
+
+    \    \"E_Degree_Level\": \"Master\",\r
+
+    \    \"E_Majors\": \"criminology crimes\",\r
+
+    \    \"E_School\": \"Newyork\",\r
+
+    \    \"E_Completion_Year\": \"1989\"\r
+
+    \  }\r
+
+    }"
+order: 27000

@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}scorecards/submissions/{{submissionId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "sections": [
+            {
+                "sectionId": "507f1f77bcf86cd799439021",
+                "name": "Technical Skills",
+                "items": [
+                    {
+                        "itemId": "507f1f77bcf86cd799439022",
+                        "text": "PHP",
+                        "score": 5,
+                        "comment": "Outstanding PHP expertise"
+                    }
+                ]
+            }
+        ],
+        "overallRating": "strong_yes",
+        "recommendation": "Definitely hire - top candidate",
+        "status": "submitted"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

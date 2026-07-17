@@ -1,0 +1,106 @@
+$kind: http-request
+description: >-
+  ## Get Unified Response
+
+
+  Retrieves a unified analytics overview for the authenticated user's
+  organization.
+url: "{{baseUrl}}analytics/overview"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+scripts:
+  - type: afterResponse
+    code: >-
+      // Test 1: Status code is 200
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+
+      // Test 2: Response time is acceptable
+
+      pm.test("Response time is less than 3000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(3000);
+      });
+
+
+      // Test 3: Response has success flag
+
+      pm.test("Response has success: true", function () {
+          const json = pm.response.json();
+          pm.expect(json.success).to.be.true;
+      });
+
+
+      // Test 4: Response contains data object
+
+      pm.test("Response contains data object", function () {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+          pm.expect(json.data).to.be.an("object");
+      });
+
+
+      // Test 5: Counts object exists with expected keys
+
+      pm.test("data.counts contains all expected modules", function () {
+          const counts = pm.response.json().data.counts;
+          pm.expect(counts).to.have.all.keys(
+              "jobs", "applicants", "applications", "users", "tasks",
+              "hiring", "pipelines", "scorecards", "teams", "members",
+              "roles", "messaging", "categories", "departments", "jobDescriptionTemplates"
+          );
+      });
+
+
+      // Test 6: Jobs count has total and active
+
+      pm.test("Jobs count has total and active fields", function () {
+          const jobs = pm.response.json().data.counts.jobs;
+          pm.expect(jobs).to.have.property("total").that.is.a("number");
+          pm.expect(jobs).to.have.property("active").that.is.a("number");
+      });
+
+
+      // Test 7: Applicants count has total and thisMonth
+
+      pm.test("Applicants count has total and thisMonth fields", function () {
+          const applicants = pm.response.json().data.counts.applicants;
+          pm.expect(applicants).to.have.property("total").that.is.a("number");
+          pm.expect(applicants).to.have.property("thisMonth").that.is.a("number");
+      });
+
+
+      // Test 8: currentUser object exists with required fields
+
+      pm.test("currentUser has userId, email, and fullName", function () {
+          const user = pm.response.json().data.currentUser;
+          pm.expect(user).to.have.property("userId").that.is.a("string");
+          pm.expect(user).to.have.property("email").that.is.a("string");
+          pm.expect(user).to.have.property("fullName").that.is.a("string");
+      });
+
+
+      // Test 9: myOrganization exists with orgId and name
+
+      pm.test("myOrganization has orgId and name", function () {
+          const org = pm.response.json().data.myOrganization;
+          pm.expect(org).to.have.property("orgId").that.is.a("string");
+          pm.expect(org).to.have.property("name").that.is.a("string");
+      });
+
+
+      // Test 10: Content-Type is application/json
+
+      pm.test("Content-Type is application/json", function () {
+          pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+      });
+    language: text/javascript
+examples: ./.resources/Get Unified Response.resources/examples
+order: 2000

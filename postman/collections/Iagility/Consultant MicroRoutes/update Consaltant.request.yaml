@@ -1,0 +1,32 @@
+$kind: http-request
+url: localhost:3080/api/Updateconsultant
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"consultant\": { \r
+
+    \      \"ConsultantId\": \"6351312c198ad4001442794b\",\r
+
+    \       \"Consultant_jobs\": {\r
+
+    \      \"JOBID\": \"6351271d8dc7643bc8f1a12c\",\r
+
+    \      \"status\": \"Awaiting\"\r
+
+    \    }\r
+
+    \  \r
+
+    \  }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 35000

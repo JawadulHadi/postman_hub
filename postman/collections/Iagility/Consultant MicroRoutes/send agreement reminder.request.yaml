@@ -1,0 +1,18 @@
+$kind: http-request
+url: localhost:3080/api/sendAgreementReminderConsultant
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"id\": \"637233cbd5add300149deefb\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 14000

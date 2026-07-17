@@ -1,0 +1,3 @@
+$kind: collection
+description: Document management endpoints for uploading, listing, retrieving, updating, deleting, and transforming documents (for example, converting stored URLs to Base64). Use these for handling user and HR-related documents.
+order: 5000

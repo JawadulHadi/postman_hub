@@ -1,0 +1,25 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getOccupiedDateSlots
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"meeting_date\":\r
+
+    \    {\r
+
+    \        \"month\":5,\r
+
+    \        \"year\":2023,\r
+
+    \        \"day\":31\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 22000

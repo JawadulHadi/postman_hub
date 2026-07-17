@@ -1,0 +1,29 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/SaveHiring
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"hiring\": [\r
+
+    \        {\r
+
+    \        \"CleintID\": \"641c35af3d13b00048d6c6c7\",\r
+
+    \        \"ConsaltantID\": \"641c36001ec7fa001570e396\",\r
+
+    \        \"HiringDate\": \"2023-03-29T09:14:03.712+00:00\",\r
+
+    \        \"createdby\": \"641c35af3d13b00048d6c6c7\" \r
+
+    \    }\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRoRGF0YSI6eyJpZCI6IjY0MWMzNWFmM2QxM2IwMDA0OGQ2YzZjNyIsInBlcm1pc3Npb24iOiJjbGllbnQiLCJ1c2VyVHlwZSI6ImNsaWVudCIsIkxvZ2luQ291bnQiOjExLCJMYXN0TG9naW4iOiJNb24gTWFyIDI3IDIwMjMgMDk6NDI6NTMgR01UKzAwMDAgKENvb3JkaW5hdGVkIFVuaXZlcnNhbCBUaW1lKSIsImVtYWlsIjoiamF3YWRAeW9wbWFpbC5jb20iLCJBcHByb3ZhbF9TdGF0dXMiOiJBY3RpdmUiLCJEaXNhcHByb3ZhbF9zdGF0dXMiOnt9LCJuYW1lIjoiVGVzdGluZyIsIkNsaWVudF9UaW1lX1pvbmUiOiJFYXN0ZXJuIFN0YW5kYXJkIFRpbWUgKEVTVCkifSwiaWF0IjoxNjc5OTEwMTc0LCJleHAiOjIyMzQ5MTAxNzR9.izrxn9Qxx_Ujlh_fkzVe8lLAPkxv9RVoeHTO5OhH0R4
+order: 30000

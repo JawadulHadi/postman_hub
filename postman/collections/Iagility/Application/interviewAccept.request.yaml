@@ -1,0 +1,47 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/interviewAccept
+method: POST
+headers:
+  Origin: https://www.iagility.com
+body:
+  type: json
+  content: " {\r
+
+    \     \"Application\": {\r
+
+    \        \"_id\": \"6564680d8e91ab001432e37f\",\r
+
+    \        \"status\": \"Interview Scheduled\",\r
+
+    \         \"interviews\": \r
+
+    \                    {\r
+
+    \                        \"_id\": \"656469448e91ab001432e401\",\r
+
+    \                         \"typeOfInterview\": \"Telephonic\",\r
+
+    \                        \"address\": \"G-11, Markaz, Islamabad\",\r
+
+    \                        \"date\": \"2023-11-30T19:00:00.000Z\",\r
+
+    \                        \"start_time\": \"08:00 AM\",\r
+
+    \                        \"end_time\": \"30 minuts\",\r
+
+    \                        \"InterviewStatus\": \"Interview Scheduled\"\r
+
+    \     }\r
+
+    \    \r
+
+    }\r
+
+    \ }\r
+
+    \ "
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 10000

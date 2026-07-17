@@ -1,0 +1,105 @@
+$kind: http-request
+description: |-
+  ## Endpoint Description
+
+  This endpoint retrieves detailed information about a specific candidate in the recruitment system based on the provided query parameters. It allows users to access candidate details, including personal information, job title, department, and hiring stage.
+
+  ### Request Parameters
+
+  The following query parameters should be included in the request URL:
+
+  - `id` (string): Unique identifier for the candidate.
+      
+  - `hiringStage` (string): The current stage of the hiring process for the candidate (e.g., "added").
+      
+  - `department` (string): Unique identifier for the department associated with the candidate.
+      
+  - `jobTitle` (string): Title of the job position for which the candidate is being considered (e.g., "Sr. Software Engineer (Back-End Specialist)").
+      
+  - `createdBy` (string): Unique identifier of the user who created the candidate record.
+      
+  - `email` (string): Email address of the candidate.
+      
+
+  ### Response Structure
+
+  Upon a successful request, the API returns a JSON response with the following structure:
+
+  ``` json
+  {
+    "success": true,
+    "data": {
+      "candidates": [
+        {
+          "_id": "",
+          "email": "",
+          "firstName": "",
+          "lastName": "",
+          "jobTitle": "",
+          "department": "",
+          "timingStart": "",
+          "timingEnd": "",
+          "hiringStage": "",
+          "tokenUsageCount": 0,
+          "createdBy": "",
+          "documents": [],
+          "createdAt": "",
+          "updatedAt": "",
+          "__v": 0
+        }
+      ]
+    },
+    "message": "",
+    "statusCode": 0,
+    "timestamp": ""
+  }
+
+   ```
+
+  ### Important Notes
+
+  - The `candidates` array can contain multiple candidate records, although in this case, it is expected to return a single candidate based on the provided `id`.
+      
+  - The `documents` field is an array that may contain any relevant documents associated with the candidate.
+      
+  - Ensure that the `id` parameter is valid to retrieve accurate candidate information.
+      
+
+  ### Usage Example
+
+  To retrieve information about a candidate, you can use the following example request:
+
+  ``` json
+  GET {{baseUrl}}recruitment/candidate?id=692955986804e3b96c61c0e4&hiringStage=added&department=68d0892452b91a26b1bf85bc&jobTitle=Sr. Software Engineer (Back-End Specialist)&createdBy=68de5e08d4105ceba857cb51&email=jhadi@mailinator.com
+
+   ```
+
+  This will return the candidate's details in the specified format.
+url: "{{baseUrl}}recruitment/candidate/"
+method: GET
+queryParams:
+  - key: id
+    value: 6931a48e444b61bfec33a5ba
+    disabled: true
+  - key: token
+    value: nxae9isqkyv9k61d1v98i
+    disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      // Get All Candidates
+      pm.test("Status code is 200", function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+
+      var jsonData = pm.response.json();
+      pm.test("Response is array or has candidates field", function () {
+          pm.expect(Array.isArray(jsonData) || jsonData.hasOwnProperty('candidates')).to.be.true;
+      });
+    language: text/javascript
+examples: ./.resources/Get All.resources/examples
+order: 2000

@@ -1,0 +1,8 @@
+$kind: collection
+auth:
+  - id: 93ac367e-fd5d-48c9-a224-500e0e2ea39b
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{json_web_token_00hz}}"
+order: 8000

@@ -1,0 +1,29 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/adminWithdrawn
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \"Application\":\r
+
+    \ {\r
+
+    \        \"_id\": \"641c3e1f1efbd300140d8884\",\r
+
+    \         \"JOBID\": \"641c37021efbd300140d87cc\",\r
+
+    \          \"ConsaltantId\": \"641c36001ec7fa001570e396\",\r
+
+    \          \"reason\": \"Withdrawn, not availabe, not confirm\"\r
+
+    \r
+
+    \ }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 15000

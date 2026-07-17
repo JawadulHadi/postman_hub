@@ -1,0 +1,38 @@
+$kind: http-request
+description: "As per the requirment consultant_profile can only be multiple types...other file fieldswill be singal file "
+url: https://server.agilebrains.com/api/orupdateConsultantPersonalInformation
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+body:
+  type: formdata
+  content:
+    - type: text
+      key: orUserId
+      value: 657bf6b8b7d4af0015136e0b
+    - type: text
+      key: consaltant
+      value: |-
+        { 
+        "Contact_Information": {
+                            "cell": "+9200000000",
+                            "LinkedIn_URL": "https://link.com/jawad"
+                        }
+
+
+        }
+    - type: file
+      key: consaltant_resumes
+      src: []
+    - type: text
+      key: profile_status
+      value: "10"
+      disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0jov}}"
+examples: ./.resources/update Orconsultant personal information.resources/examples
+order: 4000

@@ -1,0 +1,20 @@
+$kind: http-request
+url: localhost:3080/api/disapprove-client
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \    \"clientUserId\": \"63931c8c38d99e0032425f63\",\r
+
+    \    \"reason\": \"wela hai\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 10000

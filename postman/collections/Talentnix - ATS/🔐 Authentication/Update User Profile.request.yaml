@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}users/{{userId}}"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"A Nexus Head\",\r
+
+    \    \"fullName\": \"Nova The Nexus\",\r
+
+    \    \"language\": \"en-uk\",\r
+
+    \    \"phone\": \"+923467248414\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 10000

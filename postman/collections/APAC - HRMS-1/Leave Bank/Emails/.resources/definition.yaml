@@ -1,0 +1,3 @@
+$kind: collection
+description: Email notification endpoints related to the leave bank, including bulk and single-recipient notifications as well as send/cancel operations. These are typically used for periodic or on-demand leave summaries.
+order: 1000

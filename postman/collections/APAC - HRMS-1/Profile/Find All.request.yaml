@@ -1,0 +1,289 @@
+$kind: http-request
+description: |-
+  ### Overview
+
+  This request retrieves all user profiles visible to the authenticated caller, along with the caller's own profile record. It is a read-only `GET` endpoint.
+
+  - **Method**: `GET`
+      
+  - **Path**: `{{baseUrl}}profiles/all`
+      
+  - **Purpose**: Return:
+      
+      - All team members and finance users the caller is allowed to see.
+          
+      - The caller's own profile under `data.myRecords`.
+
+          
+
+  ### Authentication
+
+  - This endpoint **requires authentication**.
+      
+  - It uses the **existing token / Bearer setup** already configured for this collection/environment.
+      
+  - Ensure you are logged in and that the active environment provides a valid token (for example, via `{{token}}` / bearer token configuration).
+      
+
+  ### Environment & Base URL
+
+  - The request uses the environment variable **`{{baseUrl}}`** as the **base URL**.
+      
+  - The final URL is resolved by combining `{{baseUrl}}` with `profiles/all`.
+      
+  - To switch between environments (e.g., dev / staging / prod), update the `{{baseUrl}}` variable value in the active environment; the request path remains the same.
+      
+
+  ### Successful Response (200 OK)
+
+  On success, the API responds with a `200 OK` status code and a JSON body with the following high-level structure:
+
+  ``` jsonc
+  {
+    "success": true,
+    "data": {
+      "records": [
+        {
+          "userId": "...",
+          "employeeId": "...",
+          "fullName": "...",
+          "email": "...",
+          "department": "JobsInGTA" | "Finance" | "...",
+          "role": "Team Lead" | "Member" | "Trainer" | "...",
+          "designation": "...",
+          "status": "Active" | "...",
+          "cell": "...",
+          "isVerified": "true" | "false",
+          "pictureUrl": "...",
+          "missionStatement": {
+            "statement": "...",
+            "status": "..."
+          },
+          "successIndicators": [
+            {
+              "quarter": 1 | 2 | 3 | 4,
+              "year": 2026,
+              "isActive": true | false,
+              "indicators": [
+                {
+                  "id": 1,
+                  "key": 1,
+                  "content": "...",
+                  "status": "In Progress" | "Unmet" | "Partially Met" | "...",
+                  "reason": "...",
+                  "isMoved": true | false,
+                  "isTransferred": true | false,
+                  "to": 2 | 3 | null,
+                  "from": 1 | 2 | null
+                }
+              ]
+            }
+          ],
+          "teamLeadDetail": {
+            "userId": "...",
+            "email": "...",
+            "role": "Team Lead",
+            "designation": "Team Lead" | "Assistant Team Lead Finance" | "...",
+            "fullName": "..."
+          }
+        }
+      ],
+      "myRecords": {
+        "userId": "...",
+        "employeeId": "...",
+        "fullName": "...",
+        "email": "...",
+        "department": "...",
+        "role": "Trainer" | "Team Lead" | "Member" | "...",
+        "designation": "...",
+        "status": "Active" | "...",
+        "cell": "...",
+        "isVerified": "true" | "false",
+        "pictureUrl": "...",
+        "missionStatement": {
+          "statement": "...",
+          "status": "..."
+        },
+        "successIndicators": [
+          {
+            "quarter": 1 | 2 | 3 | 4,
+            "year": 2026,
+            "isActive": true | false,
+            "indicators": []
+          }
+        ]
+      }
+    },
+    "message": "Users retrieved successfully",
+    "statusCode": 200,
+    "timestamp": "2026-01-31T05:56:43.954Z"
+  }
+
+   ```
+
+  Key points:
+
+  - **`data.records`** contains **all visible profiles** (e.g., project team members, finance users), including:
+      
+      - Core identity fields (IDs, name, email, department, role, designation, status, contact number).
+          
+      - `missionStatement` object.
+          
+      - `successIndicators` array summarizing quarterly performance indicators.
+          
+      - Optional `teamLeadDetail` object for members that belong to a team lead.
+
+          
+  - **`data.myRecords`** contains the **current authenticated user's profile**, with similar fields and its own `successIndicators` array.
+      
+  - **`successIndicators`** **per quarter**:
+      
+      - Each element represents a **quarter** (`quarter` 1–4) and `year`.
+          
+      - `isActive` indicates whether that quarter is currently active.
+          
+      - `indicators` is an array of items with:
+          
+          - `content`: description of the success indicator.
+              
+          - `status`: e.g., `In Progress`, `Unmet`, `Partially Met`.
+              
+          - `reason`: explanation (e.g., when moved across quarters).
+              
+          - Movement/transfer flags and metadata: `isMoved`, `isTransferred`, `to`, `from`, `key`, `id`.
+
+              
+
+  ### Existing Tests
+
+  This request already has tests configured (do not modify them here):
+
+  1. **Status code validation**
+      
+      - Asserts that the response status is **successful** (within the 2xx–3xx range).
+
+          
+  2. **Performance check**
+      
+      - Asserts that the **response time is less than 1000 ms**.
+          
+      - This assertion may **fail when latency is high** (e.g., current runs have shown response times above 9000 ms), even though the status code and payload are valid.
+
+          
+
+  Use these tests to monitor both functional correctness (successful status) and basic performance characteristics for this endpoint.
+url: "{{baseUrl}}profiles/all"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      // Visualization Script - HTML Table
+      const template = `
+      <style>
+        .records-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-family: Arial, sans-serif;
+          font-size: 14px;
+        }
+        .records-table th, .records-table td {
+          border: 1px solid #ddd;
+          padding: 10px 12px;
+          text-align: left;
+        }
+        .records-table th {
+          background-color: #4a90d9;
+          color: white;
+          font-weight: bold;
+        }
+        .records-table tr:nth-child(even) {
+          background-color: #f9f9f9;
+        }
+        .records-table tr:hover {
+          background-color: #f1f1f1;
+        }
+        .error-message {
+          padding: 20px;
+          color: #721c24;
+          background-color: #f8d7da;
+          border: 1px solid #f5c6cb;
+          border-radius: 4px;
+          font-family: Arial, sans-serif;
+        }
+        h3 {
+          font-family: Arial, sans-serif;
+          color: #333;
+        }
+      </style>
+
+      {{#if error}}
+        <div class="error-message">{{error}}</div>
+      {{else}}
+        <h3>User Records</h3>
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Role</th>
+              <th>Designation</th>
+              <th>Status</th>
+              <th>Cell</th>
+              <th>Team Lead Name</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each records}}
+            <tr>
+              <td>{{fullName}}</td>
+              <td>{{email}}</td>
+              <td>{{department}}</td>
+              <td>{{role}}</td>
+              <td>{{designation}}</td>
+              <td>{{status}}</td>
+              <td>{{cell}}</td>
+              <td>{{teamLeadName}}</td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      {{/if}}
+      `;
+
+      function constructVisualizerPayload() {
+        var json;
+        try {
+          json = pm.response.json();
+        } catch (e) {
+          return { error: "Unable to parse response as JSON." };
+        }
+
+        if (!json || !json.data || !Array.isArray(json.data.records)) {
+          return { error: "No records found in the response. Expected data.records array." };
+        }
+
+        var records = json.data.records.map(function(rec) {
+          return {
+            fullName: rec.fullName || "",
+            email: rec.email || "",
+            department: rec.department || "",
+            role: rec.role || "",
+            designation: rec.designation || "",
+            status: rec.status || "",
+            cell: rec.cell || "",
+            teamLeadName: rec.teamLeadDetail && rec.teamLeadDetail.fullName ? rec.teamLeadDetail.fullName : ""
+          };
+        });
+
+        return { records: records };
+      }
+
+      pm.visualizer.set(template, constructVisualizerPayload());
+    language: text/javascript
+examples: ./.resources/Find All.resources/examples
+order: 7000

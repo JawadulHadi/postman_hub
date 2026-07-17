@@ -1,0 +1,469 @@
+$kind: http-request
+description: |-
+  # FInd All
+
+  Retrieve a paginated list of all requests in the APAC system.  
+  Use this endpoint for administrative, reporting, or oversight views where you need to see every request currently stored, regardless of owner or status (subject to backend rules and your permissions).
+
+  ---
+
+  #### Request
+
+  - **Method:** `GET`
+      
+  - **URL:** `{{baseUrl}}requests/all`
+      
+      - `{{baseUrl}}` is the base URL for the APAC API, configured in your active environment (for example: `https://apac.example.com/api/`).  
+          This endpoint does not define path parameters.  
+          Optional query parameters (if supported by the backend) may include:
+
+          
+  - `page` – Page index (e.g., `0`, `1`, `2`…)
+      
+  - `size` – Page size (e.g., `10`, `20`, `50`)
+      
+  - `sort` – Sort field and direction (e.g., `createdAt,desc`)
+      
+
+  ---
+
+  #### Authentication
+
+  - **Type:** Bearer Token
+      
+  - **Header:**  
+      `Authorization: Bearer {{token}}`
+
+      
+  - `{{token}}` should be set in your active environment (commonly via a login/auth request in this collection).  
+      Make sure:
+
+      
+
+  1. An environment such as `ApAc-3200` (or the one you are using) is active.
+      
+  2. The environment has valid values for:
+      
+      - `ApAc` – Base URL of the APAC API.
+          
+      - `token` – JWT or bearer token for the current user.
+
+          
+
+  ---
+
+  #### Successful Response
+
+  - **Status:** `200 OK`
+      
+  - **Body:** JSON object containing a list of requests. A typical shape is:
+      
+      ``` json
+                  {
+                  "success": true,
+                  "data": {
+                    "requests": [
+                      {
+                        "_id": "string",
+                        "requestType": "WORK_FROM_HOME",
+                        "reason": "string",
+                        "days": 2,
+                        "status": "Pending",
+                        "currentStage": "Team Lead",
+                        "requestedDates": ["2026-02-05T00:00:00.000Z"],
+                        "appliedDate": "2026-02-04T16:28:04.245Z",
+                        "user": {
+                          "_id": "string",
+                          "fullName": "string",
+                          "employeeId": "string",
+                          "email": "string",
+                          "designation": "string",
+                          "role": "Member"
+                        },
+                        "department": {
+                          "_id": "string",
+                          "name": "string"
+                        }
+                      }
+                    ]
+                  }
+                  }
+      
+       ```
+
+      
+
+  ---
+
+  The actual response may include additional fields like `remarks`, `teamLeadData`, audit metadata (`createdAt`, `updatedAt`, `createdBy`, `updatedBy`), and more.
+
+  ---
+
+  #### Example Usage
+
+  1. Select environment `ApAc-3200` (or your target environment).
+      
+  2. Ensure:
+      
+      - `ApAc` is set to the desired base URL.
+          
+      - `token` is populated (for example, by running the **Auth - Login** request first).
+
+          
+  3. Open this request **Get ALL Requests**.
+      
+  4. (Optional) Add query params such as:
+      
+      - `page = 0`
+          
+      - `size = 20`
+
+          
+  5. Send the request.
+      
+  6. Confirm that:
+      
+      - HTTP status is `200`
+url: "{{baseUrl}}leavebank"
+method: GET
+queryParams:
+  - key: employeeId
+    value: MAS-MIS-5062
+    disabled: true
+  - key: month
+    value: january
+    disabled: true
+  - key: department
+    value: Digital Marketing
+    disabled: true
+  - key: year
+    value: "2026"
+    disabled: true
+  - key: role
+    value: MEMBER
+    disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      // ================== PARSE RESPONSE & COMMON DATA ==================
+      let jsonData;
+      try {
+          jsonData = pm.response.json();
+      } catch (e) {
+          jsonData = {};
+      }
+
+      const yearParam = pm.request.url.query.get('year');
+      const selectedYear = yearParam ? String(yearParam) : '2026';
+
+      const months = [
+          'january', 'february', 'march', 'april', 'may', 'june',
+          'july', 'august', 'september', 'october', 'november', 'december'
+      ];
+      const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      const records = jsonData && jsonData.data && Array.isArray(jsonData.data.records)
+          ? jsonData.data.records
+          : [];
+
+      // ================== AGGREGATED MONTHLY CASUAL LEAVE ==================
+      const monthlyCasualLeaveSum = months.map(function (month) {
+          let sum = 0;
+          records.forEach(function (record) {
+              const monthlyData = record.monthlyData;
+              if (!monthlyData) return;
+
+              // Nested year structure: monthlyData[year].months[month]
+              if (monthlyData[selectedYear] && monthlyData[selectedYear].months) {
+                  const yearMonths = monthlyData[selectedYear].months;
+                  if (yearMonths[month] && yearMonths[month].casualLeave !== undefined) {
+                      sum += Number(yearMonths[month].casualLeave) || 0;
+                  }
+              }
+              // Fallback to flat structure: monthlyData[month]
+              else if (monthlyData[month] && monthlyData[month].casualLeave !== undefined) {
+                  sum += Number(monthlyData[month].casualLeave) || 0;
+              }
+          });
+          return sum;
+      });
+
+      // ================== FLATTENED TABLE DATA (EXCEL-SHAPED) ==================
+      /*
+         Each row: one employee x year x month.
+         Columns:
+         - employeeId, name, email, department, designation
+         - year, monthIndex (1-12), monthName
+         - workingDays, shortHours, casualLeave, sickLeave, absent, extraHours, netHoursWorked
+      */
+      const flatTableRows = [];
+
+      records.forEach(function (record) {
+          const employeeId = record.employeeId || '';
+          const name = record.name || '';
+          const email = record.email || '';
+          const department = record.department || '';
+          const designation = record.designation || '';
+          const monthlyData = record.monthlyData || {};
+
+          // Use selectedYear if present, otherwise flatten all years
+          const yearsToProcess = [];
+          if (monthlyData[selectedYear]) {
+              yearsToProcess.push(selectedYear);
+          } else {
+              // process all keys that look like years
+              Object.keys(monthlyData).forEach(function (yrKey) {
+                  if (/^\d{4}$/.test(yrKey)) {
+                      yearsToProcess.push(yrKey);
+                  }
+              });
+          }
+
+          yearsToProcess.forEach(function (yr) {
+              const yearBlock = monthlyData[yr];
+              if (!yearBlock || !yearBlock.months) return;
+
+              months.forEach(function (monthKey, idx) {
+                  const m = yearBlock.months[monthKey];
+                  if (!m) return;
+
+                  flatTableRows.push({
+                      employeeId: employeeId,
+                      name: name,
+                      email: email,
+                      department: department,
+                      designation: designation,
+                      year: yr,
+                      monthIndex: idx + 1,
+                      monthName: monthLabels[idx],
+                      workingDays: m.workingDays != null ? m.workingDays : '',
+                      shortHours: m.shortHours != null ? m.shortHours : '',
+                      casualLeave: m.casualLeave != null ? m.casualLeave : '',
+                      sickLeave: m.sickLeave != null ? m.sickLeave : '',
+                      absent: m.absent != null ? m.absent : '',
+                      extraHours: m.extraHours != null ? m.extraHours : '',
+                      netHoursWorked: m.netHoursWorked != null ? m.netHoursWorked : ''
+                  });
+              });
+          });
+      });
+
+      // ================== TESTS ==================
+      pm.test("Response status is successful (2xx-3xx)", function () {
+          pm.expect(pm.response.code).to.be.within(200, 399);
+      });
+
+      pm.test("Visualization data is non-empty and has 12 months", function () {
+          pm.expect(monthlyCasualLeaveSum).to.be.an('array').that.has.lengthOf(12);
+          pm.expect(monthLabels).to.be.an('array').that.has.lengthOf(12);
+      });
+
+      // ================== VISUALIZER TEMPLATE ==================
+      var template = `
+      <style>
+          body { font-family: Arial, sans-serif; margin: 10px; }
+          h2 { margin-top: 24px; }
+          table {
+              border-collapse: collapse;
+              width: 100%;
+              font-size: 12px;
+          }
+          th, td {
+              border: 1px solid #ccc;
+              padding: 4px 6px;
+              text-align: left;
+              white-space: nowrap;
+          }
+          th {
+              background-color: #f4f4f4;
+              position: sticky;
+              top: 0;
+              z-index: 1;
+          }
+          .table-container {
+              max-height: 360px;
+              overflow: auto;
+              border: 1px solid #ccc;
+              margin-top: 8px;
+          }
+          .export-btn {
+              margin: 8px 0;
+              padding: 6px 10px;
+              background-color: #1e88e5;
+              color: #fff;
+              border: none;
+              border-radius: 3px;
+              cursor: pointer;
+              font-size: 12px;
+          }
+          .export-btn:hover {
+              background-color: #1565c0;
+          }
+      </style>
+
+      <h2>Monthly Casual Leave Chart ({{year}})</h2>
+      <canvas id="casualLeaveChart" height="80"></canvas>
+
+      <h2>Excel-like Table (Flattened View)</h2>
+      <button class="export-btn" id="exportXlsxBtn">Export to Excel (XLSX)</button>
+
+      <div class="table-container">
+          <table>
+              <thead>
+                  <tr>
+                      <th>Employee ID</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Department</th>
+                      <th>Designation</th>
+                      <th>Year</th>
+                      <th>Month #</th>
+                      <th>Month</th>
+                      <th>Working Days</th>
+                      <th>Short Hours</th>
+                      <th>Casual Leave</th>
+                      <th>Sick Leave</th>
+                      <th>Absent</th>
+                      <th>Extra Hours</th>
+                      <th>Net Hours Worked</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  {{#each flatRows}}
+                  <tr>
+                      <td>{{employeeId}}</td>
+                      <td>{{name}}</td>
+                      <td>{{email}}</td>
+                      <td>{{department}}</td>
+                      <td>{{designation}}</td>
+                      <td>{{year}}</td>
+                      <td>{{monthIndex}}</td>
+                      <td>{{monthName}}</td>
+                      <td>{{workingDays}}</td>
+                      <td>{{shortHours}}</td>
+                      <td>{{casualLeave}}</td>
+                      <td>{{sickLeave}}</td>
+                      <td>{{absent}}</td>
+                      <td>{{extraHours}}</td>
+                      <td>{{netHoursWorked}}</td>
+                  </tr>
+                  {{/each}}
+              </tbody>
+          </table>
+      </div>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+      <script>
+      pm.getData(function (err, value) {
+          // ----- Chart -----
+          var ctx = document.getElementById("casualLeaveChart");
+          var chart = new Chart(ctx, {
+              type: "line",
+              data: {
+                  labels: value.labels,
+                  datasets: [{
+                      label: "Total Casual Leave",
+                      data: value.monthlySum,
+                      borderColor: "rgba(75, 192, 192, 1)",
+                      backgroundColor: "rgba(75, 192, 192, 0.2)",
+                      borderWidth: 2,
+                      fill: true,
+                      tension: 0.1
+                  }]
+              },
+              options: {
+                  responsive: true,
+                  legend: { display: true },
+                  title: {
+                      display: true,
+                      text: "Total Casual Leave per Month (" + value.year + ")"
+                  },
+                  scales: {
+                      xAxes: [{
+                          display: true,
+                          scaleLabel: {
+                              display: true,
+                              labelString: "Month"
+                          }
+                      }],
+                      yAxes: [{
+                          display: true,
+                          scaleLabel: {
+                              display: true,
+                              labelString: "Casual Leave (hours)"
+                          },
+                          ticks: { beginAtZero: true }
+                      }]
+                  }
+              }
+          });
+
+          // ----- XLSX EXPORT -----
+          function exportToXlsx() {
+              // Sheet 1: MonthlySummary (from aggregated data)
+              var summaryHeader = [["Month #","Month","Total Casual Leave"]];
+              var summaryRows = value.labels.map(function(label, idx) {
+                  return [idx + 1, label, value.monthlySum[idx] || 0];
+              });
+              var wsSummary = XLSX.utils.aoa_to_sheet(summaryHeader.concat(summaryRows));
+
+              // Sheet 2: FlatTable (all rows)
+              var flatHeader = [[
+                  "Employee ID","Name","Email","Department","Designation",
+                  "Year","Month #","Month",
+                  "Working Days","Short Hours","Casual Leave","Sick Leave",
+                  "Absent","Extra Hours","Net Hours Worked"
+              ]];
+              var flatData = value.flatRows.map(function(r) {
+                  return [
+                      r.employeeId, r.name, r.email, r.department, r.designation,
+                      r.year, r.monthIndex, r.monthName,
+                      r.workingDays, r.shortHours, r.casualLeave, r.sickLeave,
+                      r.absent, r.extraHours, r.netHoursWorked
+                  ];
+              });
+              var wsFlat = XLSX.utils.aoa_to_sheet(flatHeader.concat(flatData));
+
+              // Sheet 3: RawJson (raw response)
+              var rawJsonStr = JSON.stringify(value.rawJson, null, 2);
+              var rawLines = rawJsonStr.split("\\n").map(function(line) { return [line]; });
+              var wsRaw = XLSX.utils.aoa_to_sheet(rawLines);
+
+              // Workbook
+              var wb = XLSX.utils.book_new();
+              XLSX.utils.book_append_sheet(wb, wsSummary, "MonthlySummary");
+              XLSX.utils.book_append_sheet(wb, wsFlat, "FlatTable");
+              XLSX.utils.book_append_sheet(wb, wsRaw, "RawJson");
+
+              XLSX.writeFile(wb, "leavebank-" + value.year + ".xlsx");
+          }
+
+          var btn = document.getElementById("exportXlsxBtn");
+          if (btn) {
+              btn.addEventListener("click", exportToXlsx);
+          }
+      });
+      </script>
+      `;
+
+      // ================== VISUALIZER PAYLOAD ==================
+      function constructVisualizerPayload() {
+          return {
+              labels: monthLabels,
+              monthlySum: monthlyCasualLeaveSum,
+              year: selectedYear,
+              flatRows: flatTableRows,
+              rawJson: jsonData
+          };
+      }
+
+      pm.visualizer.set(template, constructVisualizerPayload());
+    language: text/javascript
+examples: ./.resources/Find All.resources/examples
+order: 3000

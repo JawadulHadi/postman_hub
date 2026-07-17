@@ -1,0 +1,45 @@
+$kind: http-request
+url: localhost:3080/user/signupConsultant
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+body:
+  type: formdata
+  content:
+    - type: text
+      key: user
+      value: |-
+        {
+        "username":"test414@mailinator.com",
+        "password":"ABC123456",
+        "email":"test414@mailinator.com",
+        "permission":"consaltant",
+        "userType":"consaltant",
+        "status":"Not Active"
+        }
+    - type: text
+      key: consultant
+      value: |-
+        {
+        	"C_First_Name": "Jawad",
+        	"C_Last_Name": "Ul Hadi",
+        "C_Profile_Title": "BackEnd Developer",
+        	"Email": "test414@mailinator.com",
+        	"Current_Location": {
+        		"Country": "Pakistan",
+        		"Zip_Postal_Code": "46000"
+        	},
+        	"Contact_Information": {
+        		"cell": "+923447248414"
+        	},
+        "Experience": "05 year",
+        "is_signUp": true
+        }
+    - type: text
+      key: ""
+      value: ""
+      disabled: true
+examples: ./.resources/SignupConsultant.resources/examples
+order: 7000

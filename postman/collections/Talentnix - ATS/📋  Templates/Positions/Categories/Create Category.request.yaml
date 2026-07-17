@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}positionstemplate/categories"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Analyst - Job"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

@@ -1,0 +1,39 @@
+$kind: http-request
+url: localhost:3080/api/Updateconsultantprojectslist
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"projects_list\": [\r
+
+    \        {\r
+
+    \            \"_id\": \"652e6de5a9b27b259c46e708\",\r
+
+    \            \"duration\": {\r
+
+    \                \"date_from\": \"10/10/2023\",\r
+
+    \                \"date_to\": \"10/20/2023\",\r
+
+    \                \"to_present_cheak\": \"false\"\r
+
+    \            },\r
+
+    \            \"pro_title\": \"Jawad bukhari\",\r
+
+    \            \"pro_name\": \"Jawad ul hadi\",\r
+
+    \            \"achievements\": \"2nd\"\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 69000

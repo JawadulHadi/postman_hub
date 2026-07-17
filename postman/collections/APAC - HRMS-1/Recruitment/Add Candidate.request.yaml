@@ -1,0 +1,132 @@
+$kind: http-request
+description: |-
+  ### Endpoint Description
+
+  This endpoint is used to create a new candidate entry for a job position in the hiring system. It allows you to submit candidate details such as email, job title, department, and timing preferences.
+
+  ### Request Parameters
+
+  The request body should be sent in JSON format with the following parameters:
+
+  - **email** (string): The email address of the candidate.
+      
+  - **jobTitle** (string): The title of the job for which the candidate is being considered.
+      
+  - **department** (string): The identifier for the department associated with the job.
+      
+  - **timingStart** (string): The start time for the candidate's availability.
+      
+  - **timingEnd** (string): The end time for the candidate's availability.
+      
+
+  **Example Request Body:**
+
+  ``` json
+  {
+    "email": "candidate@example.com",
+    "jobTitle": "Sr. Software Engineer",
+    "department": "department_id",
+    "timingStart": "02:00 PM",
+    "timingEnd": "11:00 PM"
+  }
+
+   ```
+
+  ### Response Structure
+
+  Upon a successful request, the API will return a response with a status code of **201 Created** and the following structure:
+
+  - **success** (boolean): Indicates whether the request was successful.
+      
+  - **data** (object): Contains the details of the created candidate entry.
+      
+      - **email** (string): The email address of the candidate.
+          
+      - **jobTitle** (string): The title of the job.
+          
+      - **department** (string): The department identifier.
+          
+      - **timingStart** (string): The start time of availability.
+          
+      - **timingEnd** (string): The end time of availability.
+          
+      - **hiringStage** (string): The current stage in the hiring process (if applicable).
+          
+      - **tokenUsageCount** (integer): The number of times the candidate's token has been used.
+          
+      - **createdBy** (string): Identifier of the user who created the entry.
+          
+      - **_id** (string): Unique identifier for the candidate entry.
+          
+      - **documents** (array): An array of documents associated with the candidate.
+          
+      - **createdAt** (string): Timestamp of when the candidate entry was created.
+          
+      - **updatedAt** (string): Timestamp of when the candidate entry was last updated.
+          
+      - **__v** (integer): Version key for the document.
+
+          
+
+  **Example Response:**
+
+  ``` json
+  {
+    "success": true,
+    "data": {
+      "email": "candidate@example.com",
+      "jobTitle": "Sr. Software Engineer",
+      "department": "department_id",
+      "timingStart": "02:00 PM",
+      "timingEnd": "11:00 PM",
+      "hiringStage": "",
+      "tokenUsageCount": 0,
+      "createdBy": "",
+      "_id": "unique_candidate_id",
+      "documents": [],
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp",
+      "__v": 0
+    },
+    "message": "",
+    "statusCode": 0,
+    "timestamp": "timestamp"
+  }
+
+   ```
+
+  ### Important Notes
+
+  - Ensure that the email provided is valid and unique to avoid conflicts.
+      
+  - The department ID must correspond to an existing department in the system.
+      
+  - The timing parameters should be formatted correctly to reflect the candidate's availability.
+url: "{{baseUrl}}recruitment/candidate"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"jawadulhadicc@gamil.com\",\r
+
+    \    \"firstName\": \"Subhan\",\r
+
+    \    \"lastName\": \"Allah\",\r
+
+    \    \"jobTitle\": \"Sr-UX-Tester\",\r
+
+    \    \"department\": \"68d087a152b91a26b1bf857d\",\r
+
+    \    \"timingStart\": \"02:00 PM\",\r
+
+    \    \"timingEnd\": \"11:00 PM\"\r
+
+    \    \r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 1000

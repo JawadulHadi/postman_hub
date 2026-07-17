@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}applicants"
+method: PATCH
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "ids": [
+            "{{applicantId}}"
+        ],
+        "preferredLocation": "Islamabad APAC",
+        "currentStageId": "65b000000000000000000001"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

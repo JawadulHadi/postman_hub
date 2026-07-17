@@ -1,0 +1,117 @@
+$kind: http-request
+description: |-
+  ## Update Spreadsheet
+
+  Replaces the stored spreadsheet data for an existing timesheet and regenerates the downloadable Excel file. Use this endpoint to correct or update the tabular data that was originally extracted during upload. Returns `200 OK` on success; `422 Unprocessable Entity` if the update cannot be applied.
+
+  **Endpoint:** `PUT {{baseUrl}}timesheets/:id/spreadsheet`
+
+  ---
+
+  ### Authentication
+  Requires a valid Bearer token passed via the `Authorization` header.
+  - **Header:** `Authorization: Bearer {{token}}`
+
+  ---
+
+  ### Path Parameters
+
+  | Parameter | Type | Required | Description |
+  |-----------|------|----------|-------------|
+  | `id` | String (ObjectId) | ✅ Yes | The unique MongoDB ObjectId of the timesheet to update. Set via the `timesheetId` environment variable. |
+
+  ---
+
+  ### Request Headers
+
+  | Header | Value |
+  |--------|-------|
+  | `Content-Type` | `application/json` |
+
+  ---
+
+  ### Request Body
+
+  ```json
+  {
+    "spreadsheetData": {
+      "sheetName": "Sheet1",
+      "columns": ["Employee", "Monday", "Tuesday"],
+      "rows": [
+        ["Jane Doe", "8", "8"],
+        ["John Smith", "7", "8"]
+      ]
+    }
+  }
+  ```
+
+  #### Body Schema
+
+  | Field | Type | Required | Description |
+  |-------|------|----------|-------------|
+  | `spreadsheetData` | Object | ✅ Yes | The new spreadsheet data to store and regenerate. |
+  | `spreadsheetData.sheetName` | String | ✅ Yes | Name of the Excel sheet tab (e.g., `"Sheet1"`). |
+  | `spreadsheetData.columns` | Array\<String\> | ✅ Yes | Column headers for the spreadsheet. |
+  | `spreadsheetData.rows` | Array\<Array\<String\>\> | ✅ Yes | Row data — each inner array must match the number of columns. |
+
+  ---
+
+  ### Response
+
+  #### ✅ 200 OK — Update Successful
+  ```json
+  {
+    "status": "success",
+    "message": "Spreadsheet updated successfully.",
+    "data": {
+      "_id": "{{timesheetId}}",
+      "spreadsheetUrl": "https://storage.googleapis.com/...",
+      "updatedAt": "2025-01-15T12:00:00.000Z"
+    }
+  }
+  ```
+  > A new Excel file is generated and stored in GCS. The `spreadsheetUrl` in the response points to the newly generated file.
+
+  ---
+
+  ### Error Responses
+
+  | Status | Reason |
+  |--------|--------|
+  | `422 Unprocessable Entity` | The update could not be applied — e.g., mismatched row/column lengths or invalid data structure. |
+  | `400 Bad Request` | The provided `:id` is not a valid MongoDB ObjectId, or the request body is malformed. |
+  | `403 Forbidden` | The authenticated user does not own this timesheet. |
+  | `404 Not Found` | No timesheet found with the given `:id`. |
+  | `401 Unauthorized` | Missing or invalid Bearer token. |
+
+  ---
+
+  ### Notes
+  - Each call to this endpoint **fully replaces** the existing spreadsheet data — it is not a partial/patch update.
+  - After a successful update, the old Excel file in GCS is replaced with the newly generated one.
+  - Ensure the number of values in each row matches the number of columns defined in `columns`, otherwise a `422` error may be returned.
+  - Use the `timesheetId` environment variable (set automatically by the Upload Timesheet test script) to populate the `:id` path parameter.
+url: "{{baseUrl}}timesheets/:id/spreadsheet"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  id: "{{timesheetId}}"
+body:
+  type: json
+  content: |-
+    {
+      "spreadsheetData": {
+        "sheetName": "Sheet1",
+        "columns": ["Employee", "Monday", "Tuesday"],
+        "rows": [
+          ["Jane Doe", "8", "8"],
+          ["John Smith", "7", "8"]
+        ]
+      }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 4000

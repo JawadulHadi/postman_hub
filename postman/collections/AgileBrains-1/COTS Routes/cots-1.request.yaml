@@ -1,0 +1,22 @@
+$kind: http-request
+name: cots
+url: "{{Server 1}}/api/cots"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"cots\": {\r
+
+    \    \"Cots_Function\": \"Business Intelligence/ Data Warehouse\",\r
+
+    \    \"Cots_Sub_Function\": \"JasperSoft\"\r
+
+    \  }\r
+
+    }"
+examples: ./.resources/cots-1.resources/examples
+order: 4000

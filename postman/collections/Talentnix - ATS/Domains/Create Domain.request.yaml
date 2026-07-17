@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}custom-domains"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "host": "careers.nexxusw.com"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: .resources/Create Domain.resources/examples
+order: 1000

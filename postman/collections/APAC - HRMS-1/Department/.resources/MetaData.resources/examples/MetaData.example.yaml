@@ -1,0 +1,318 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}departments"
+  method: GET
+  headers:
+    Authorization: Bearer your-token-here
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';style-src 'self' 'unsafe-inline' https://unpkg.com;script-src 'self' 'unsafe-inline' https://unpkg.com data:;img-src 'self' data: https: blob:;font-src 'self' data: https:;connect-src 'self' http://localhost:* https://*.agilebrains.com;base-uri 'self';form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "1000"
+    X-RateLimit-Remaining: "995"
+    Date: Tue, 14 Jul 2026 15:34:51 GMT
+    X-RateLimit-Reset: "1784044033"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json
+    ETag: W/"1d97-fXSnH8686l2LdHsIv7j8E0QAFoo"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+          "success": true,
+          "data": {
+              "departments": [
+                  {
+                      "_id": "68d0880852b91a26b1bf8592",
+                      "name": "BD USA",
+                      "description": "Drives business growth, partnership development, and market penetration strategies in the United States.",
+                      "isActive": true,
+                      "teamLead": "68fa6e2e3a50f116c731221a",
+                      "teamLeadDetail": {
+                          "userId": "68fa6e2e3a50f116c731221a",
+                          "username": "aliabbas7554",
+                          "email": "aabbas@microagility.com",
+                          "role": "TEAM_LEAD",
+                          "designation": "Team Lead - Business Development",
+                          "firstName": "Ali",
+                          "lastName": "Abbas",
+                          "fullName": "Ali Abbas"
+                      },
+                      "createdAt": "2025-09-21T23:19:36.516Z",
+                      "updatedAt": "2025-09-21T23:19:36.516Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68efb5f4156089c620b75d35",
+                      "name": "Admin Islamabad",
+                      "description": "Provides administrative support, office management, and ensures smooth daily operational functioning.",
+                      "isActive": true,
+                      "teamLead": "68fa57903a50f116c7311a4f",
+                      "teamLeadDetail": {
+                          "userId": "68fa57903a50f116c7311a4f",
+                          "username": "",
+                          "email": "izulfiqar@apac.microagility.com",
+                          "role": "TEAM_LEAD",
+                          "designation": "Lead Admin",
+                          "firstName": "Iftikhar",
+                          "lastName": "Zulfiqar",
+                          "fullName": "Iftikhar Zulfiqar"
+                      },
+                      "createdAt": "2025-10-15T14:55:48.848Z",
+                      "updatedAt": "2026-06-12T15:13:32.872Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68d087a152b91a26b1bf857d",
+                      "name": "JobsInGTA",
+                      "description": "Focuses on software development opportunities, talent acquisition, and tech recruitment within the Greater Toronto Area.",
+                      "isActive": true,
+                      "teamLead": "68fa33333a50f116c73112c2",
+                      "teamLeadDetail": {
+                          "userId": "68fa33333a50f116c73112c2",
+                          "username": "fR@aPaC",
+                          "email": "fareen@ohrm.ca",
+                          "role": "TEAM_LEAD",
+                          "designation": "Team Lead",
+                          "firstName": "Farin",
+                          "lastName": "Beig",
+                          "fullName": "Farin Beig"
+                      },
+                      "createdAt": "2025-09-21T23:17:53.028Z",
+                      "updatedAt": "2025-09-21T23:17:53.028Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68d0892452b91a26b1bf85bc",
+                      "name": "Solutions Delivery Team",
+                      "description": "Specializes in delivering custom software solutions, application development, and technical implementation for clients.",
+                      "isActive": true,
+                      "teamLead": "68fa60d93a50f116c7311d5e",
+                      "teamLeadDetail": {
+                          "userId": "68fa60d93a50f116c7311d5e",
+                          "username": "uM@aPaC",
+                          "email": "mumer@apac.microagility.com",
+                          "role": "TEAM_LEAD",
+                          "designation": "Lead Product Owner",
+                          "firstName": "Muhammad Umer",
+                          "lastName": "Awan",
+                          "fullName": "Muhammad Umer Awan"
+                      },
+                      "createdAt": "2025-09-21T23:24:20.059Z",
+                      "updatedAt": "2025-09-21T23:24:20.059Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68efb7c3156089c620b75d56",
+                      "name": "Graphic Designing",
+                      "description": "Provides Graphic Designing support.",
+                      "isActive": true,
+                      "teamLead": "68fa5d793a50f116c7311bcd",
+                      "teamLeadDetail": {
+                          "userId": "68fa5d793a50f116c7311bcd",
+                          "username": "muzaffartahirahmer",
+                          "email": "mtahir@apac.microagility.com",
+                          "role": "TEAM_LEAD",
+                          "designation": "Senior UI/UX Designer - Graphic Designer - Product Designer",
+                          "firstName": "Muzaffar",
+                          "lastName": "Tahir",
+                          "fullName": "Muzaffar Tahir"
+                      },
+                      "createdAt": "2025-10-15T15:03:31.165Z",
+                      "updatedAt": "2025-10-15T15:03:31.165Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68d087eb52b91a26b1bf858b",
+                      "name": "BD Canada",
+                      "description": "Focuses on business development, client relationships, and market expansion strategies across Canada.",
+                      "isActive": true,
+                      "teamLead": "68fa4a9b3a50f116c7311796",
+                      "teamLeadDetail": {
+                          "userId": "68fa4a9b3a50f116c7311796",
+                          "username": "samrullahnazir",
+                          "email": "ron@ohrm.ca",
+                          "role": "TEAM_LEAD",
+                          "designation": "Team Lead - Business Development",
+                          "firstName": "Samrullah",
+                          "lastName": "Nazir",
+                          "fullName": "Samrullah Nazir"
+                      },
+                      "createdAt": "2025-09-21T23:19:07.961Z",
+                      "updatedAt": "2025-09-21T23:19:07.961Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68d0883552b91a26b1bf8599",
+                      "name": "IT",
+                      "description": "Manages technology infrastructure, software development, system maintenance, and technical support services.",
+                      "isActive": true,
+                      "teamLead": "695bc9ba2a83cd1808111c1e",
+                      "teamLeadDetail": {
+                          "userId": "695bc9ba2a83cd1808111c1e",
+                          "username": "rohailishtiaq1442",
+                          "email": "rishtiaq@apac.microagility.com",
+                          "role": "TEAM_LEAD",
+                          "designation": "Lead IT Infrastructure",
+                          "firstName": "Rohail",
+                          "lastName": "Ishtiaq",
+                          "fullName": "Rohail Ishtiaq"
+                      },
+                      "createdAt": "2025-09-21T23:20:21.201Z",
+                      "updatedAt": "2025-09-21T23:20:21.201Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68d0873852b91a26b1bf8576",
+                      "name": "Operations",
+                      "description": "Manages day-to-day business operations, process optimization, and ensures efficient workflow across all departments.",
+                      "isActive": true,
+                      "teamLead": "68fa5f5b3a50f116c7311ce8",
+                      "teamLeadDetail": {
+                          "userId": "68fa5f5b3a50f116c7311ce8",
+                          "username": "muhammadusman",
+                          "email": "musman@microagility.com",
+                          "role": "COO",
+                          "designation": "Chief Operating Officer",
+                          "firstName": "Muhammad",
+                          "lastName": "Usman",
+                          "fullName": "Muhammad Usman"
+                      },
+                      "createdAt": "2025-09-21T23:16:08.972Z",
+                      "updatedAt": "2025-09-21T23:16:08.972Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68efd07a75f0f6f8dd188065",
+                      "name": "Human Resources",
+                      "description": "Manages employee relations, recruitment, training, and workplace culture to support a productive environment.",
+                      "isActive": true,
+                      "teamLead": "68fa3ff83a50f116c73115fe",
+                      "teamLeadDetail": {
+                          "userId": "68fa3ff83a50f116c73115fe",
+                          "username": "shahzaibkhan",
+                          "email": "skhan1@microagility.com",
+                          "role": "TEAM_Lead",
+                          "designation": "Acting HR Manager",
+                          "firstName": "Shahzaib",
+                          "lastName": "Khan",
+                          "fullName": "Shahzaib Khan"
+                      },
+                      "createdAt": "2025-10-15T16:48:58.860Z",
+                      "updatedAt": "2025-10-15T16:48:58.860Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68d088ab52b91a26b1bf85ae",
+                      "name": "Digital Marketing",
+                      "description": "Executes online marketing strategies, social media campaigns, SEO, and digital brand promotion.",
+                      "isActive": true,
+                      "teamLead": "68fa5e4f3a50f116c7311c39",
+                      "teamLeadDetail": {
+                          "userId": "68fa5e4f3a50f116c7311c39",
+                          "username": "tr@apac",
+                          "email": "traza@apac.microagility.com",
+                          "role": "TEAM_LEAD",
+                          "designation": "Senior Digital Marketer",
+                          "firstName": "Taqi",
+                          "lastName": "Raza",
+                          "fullName": "Taqi Raza"
+                      },
+                      "createdAt": "2025-09-21T23:22:19.844Z",
+                      "updatedAt": "2025-09-21T23:22:19.844Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68d0885b52b91a26b1bf85a0",
+                      "name": "Finance",
+                      "description": "Handles financial planning, budgeting, accounting, financial reporting, and investment strategies.",
+                      "isActive": true,
+                      "teamLead": "68fa39423a50f116c73114e6",
+                      "teamLeadDetail": {
+                          "userId": "68fa39423a50f116c73114e6",
+                          "username": "uR@aPaC",
+                          "email": "nahmer@apac.microagility.com",
+                          "role": "TEAM_LEAD",
+                          "designation": "Assistant Team Lead Finance",
+                          "firstName": "Nasir",
+                          "lastName": "Ahmer",
+                          "fullName": "Nasir Ahmer"
+                      },
+                      "createdAt": "2025-09-21T23:20:59.513Z",
+                      "updatedAt": "2025-09-21T23:20:59.513Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68d087dd52b91a26b1bf8584",
+                      "name": "Global Recruitment & L&D",
+                      "description": "Handles international talent acquisition, global hiring strategies, and worldwide candidate sourcing.",
+                      "isActive": true,
+                      "teamLead": "68fa3ff83a50f116c73115fe",
+                      "teamLeadDetail": {
+                          "userId": "68fa3ff83a50f116c73115fe",
+                          "username": "shahzaibkhan",
+                          "email": "skhan1@microagility.com",
+                          "role": "TEAM_LEAD",
+                          "designation": "Senior Team Lead - Recruitment",
+                          "firstName": "Shahzaib",
+                          "lastName": "Khan",
+                          "fullName": "Shahzaib Khan"
+                      },
+                      "createdAt": "2025-09-21T23:18:53.739Z",
+                      "updatedAt": "2025-09-21T23:18:53.739Z",
+                      "__v": 0
+                  },
+                  {
+                      "_id": "68d0888352b91a26b1bf85a0",
+                      "name": "Human Resources Administrator",
+                      "description": "Provides administrative support, office management, and ensures smooth daily operational functioning.",
+                      "isActive": true,
+                      "teamLead": "68de5ed4d4105ceba857cb7e",
+                      "teamLeadDetail": {
+                          "userId": "68de5ed4d4105ceba857cb7e",
+                          "username": "hr@admin",
+                          "email": "hr.isb@apac.microagility.com",
+                          "role": "HR_ADMIN",
+                          "designation": "Human Resources Administrator",
+                          "firstName": "Human Resources",
+                          "lastName": "Administrator",
+                          "fullName": "Human Resources Administrator"
+                      },
+                      "createdAt": "2025-09-21T23:21:39.721Z",
+                      "updatedAt": "2025-09-21T23:21:39.721Z",
+                      "__v": 0
+                  }
+              ],
+              "roles": [
+                  {
+                      "value": "TEAM_LEAD",
+                      "label": "Team Lead"
+                  },
+                  {
+                      "value": "MEMBER",
+                      "label": "Member"
+                  }
+              ]
+          },
+          "message": "All Active Department, and User Roles Retrieved Successfully",
+          "statusCode": 200,
+          "timestamp": "2026-07-14T15:34:52.748Z"
+      }
+order: 1000

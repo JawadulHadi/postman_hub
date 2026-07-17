@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}organizations/my"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Update My",
+      "website": "https://updated.company.com",
+      "phone": "+1234567890",
+      "industry": "technology",
+      "size": "1-10",
+      "businessAddresses": [
+        {
+          "address": "456 New Address",
+          "city": "Singapore",
+          "country": "Singapore",
+          "postalCode": "049613",
+          "isHeadOffice": true
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

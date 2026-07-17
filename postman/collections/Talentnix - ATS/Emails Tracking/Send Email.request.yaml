@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}email/send-applicant-email"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: applicantId
+      value: "{{applicantId}}"
+    - type: text
+      key: jobId
+      value: "{{jobId}}"
+    - type: text
+      key: subject
+      value: Interview Invitation — [[position_title]]
+    - type: text
+      key: bodyHtml
+      value: "<p>Hi [[applicant_first_name]],</p><p>Please find the offer pack
+        attached. Join the call: [[interview_link]]</p><p>—
+        [[company_user_first]]</p>"
+    - type: text
+      key: variableOverrides
+      value: '{"interview_link":"https://meet.example.com/abc-defg-hij"}'
+    - type: file
+      key: attachments
+      src:
+        - postman-cloud:///1f17e709-37fc-4fe0-a3f5-06ddfb688460
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 2000

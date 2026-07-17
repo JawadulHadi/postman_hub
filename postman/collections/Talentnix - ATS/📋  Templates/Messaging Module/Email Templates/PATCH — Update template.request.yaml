@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}messaging/templates/{{templateId}}"
+method: PATCH
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: Updated Offer Letter
+    - type: text
+      key: subject
+      value: Congratulations — [[position_title]] Offer from [[company_name]]
+    - type: text
+      key: body
+      value: <p>Dear [[candidate_full_name]],</p><p>We are delighted to offer you the
+        role of [[position_title]] at [[company_name]].</p>
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

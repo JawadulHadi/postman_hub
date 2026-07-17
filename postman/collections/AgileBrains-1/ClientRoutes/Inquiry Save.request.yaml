@@ -1,0 +1,23 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/InquirySave
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Inquiry\": {\r
+
+    \        \"InquiryType\": \"Client Inquiry\",\r
+
+    \        \"InquiryText\": \"Mail Credit Is Low\"\r
+
+    \r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_04t2}}"
+order: 23000

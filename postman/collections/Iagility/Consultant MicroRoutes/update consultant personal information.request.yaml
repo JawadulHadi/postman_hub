@@ -1,0 +1,34 @@
+$kind: http-request
+description: "As per the requirment consultant_profile can only be multiple types...other file fieldswill be singal file "
+url: localhost:3080/api/updateConsultantPersonalInformation
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+body:
+  type: urlencoded
+  content:
+    - key: consaltant
+      value: |-
+        {
+        	"C_First_Name": "Testing",
+        	"C_Last_Name": "Consultant",
+        	"Current_Location": {
+        		"Country": "Pakistan",
+        		"Zip_Postal_Code": "46000"
+        	},
+        	"Contact_Information": {
+        		"cell": "+92311100172148414"
+        }
+
+        }
+    - key: profile_status
+      value: "10"
+    - key: ""
+      value: ""
+      disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 36000

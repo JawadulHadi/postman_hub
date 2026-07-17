@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{API_URL}}/api/getCleintJobs"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"68751e1751fdfabccb86b884\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 5000

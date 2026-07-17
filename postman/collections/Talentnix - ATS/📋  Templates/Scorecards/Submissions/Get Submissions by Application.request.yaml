@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}scorecards/submissions?applicationId={{applicationId}}"
+method: GET
+queryParams:
+  applicationId: "{{applicationId}}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

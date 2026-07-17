@@ -1,0 +1,3 @@
+$kind: collection
+description: Department management endpoints for creating and retrieving departments, as well as fetching department-related metadata. Use these to configure and query the organizational structure used across APAC.
+order: 4000

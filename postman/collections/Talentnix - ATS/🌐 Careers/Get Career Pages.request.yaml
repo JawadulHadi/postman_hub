@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get Career Pages
+description: ""
+url: "{{baseUrl}}careers/resolve/{{domain}}"
+method: GET
+auth:
+  type: noauth
+order: 341242527352632

@@ -1,0 +1,71 @@
+$kind: http-example
+request:
+  url: localhost:3080/user/saveClient
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: "*/*"
+    - key: Origin
+      value: https://www.iagility.com
+      disabled: true
+    - key: ""
+      value: ""
+      disabled: true
+  body:
+    type: text
+    content: "{\r
+
+      \    \"user\": {\r
+
+      \        \"username\": \"jawadbukhari50@gmail.com\",\r
+
+      \        \"password\": \"ABC123456\",\r
+
+      \        \"email\": \"jawadbukhari50@gmail.com\",\r
+
+      \        \"permission\": \"client\",\r
+
+      \        \"userType\": \"client\",\r
+
+      \        \"status\": \"Not Active\",\r
+
+      \        \"cell\": \"+923467248414\"\r
+
+      \    },\r
+
+      \    \"client\": {\r
+
+      \        \"firstName\": \"Jawad\",\r
+
+      \        \"lastName\": \"Ul Hadi\",\r
+
+      \        \"Desgination\": \"C.E.O\",\r
+
+      \        \"companyName\": \"JB Production\",\r
+
+      \        \"companyWebsite\": \"www.JB.com\",\r
+
+      \        \"bussniessEmail\": \"jawadbukhari50@gmail.com\",\r
+
+      \        \"cell\": \"+923467248414\",\r
+
+      \        \"ext\": \"+92\",\r
+
+      \        \"JoinDate\": \"01/08/2023\",\r
+
+      \        \"ApprovelStatus\": \"Not Active\",\r
+
+      \        \"Industry\": \"Softwear\"\r
+
+      \    }\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

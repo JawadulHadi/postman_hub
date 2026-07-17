@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{Server 1}}/api/findOneBuniessSkill"
+method: GET
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+examples: ./.resources/findOneBuniessSkill.resources/examples
+order: 3000

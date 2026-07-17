@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{Server 1}}/api/removeTechnicalSkillsConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"TECHNI_ID\": \"7fffffff0000000000000016\"\r
+
+    }"
+order: 16000

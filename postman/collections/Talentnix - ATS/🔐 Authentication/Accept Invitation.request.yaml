@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}auth/registration"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "token": "{{invitationToken}}",
+        "password": "{{password}}",
+        "firstName": "Nova",
+        "lastName": "The Gear",
+        "phone": "+1234567890",
+        "title": "CEO",
+        "name": "John Smiths",
+        "website": "https://nexxustech.com",
+        "businessAddresses": [
+            {
+                "address": "123 Main Street, USA",
+                "isHeadOffice": true
+            }
+        ]
+    }
+auth:
+  type: noauth
+examples: .resources/Accept Invitation.resources/examples
+order: 3000

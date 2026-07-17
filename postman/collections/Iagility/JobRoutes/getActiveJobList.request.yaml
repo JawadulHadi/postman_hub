@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{API_URL}}/api/getActiveJobList"
+method: POST
+headers:
+  - key: Accept
+    value: "*/*"
+  - key: origin
+    value: https://www.iagility.com
+    disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 4000
