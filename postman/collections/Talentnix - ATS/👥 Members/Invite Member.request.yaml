@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}teams/invite"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "email": "jawadbukhari100@gmail.com",
+        "roleId": "{{roleId}}",
+        "teamIds": [
+            "{{teamId}}"
+        ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

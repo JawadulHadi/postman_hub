@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{Server 1}}/api/removeCertificationConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Certification_ID\": \"7fffffff0000000000000015\"\r
+
+    }"
+order: 23000

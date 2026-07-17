@@ -1,0 +1,23 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/ConsultantApplicationHired
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Application\": {\r
+
+    \        \"_id\": \"65543ebf70d9180015f9fadb\",\r
+
+    \        \"status\": \"Hired\"\r
+
+    \r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 25000

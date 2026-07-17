@@ -1,0 +1,11 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getFeaturedConsultantList
+method: POST
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{supabase_service_role_api_key_03jx}}"
+order: 67000

@@ -1,0 +1,28 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/updateApplicationDocument
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: applicationId
+      value: 6541f3d597b77e0014158b31
+    - type: file
+      key: background_check
+      src:
+        - /D:/astronomy-1867616_640.jpg
+    - type: file
+      key: professional_References
+      src: []
+    - type: file
+      key: drug_test
+      src: []
+    - type: file
+      key: other_file
+      src:
+        - /D:/astronomy-1867616_640.jpg
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 5000

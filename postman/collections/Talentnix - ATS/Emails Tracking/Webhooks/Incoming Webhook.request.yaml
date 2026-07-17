@@ -1,0 +1,39 @@
+$kind: http-request
+url: "{{baseUrl}}email-webhook/incoming"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": 99001,\r
+
+    \    \"from\": \"novanexus414@gmail.com\",\r
+
+    \    \"to\":
+    \"reply.{{applicationId}}.{{organizationId}}@agilebrains.com\",\r
+
+    \    \"rcpt_to\":
+    \"reply+{{applicationId}}.{{organizationId}}@agilebrains.com\",\r
+
+    \    \"subject\": \"Re: Interview Invitation\",\r
+
+    \    \"html_body\": \"<p>Hello, thank you for the interview invitation. I am
+    available next week.</p>\",\r
+
+    \    \"plain_body\": \"Hello, thank you for the interview invitation. I am
+    available next week.\",\r
+
+    \    \"headers\": {},\r
+
+    \    \"direction\": \"incoming\",\r
+
+    \    \"token\": \"test123\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 2000

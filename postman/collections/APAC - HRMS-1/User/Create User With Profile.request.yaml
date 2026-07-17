@@ -1,0 +1,129 @@
+$kind: http-request
+url: "{{baseUrl}}user/user"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: "{{token}}"
+body:
+  type: json
+  content: |-
+    {
+       "email": "{{userEmail}}",
+       "firstName": "{{firstName}}",
+       "lastName": "{{lastName}}",
+       "designation": "{{designation}}",
+       "department": "{{departmentId}}",
+       "cell": "{{cell}}",
+       "username": "{{username}}",
+       "role": "{{role}}",
+       "permissions": [
+          "can_manage_my_request",
+          "can_manage_my_wfh_request",
+          "can_manage_apac_requests",
+          "can_manage_apac_wfh_request",
+          "can_apac_approve_request",
+          "can_approve_apac_wfh_request",
+          "can_apac_disapprove_request",
+          "can_disapprove_apac_wfh_request",
+          "can_apac_comment_request",
+          "can_comment_apac_wfh_request",
+          "can_manage_users",
+          "can_add_user",
+          "can_update_user",
+          "can_delete_user",
+          "can_manage_candidates",
+          "can_view_company_resource",
+          "can_add_company_resource",
+          "can_update_company_resource",
+          "can_delete_company_resource",
+          "can_manage_departments",
+          "can_view_leave_bank",
+          "can_manage_leave_bank"
+       ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      // Create User With Profile - Request-level Tests
+
+      pm.test("Response status is successful (201 Created or 200 OK)", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+      });
+
+      pm.test("Content-Type is application/json", function () {
+          pm.response.to.have.header("Content-Type");
+          pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+      });
+
+      pm.test("Response has valid structure", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("success");
+          pm.expect(jsonData.success).to.be.true;
+          pm.expect(jsonData).to.have.property("data");
+          pm.expect(jsonData).to.have.property("message");
+          pm.expect(jsonData).to.have.property("statusCode");
+      });
+
+      // JSON Schema validation for create user response
+      const createUserResponseSchema = {
+          type: "object",
+          required: ["success", "data", "message", "statusCode"],
+          properties: {
+              success: { type: "boolean" },
+              data: {
+                  type: "object",
+                  properties: {
+                      user: {
+                          type: "object",
+                          required: ["_id", "fullName", "email", "role"],
+                          properties: {
+                              _id: { type: "string" },
+                              fullName: { type: "string" },
+                              employeeId: { type: "string" },
+                              email: { type: "string" },
+                              designation: { type: "string" },
+                              role: { type: "string" },
+                              status: { type: "string" }
+                          }
+                      }
+                  }
+              },
+              message: { type: "string" },
+              statusCode: { type: "number" }
+          }
+      };
+
+      pm.test("Response matches JSON schema", function () {
+          const jsonData = pm.response.json();
+          pm.expect(tv4.validate(jsonData, createUserResponseSchema)).to.be.true;
+      });
+
+      // Extract and store the created user ID for subsequent requests
+      pm.test("Extract and store created user ID", function () {
+          const jsonData = pm.response.json();
+          if (jsonData.data && jsonData.data.user && jsonData.data.user._id) {
+              pm.environment.set("USER_ID_FROM_CREATED_USER", jsonData.data.user._id);
+              console.log("Stored USER_ID_FROM_CREATED_USER:", jsonData.data.user._id);
+              pm.expect(jsonData.data.user._id).to.be.a("string");
+          } else if (jsonData.data && jsonData.data._id) {
+              pm.environment.set("USER_ID_FROM_CREATED_USER", jsonData.data._id);
+              console.log("Stored USER_ID_FROM_CREATED_USER:", jsonData.data._id);
+              pm.expect(jsonData.data._id).to.be.a("string");
+          }
+      });
+
+      pm.test("Created user has required fields", function () {
+          const jsonData = pm.response.json();
+          if (jsonData.data && jsonData.data.user) {
+              const user = jsonData.data.user;
+              pm.expect(user).to.have.property("_id");
+              pm.expect(user).to.have.property("email");
+              pm.expect(user).to.have.property("role");
+          }
+      });
+    language: text/javascript
+order: 5000

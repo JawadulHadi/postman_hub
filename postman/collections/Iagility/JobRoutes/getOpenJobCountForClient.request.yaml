@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{API_URL}}/api/getOpenJobCountForClient"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"6871114b139b4a035d6abe3a\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 15000

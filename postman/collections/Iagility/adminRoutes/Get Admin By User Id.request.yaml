@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getAdminbyuserid
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"6479ce1d62f0130032bb5af6\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 9000

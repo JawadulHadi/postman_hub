@@ -1,0 +1,47 @@
+$kind: http-request
+url: "{{baseUrl}}recruitment/onboard/:id"
+method: POST
+pathVariables:
+  id: 69412b5ee61b93b5bcfceda7
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\": \"Javaria\",\r
+
+    \    \"lastName\": \"Arshid onboarded\",\r
+
+    \    \"designation\": \"Chief Human Resources Officer\",\r
+
+    \    \"department\": \"68efd07a75f0f6f8dd188065\",\r
+
+    \    \"cell\": \"+1234567891\", // Optional - provide a valid number\r
+
+    \    \"email\": \"jv62@mailinator.com\", // Change to actual email\r
+
+    \    \"username\": \"jv3@candidateonboarded\", // Optional\r
+
+    \    \"role\": \"MEMBER\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      // On-Board Candidate
+      pm.test("Status code is 200 or 400", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 400]);
+      });
+
+      if (pm.response.code === 200) {
+          var jsonData = pm.response.json();
+          pm.test("Response has message field", function () {
+              pm.expect(jsonData).to.have.property("message");
+          });
+      } else if (pm.response.code === 400) {
+          var jsonData = pm.response.json();
+          pm.test("Error response has message field", function () {
+              pm.expect(jsonData).to.have.property("message");
+          });
+      }
+    language: text/javascript
+order: 9000

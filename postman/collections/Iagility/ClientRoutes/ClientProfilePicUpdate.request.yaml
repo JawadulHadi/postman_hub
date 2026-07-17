@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/ClientProfilePicUpdate
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: profile_pic
+      src:
+        - /D:/download.jpg
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 26000

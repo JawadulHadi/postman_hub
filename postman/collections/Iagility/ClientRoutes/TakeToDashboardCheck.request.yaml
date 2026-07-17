@@ -1,0 +1,11 @@
+$kind: http-request
+url: localhost:3080/api/takeToDashboardCheck
+method: POST
+body:
+  type: json
+  content: "{\r\n    \"isCheck\" : true\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 16000

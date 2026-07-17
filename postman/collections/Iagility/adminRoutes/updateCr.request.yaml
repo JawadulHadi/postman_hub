@@ -1,0 +1,25 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/updateCr
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \r
+
+    \  \"admin\": {\r
+
+    \        \"signature\": \"XXXXXXX\",\r
+
+    \        \"userId\": \"64e6fe4a601ff90047c58704\"\r
+
+    \r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 11000

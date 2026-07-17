@@ -1,0 +1,12 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/ConsaltantFilterCount
+method: POST
+headers:
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 1000

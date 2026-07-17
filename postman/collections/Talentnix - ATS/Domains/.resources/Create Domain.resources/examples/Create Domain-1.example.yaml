@@ -1,0 +1,73 @@
+$kind: http-example
+name: Create Domain
+request:
+  url: "{{baseUrl}}custom-domains"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "host": "careers.nexxusw.com"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    content-security-policy: "default-src 'self';style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com;script-src 'self' 'unsafe-inline' https://unpkg.com data:;img-src 'self' data: https: blob: https://storage.googleapis.com;font-src 'self' data: https: https://fonts.gstatic.com;connect-src 'self' http://localhost:* https://*.agilebrains.com  https://talentnix.com https://storage.googleapis.com;base-uri 'self';form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests"
+    cross-origin-opener-policy: same-origin
+    cross-origin-resource-policy: same-origin
+    origin-agent-cluster: ?1
+    referrer-policy: no-referrer
+    strict-transport-security: max-age=31536000; includeSubDomains
+    x-content-type-options: nosniff
+    x-dns-prefetch-control: off
+    x-download-options: noopen
+    x-frame-options: SAMEORIGIN
+    x-permitted-cross-domain-policies: none
+    x-xss-protection: "0"
+    x-ratelimit-limit: "1000"
+    x-ratelimit-remaining: "994"
+    date: Thu, 16 Jul 2026 15:37:04 GMT
+    x-ratelimit-reset: "1784216767"
+    x-request-id: 3ac69dd3-85c3-4cfc-892d-836c2e2b4a20
+    vary: Origin, Accept-Encoding
+    access-control-allow-credentials: "true"
+    content-type: application/json; charset=utf-8
+    content-length: "654"
+    etag: W/"28e-mJ/R/ADFVRLlp2OeeOI2WzidLuk"
+    connection: keep-alive
+    keep-alive: timeout=90
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "domain_id": "6a58faa19a740ce6ebf7ff07",
+          "host": "careers.nexxusw.com",
+          "dns_records": [
+            {
+              "type": "CNAME",
+              "name": "careers.nexxusw.com",
+              "value": "ingress.talentnix.com",
+              "ttl": 300
+            },
+            {
+              "type": "TXT",
+              "name": "_talentnix-verify.careers.nexxusw.com",
+              "value": "tnx_verify_daf6a17719bfd10907eab38c888f26625661e928c459ed9c0e66fae31e4c43f2",
+              "ttl": 300
+            }
+          ],
+          "verification_token": "daf6a17719bfd10907eab38c888f26625661e928c459ed9c0e66fae31e4c43f2",
+          "status": "pending",
+          "created_at": "2026-07-16T15:37:05.881Z"
+        },
+        "message": "Operation completed successfully",
+        "statusCode": 201,
+        "timestamp": "2026-07-16T15:37:06.253Z",
+        "requestId": "3ac69dd3-85c3-4cfc-892d-836c2e2b4a20"
+      }
+order: 3712413066068143

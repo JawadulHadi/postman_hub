@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}users/{{userId}}/avatar"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: []
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 11000

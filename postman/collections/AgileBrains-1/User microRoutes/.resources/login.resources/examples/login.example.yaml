@@ -1,0 +1,51 @@
+$kind: http-example
+request:
+  url: https://server.agilebrains.com/user/login
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: "*/*"
+    origin: https://www.agilebrains.com
+    user-agent: Mozilla
+  body:
+    type: json
+    content: "{\r
+
+      \  \"username\": \"jawadulhadi@iagility.com\",\r
+
+      \  \"password\": \"ABC123456\"\r
+
+      \  }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: https://www.agilebrains.com
+    Vary: Origin
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "707"
+    ETag: W/"2c3-/m0BfXEk4Kw+1tbgvsVjvUFCqSE"
+    Date: Fri, 14 Mar 2025 08:38:00 GMT
+    Via: 1.1 google
+    Alt-Svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+  body:
+    type: json
+    content: |-
+      {
+          "results": [
+              {
+                  "authData": {
+                      "id": "645b72a32fb9cfc65245a6f0",
+                      "permission": "admin",
+                      "userType": "admin",
+                      "LoginCount": 446,
+                      "LastLogin": "Fri Mar 14 2025 08:37:59 GMT+0000 (Coordinated Universal Time)",
+                      "email": "jawadulhadi@iagility.com",
+                      "name": "Jawad Ul Hadi"
+                  },
+                  "token": "{{json_web_token_0r0q}}"
+              }
+          ]
+      }
+order: 1000

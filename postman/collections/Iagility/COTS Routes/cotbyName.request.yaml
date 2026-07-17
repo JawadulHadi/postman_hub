@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{Server 1}}/api/cotbyName"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"cotname\": \"Financial\"\r
+
+    }"
+order: 3000

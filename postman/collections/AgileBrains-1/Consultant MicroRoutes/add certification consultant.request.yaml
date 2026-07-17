@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{Server 1}}/api/addCertificationConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Certification\": {\r
+
+    \    \"Cert_Name\": \"SAP\",\r
+
+    \    \"Cert_Expiry\": \"2018\",\r
+
+    \    \"Life_Time_Check\": \"true\"\r
+
+    \  }\r
+
+    }"
+examples: ./.resources/add certification consultant.resources/examples
+order: 25000

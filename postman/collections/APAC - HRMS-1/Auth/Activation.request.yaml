@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}auth/activate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": \"69491b0130a6cf053899b42e\",\r
+
+    \    \"code\":\"417642\",\r
+
+    \    \"password\": \"NNm@9090\"\r
+
+    }"
+order: 3000

@@ -1,0 +1,10 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/BussniesSkilss
+method: GET
+headers:
+  Accept: "*/*"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 1000

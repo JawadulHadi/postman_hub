@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{Server 1}}/api/removePortfolioConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"portfolio_ID\": \"5dbd6a6eb779cb18f051af9e\"\r
+
+    }"
+examples: ./.resources/remove portfolio consultant.resources/examples
+order: 8000

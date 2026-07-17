@@ -1,0 +1,41 @@
+$kind: http-request
+url: "{{baseUrl}}profiles/me"
+method: PUT
+headers:
+  Authorization: Bearer YOUR_JWT_TOKEN
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "dateOfBirth": "1992-11-26",
+        "contactNumber": "+923467248414",
+        "skills": [
+            "JavaScript",
+            "Node.js",
+            "NestJS",
+            "GenAI",
+            "Python (Programming Language)",
+            "Amazon Web Services (AWS)"
+        ],
+        "achievements": [
+            "Certified Django Developer",
+            "Postman Dev Team",
+            "ISC2 Candidate from ISC2",
+            "GainSummit",
+            "Generative AI",
+            "Data Fundamentals IBM",
+            "Explore Emerging Tech IBM ",
+            "Artificial Intelligence Fundamentals IBM",
+            "Cloud Computing Fundamentals IBM",
+            "Cybersecurity Fundamentals IBM",
+            "Information Technology Fundamentals IBM",
+            "Web Development Fundamentals IBM",
+            "Working in a Digital World: Professional Skills IBM"
+        ],
+        "bio": "As a highly skilled Sr. Software Engineer specializing in backend development, I bring 7+ years of expertise in designing, building, and optimizing scalable, high-performance systems. My technical proficiency spans NestJS, Node.js, GraphQL, REST APIs, PostgreSQL, MySQL, MongoDB, Docker, AWS, GCP, TypeScript, and the Serverless Framework.I have a proven track record of architecting robust APIs, implementing real-time communication via WebSockets, containerizing applications for seamless deployments, and executing complex server migrations with zero downtime or data loss. My database expertise covers both relational and NoSQL systems, with a strong focus on performance optimization and data integrity.Holding 12+ professional certifications from IBM and Google Cloud including Generative AI, Artificial Intelligence Fundamentals, Cloud Computing, Cybersecurity, Web Development, and Emerging Technologies I combine deep technical knowledge with future-ready skills to solve complex challenges.Driven by precision, scalability, and innovation, I excel in delivering backend solutions that align technology with business goals, ensuring reliability, security, and long-term growth.",
+        "emergencyContact": "+923467291485",
+        "currentAddress": "Flat 204-Imran Plaza, Street # 4, Ghuri Town, Vip Block, Near Islamabad Express Highway, Islamabd",
+        "permanentAddress": "Near Masjid Hussain Ibn e Ali a.s, Hussain a.s Chowk, Al Rehmat Street, Gojra Road, Jhang Saddar"
+    }
+order: 5000

@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{API_URL}}/api/getadminlist"
+method: POST
+headers:
+  - key: Accept
+    value: "*/*"
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+  - key: user-agent
+    value: Mozilla
+    disabled: true
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 1000

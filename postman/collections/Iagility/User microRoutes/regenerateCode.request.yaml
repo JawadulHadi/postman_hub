@@ -1,0 +1,14 @@
+$kind: http-request
+url: localhost:3080/user/codeRegenerate
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"_id\": \"65361e7315c26f292870965e\"\r
+
+    }"
+order: 3000

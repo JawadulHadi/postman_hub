@@ -1,0 +1,34 @@
+$kind: http-request
+name: Login
+description: Authenticate with email/password. On success, sets `{{jwtToken}}`,
+  `{{userId}}`, and `{{organizationId}}` via test script.
+url: "{{baseUrl}}auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "email": "{{email}}",
+        "password": "{{password}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: >-
+      if (pm.response.code === 200) {
+          const response = pm.response.json();
+          if (response.success && response.data && response.data.access_token) {
+              pm.collectionVariables.set('jwtToken', response.data.access_token);
+              pm.collectionVariables.set('userId', response.data.user.id || response.data.user.userId);
+              pm.collectionVariables.set('organizationId', response.data.user.organization?.orgId || response.data.user.organizationId);
+              console.log('✅ JWT token saved successfully');
+              console.log('User ID:', pm.collectionVariables.get('userId'));
+              console.log('Organization ID:', pm.collectionVariables.get('organizationId'));
+          }
+      }
+    language: text/javascript
+examples: ./.resources/Login.resources/examples
+order: 1000

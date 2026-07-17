@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}applications/{{applicationId}}/assign"
+method: PATCH
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "assignedTo": "{{userId}}",
+      "notes": "Assigned to senior recruiter for review"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 2000

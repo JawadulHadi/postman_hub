@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{Server 1}}/api/updateAgreementConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Agreement\": {\r
+
+    \    \"Agreement_Title\": \"one year\",\r
+
+    \    \"Agreement_File_URL\": \"adjoasjoasd\",\r
+
+    \    \"Agreement_Status\": \"active\",\r
+
+    \    \"Reminder_Date\": \"2001\"\r
+
+    \  }\r
+
+    }"
+order: 15000

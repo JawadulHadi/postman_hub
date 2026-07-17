@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}tasks/{{taskId}}/comments"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: >-
+    {
+      "content": "Just finished reviewing the candidate. Strong technical skills, moving to next stage.",
+      "isPrivate": false
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

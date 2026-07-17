@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{Server 1}}/api/findOnecots"
+method: GET
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+order: 2000

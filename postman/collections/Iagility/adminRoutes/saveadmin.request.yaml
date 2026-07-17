@@ -1,0 +1,72 @@
+$kind: http-request
+url: "{{API_URL}}/api/saveadmin"
+method: POST
+headers:
+  - key: Authorization
+    value: "Bearer "
+  - key: Cache-Control
+    value: no-cache
+  - key: Postman-Token
+    value: <calculated when request is sent>
+  - key: Content-Type
+    value: application/json
+  - key: Content-Length
+    value: <calculated when request is sent>
+  - key: Host
+    value: <calculated when request is sent>
+  - key: User-Agent
+    value: PostmanRuntime/7.39.1
+  - key: Accept
+    value: "*/*"
+  - key: Accept-Encoding
+    value: gzip, deflate, br
+  - key: Connection
+    value: keep-alive
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: "*/*"
+body:
+  type: json
+  content: "{\r
+
+    \    \"user\": {\r
+
+    \        \"username\": \"cree@iagility.com\",\r
+
+    \        \"password\": \"cre--0000\",\r
+
+    \        \"email\": \"cree@iagility.com\",\r
+
+    \        \"permission\": \"Client Relation Executive\",\r
+
+    \        \"userType\": \"admin\",\r
+
+    \        \"status\": \"Active\",\r
+
+    \        \"cell\": \"+92-300-004444444\"\r
+
+    \    },\r
+
+    \    \"admin\": {\r
+
+    \        \"FirstName\": \"Ali\",\r
+
+    \        \"LastName\": \"Jaan Manzoor\",\r
+
+    \        \"Desgination\": \"Client Relation Executive\",\r
+
+    \        \"cell\": \"+92-300-004444444\",\r
+
+    \        \"JoinDate\": \"11/07/2025\",\r
+
+    \        \"adress\": \"MicroAgility Apac Islamabd\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 4000

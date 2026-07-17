@@ -1,0 +1,73 @@
+$kind: http-example
+name: List ALL Domains
+request:
+  url: "{{baseUrl}}custom-domains"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    content-security-policy: "default-src 'self';style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com;script-src 'self' 'unsafe-inline' https://unpkg.com data:;img-src 'self' data: https: blob: https://storage.googleapis.com;font-src 'self' data: https: https://fonts.gstatic.com;connect-src 'self' http://localhost:* https://*.agilebrains.com  https://talentnix.com https://storage.googleapis.com;base-uri 'self';form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests"
+    cross-origin-opener-policy: same-origin
+    cross-origin-resource-policy: same-origin
+    origin-agent-cluster: ?1
+    referrer-policy: no-referrer
+    strict-transport-security: max-age=31536000; includeSubDomains
+    x-content-type-options: nosniff
+    x-dns-prefetch-control: off
+    x-download-options: noopen
+    x-frame-options: SAMEORIGIN
+    x-permitted-cross-domain-policies: none
+    x-xss-protection: "0"
+    x-ratelimit-limit: "1000"
+    x-ratelimit-remaining: "995"
+    date: Thu, 16 Jul 2026 15:36:17 GMT
+    x-ratelimit-reset: "1784216767"
+    x-request-id: 380930f9-3354-4b7e-89a0-17481886f6c7
+    vary: Origin, Accept-Encoding
+    access-control-allow-credentials: "true"
+    content-type: application/json; charset=utf-8
+    content-length: "738"
+    etag: W/"2e2-qLB1LORtV3yh3m7B5VDlDSSQCBE"
+    connection: keep-alive
+    keep-alive: timeout=90
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "domains": [
+            {
+              "domain_id": "6a5051bf0aaa7cba25fc4557",
+              "host": "careers.nexxus.com",
+              "status": "pending",
+              "dns_records": [
+                {
+                  "type": "CNAME",
+                  "name": "careers.nexxus.com",
+                  "value": "ingress.talentnix.com",
+                  "ttl": 300
+                },
+                {
+                  "type": "TXT",
+                  "name": "_talentnix-verify.careers.nexxus.com",
+                  "value": "tnx_verify_3bcb0de7b871e5bc1df1554bfb4f893de9d79fb1d6a3ca4a5c3792262637496f",
+                  "ttl": 300
+                }
+              ],
+              "verification_attempts": 3,
+              "max_verification_retries": 12,
+              "last_verification_attempt": "2026-07-10T22:19:52.627Z",
+              "created_at": "2026-07-10T01:58:23.102Z",
+              "updated_at": "2026-07-10T22:19:52.627Z"
+            }
+          ],
+          "total": 1
+        },
+        "message": "Operation completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-07-16T15:36:18.171Z",
+        "requestId": "380930f9-3354-4b7e-89a0-17481886f6c7"
+      }
+order: 2102440209941012

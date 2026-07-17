@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{Server 1}}/api/removeEducationConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Education_ID\": \"7fffffff0000000000000015\"\r
+
+    }"
+examples: ./.resources/remove consultant education.resources/examples
+order: 26000

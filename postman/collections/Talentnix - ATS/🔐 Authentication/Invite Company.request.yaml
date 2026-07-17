@@ -1,0 +1,21 @@
+$kind: http-request
+description: Self-service company registration flow. Creates a new organization
+  and an Administrator user in one step.
+url: "{{baseUrl}}auth/register/company"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "jb@mailinator.com",
+      "name": "Aero Gear INc",
+      "website": "https://fixers.com"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: ./.resources/Invite Company.resources/examples
+order: 2000

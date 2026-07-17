@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/findClientTimeZone
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"635803d8328b2800325a1b0d\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 29000

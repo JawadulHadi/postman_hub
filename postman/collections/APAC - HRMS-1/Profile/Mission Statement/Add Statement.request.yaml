@@ -1,0 +1,247 @@
+$kind: http-request
+description: |-
+  # Add Mission Statement
+
+  This endpoint allows users to update their mission statement within the profile. By sending a PUT request to `{{baseUrl}}profiles/mission`, users can modify the content of their mission statement.
+
+  ### Request
+
+  - **Method**: PUT
+      
+  - **Endpoint**: `{{baseUrl}}profiles/mission`
+      
+  - **Request Body**: The request body must be in JSON format and should contain the following parameter:
+      
+      - `content` (string): The new mission statement content that the user wishes to set.
+
+          
+
+  ### Response
+
+  Upon a successful update, the API responds with a JSON object containing the following structure:
+
+  - `success` (boolean): Indicates whether the update was successful.
+      
+  - `data` (object): Contains details about the updated mission statement and the authenticated user.
+      
+      - `missionStatement` (object): Details of the mission statement.
+          
+          - `statements` (array): An array of statement objects, each containing:
+              
+              - `id` (string): Unique identifier for the statement.
+                  
+              - `content` (string): The content of the statement.
+                  
+              - `type` (string): The type of the statement.
+                  
+              - `status` (string): The current status of the statement.
+                  
+              - `createdAt` (string): Timestamp of when the statement was created.
+                  
+              - `createdBy` (object): Information about the user who created the statement.
+                  
+                  - `id` (string): User ID.
+                      
+                  - `fullName` (string): Full name of the user.
+                      
+                  - `email` (string): Email of the user.
+                      
+                  - `role` (string): Role of the user.
+                      
+          - `reviewer` (object): Information about the reviewer of the mission statement.
+              
+              - `userId` (string): User ID of the reviewer.
+                  
+              - `fullName` (string): Full name of the reviewer.
+                  
+              - `email` (string): Email of the reviewer.
+                  
+              - `role` (string): Role of the reviewer.
+                  
+              - `designation` (string): Designation of the reviewer.
+                  
+          - `overallStatus` (string): The overall status of the mission statement.
+              
+          - `createdAt` (string): Timestamp of when the mission statement was created.
+              
+          - `updatedAt` (string): Timestamp of the last update to the mission statement.
+              
+          - `revisionCount` (number): Count of revisions made to the mission statement.
+              
+          - `feedbackCount` (number): Count of feedback entries related to the mission statement.
+              
+      - `authUser` (object): Information about the authenticated user.
+          
+          - Various user details including ID, email, username, role, permissions, and profile information.
+
+              
+
+  ### Example Response
+
+  ``` json
+  {
+    "success": true,
+    "data": {
+      "missionStatement": {
+        "statements": [
+          {
+            "id": "",
+            "content": "",
+            "type": "",
+            "status": "",
+            "createdAt": "",
+            "createdBy": {
+              "id": "",
+              "fullName": "",
+              "email": "",
+              "role": ""
+            }
+          }
+        ],
+        "reviewer": {
+          "userId": "",
+          "fullName": "",
+          "email": "",
+          "role": "",
+          "designation": ""
+        },
+        "overallStatus": "",
+        "createdAt": "",
+        "updatedAt": "",
+        "revisionCount": 0,
+        "feedbackCount": 0
+      },
+      "authUser": {
+        "_id": "",
+        "email": "",
+        "username": "",
+        "role": "",
+        "permissions": [""],
+        "status": "",
+        "cell": 0,
+        "department": {
+          "_id": "",
+          "name": "",
+          "description": "",
+          "isActive": true,
+          "teamLead": "",
+          "teamLeadDetail": {
+            "userId": "",
+            "username": "",
+            "email": "",
+            "role": "",
+            "designation": "",
+            "firstName": "",
+            "lastName": "",
+            "fullName": "",
+            "displayRole": ""
+          },
+          "createdAt": "",
+          "updatedAt": "",
+          "__v": 0
+        },
+        "loginCount": 0,
+        "createdBy": "",
+        "updatedBy": "",
+        "activationCode": null,
+        "activationCodeGeneratedAt": "",
+        "lastLogout": null,
+        "resetPasswordCodeGeneratedAt": "",
+        "lastActivatedAt": "",
+        "createdAt": "",
+        "updatedAt": "",
+        "__v": 0,
+        "resetPasswordCode": 0,
+        "isVerified": "",
+        "missionStatement": "",
+        "fullName": "",
+        "profile": {
+          "_id": "",
+          "userId": "",
+          "firstName": "",
+          "lastName": "",
+          "designation": "",
+          "role": "",
+          "leaveBank": {
+            "casual": 0,
+            "sick": 0,
+            "usedCasual": 0,
+            "usedSick": 0
+          },
+          "skills": [],
+          "achievements": [],
+          "documents": [],
+          "createdAt": "",
+          "updatedAt": "",
+          "__v": 0,
+          "employeeId": "",
+          "contactNumber": "",
+          "email": "",
+          "status": "",
+          "fullName": "",
+          "profilePicture": {
+            "_id": "",
+            "url": "",
+            "name": "",
+            "category": "",
+            "uploadedAt": "",
+            "createdAt": "",
+            "updatedAt": ""
+          },
+          "missionStatement": {
+            "statements": [
+              {
+                "_id": "",
+                "content": "",
+                "type": "",
+                "status": "",
+                "createdAt": "",
+                "createdBy": {
+                  "_id": "",
+                  "fullName": "",
+                  "email": "",
+                  "role": ""
+                }
+              }
+            ],
+            "reviewer": {
+              "userId": "",
+              "email": "",
+              "role": "",
+              "fullName": "",
+              "designation": ""
+            },
+            "status": "",
+            "createdAt": "",
+            "revisionCount": 0,
+            "feedbackCount": 0,
+            "reviewedAt": "",
+            "updatedAt": ""
+          },
+          "displayRole": ""
+        },
+        "displayRole": ""
+      }
+    },
+    "message": "",
+    "statusCode": 0,
+    "timestamp": ""
+  }
+
+   ```
+url: "{{baseUrl}}profiles/mission-statement"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: "{{token}}"
+body:
+  type: json
+  content: |-
+    {
+       "content": "To hunt for new horizons and nurture lasting alliances, closing deals that spark growth and fostering a team where every pitch is a story and every win is a shared victory."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 1000

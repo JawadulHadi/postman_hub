@@ -1,0 +1,31 @@
+$kind: http-request
+url: localhost:3080/api/saveOrConsultantId
+method: POST
+headers:
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"64cb43ecf656ce001462512d\",\r
+
+    \  \"Orconsultant_Jobs\": [\r
+
+    \    \"64cb4769895b3f0014997361\",\r
+
+    \    \"64d1dd87a454e30013e61b03\",\r
+
+    \    \"64dc7e8096fd3c0014405d9b\",\r
+
+    \    \"64dc7ea096fd3c0014405dca\"\r
+
+    \  ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 11000

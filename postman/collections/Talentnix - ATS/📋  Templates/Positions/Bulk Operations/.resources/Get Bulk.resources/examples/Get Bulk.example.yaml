@@ -1,0 +1,85 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}positionstemplate"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    server: nginx/1.18.0 (Ubuntu)
+    date: Mon, 13 Jul 2026 03:57:51 GMT
+    Content-Type: application/json
+    content-security-policy: "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    cross-origin-opener-policy: same-origin
+    cross-origin-resource-policy: same-origin
+    origin-agent-cluster: ?1
+    referrer-policy: no-referrer
+    strict-transport-security: max-age=31536000; includeSubDomains
+    x-content-type-options: nosniff
+    x-dns-prefetch-control: off
+    x-download-options: noopen
+    x-frame-options: SAMEORIGIN
+    x-permitted-cross-domain-policies: none
+    x-xss-protection: "0"
+    x-ratelimit-limit: "1000"
+    x-ratelimit-remaining: "989"
+    x-ratelimit-reset: "1783915444"
+    x-request-id: e3e11aa5-4a54-48a4-8966-480e96f742d6
+    vary: Origin, Accept-Encoding
+    access-control-allow-credentials: "true"
+    etag: W/"a5d-8wV5kDPBbYMqCSbqYlgMWy4Y8S0"
+    content-encoding: br
+  body:
+    type: json
+    content: |-
+      {
+          "success": true,
+          "data": {
+              "categories": [
+                  {
+                      "categoryId": "6a54606293b9986550db197e",
+                      "name": "Software Developer"
+                  },
+                  {
+                      "categoryId": "6a54606193b9986550db197c",
+                      "name": "Manufacturing"
+                  },
+                  {
+                      "categoryId": "6a544b3893b9986550db129f",
+                      "name": "Analyst - Job"
+                  }
+              ],
+              "jobDescriptions": [
+                  {
+                      "tempId": "6a54606293b9986550db1984",
+                      "name": "Product Manager",
+                      "template": "PM responsibilities..."
+                  },
+                  {
+                      "tempId": "6a544bd193b9986550db12a5",
+                      "name": "Data Analyst",
+                      "template": "<p>We are looking for a detail-oriented <strong>Data Analyst</strong> to turn raw data into actionable insights that support decision-making across the business.</p><p><strong>Key Responsibilities:</strong></p><ul><li>Collect, clean, and analyze data from multiple internal and external sources.</li><li>Build and maintain dashboards and reports for stakeholders across teams.</li><li>Write efficient SQL queries to extract and transform data at scale.</li><li>Identify trends, patterns, and anomalies to support business decisions.</li><li>Partner with product, marketing, and operations teams to define KPIs.</li><li>Ensure data accuracy, consistency, and integrity across reporting pipelines.</li><li>Present findings clearly to both technical and non-technical audiences.</li></ul><p><strong>Requirements:</strong></p><ul><li>1+ years of experience in a data analysis or reporting role.</li><li>Strong proficiency in SQL and spreadsheet tools (Excel/Google Sheets).</li><li>Experience with BI tools such as Power BI, Tableau, or Looker.</li><li>Solid understanding of statistics and data visualization principles.</li><li>Ability to translate business questions into structured analysis.</li><li>Strong attention to detail and data accuracy.</li></ul><p><strong>Nice to Have:</strong></p><ul><li>Experience with Python or R for data analysis.</li><li>Familiarity with cloud data warehouses (BigQuery, Snowflake, Redshift).</li><li>Exposure to A/B testing and experimentation frameworks.</li><li>Basic understanding of ETL processes.</li></ul><p><strong>What We Offer:</strong></p><ul><li>Competitive salary and performance bonus.</li><li>Flexible hybrid work arrangement.</li><li>Health insurance and wellness benefits.</li><li>Learning budget for data and analytics certifications.</li><li>Exposure to cross-functional business decision-making.</li></ul>"
+                  }
+              ],
+              "departments": [
+                  {
+                      "deptId": "6a54606293b9986550db1982",
+                      "name": "IT Department"
+                  },
+                  {
+                      "deptId": "6a54606293b9986550db1980",
+                      "name": "APAC"
+                  },
+                  {
+                      "deptId": "6a544b7593b9986550db12a2",
+                      "name": "Data Analyst Department"
+                  }
+              ]
+          },
+          "message": "Position templates retrieved successfully",
+          "statusCode": 200,
+          "timestamp": "2026-07-13T03:57:51.686Z",
+          "requestId": "e3e11aa5-4a54-48a4-8966-480e96f742d6"
+      }
+order: 1000

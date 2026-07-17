@@ -1,0 +1,43 @@
+$kind: http-request
+url: localhost:5001/api/projectCallDashboard
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"meettings\": {\r
+
+    \        \"meeting_date\": {\r
+
+    \            \"day\": 7,\r
+
+    \            \"month\": 6,\r
+
+    \            \"year\": 2025\r
+
+    \        },\r
+
+    \        \"slot_time\": {\r
+
+    \            \"startTime\": 2,\r
+
+    \            \"endTime\": 6\r
+
+    \        },\r
+
+    \        \"email\": \"client101@mailinator.com\",\r
+
+    \        \"time_zone\": \"PST\",\r
+
+    \        \"status\": \"open\",\r
+
+    \        \"created_at\": \"09/06/2025\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 15000

@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://34.117.134.91/api/findOneProject
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "id":"61e97343d2adf300320d8977"
+    }
+order: 4000

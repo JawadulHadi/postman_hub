@@ -1,0 +1,234 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}profiles/profile-picture"
+  method: POST
+  headers:
+    Authorization: Bearer YOUR_JWT_TOKEN
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: file
+        src:
+          - postman-cloud:///1f1754ea-8003-4200-841c-5fceef16f210
+        description: "Profile Pictures "
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Security-Policy: "default-src 'self';style-src 'self' 'unsafe-inline' https://unpkg.com;script-src 'self' 'unsafe-inline' https://unpkg.com data:;img-src 'self' data: https: blob:;font-src 'self' data: https:;connect-src 'self' http://localhost:* https://*.agilebrains.com;base-uri 'self';form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "1000"
+    X-RateLimit-Remaining: "998"
+    Date: Wed, 01 Jul 2026 13:13:49 GMT
+    X-RateLimit-Reset: "1782912432"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json
+    ETag: W/"14cc-C7bLd++eute1B//AsE7+15CyIv4"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+          "success": true,
+          "data": {
+              "profile": {
+                  "_id": "68fa610c3a50f116c7311d76",
+                  "userId": "68fa610c3a50f116c7311d73",
+                  "firstName": "Jawad",
+                  "lastName": "Ul Hadi",
+                  "designation": "Lead Backend Developer",
+                  "role": "MEMBER",
+                  "leaveBank": {
+                      "casual": 8,
+                      "sick": 8,
+                      "usedCasual": 0,
+                      "usedSick": 0
+                  },
+                  "skills": [],
+                  "achievements": [],
+                  "documents": [],
+                  "createdAt": "2025-10-23T17:08:28.699Z",
+                  "updatedAt": "2026-07-01T13:13:54.029Z",
+                  "__v": 0,
+                  "profilePicture": {
+                      "_id": "6a451292a46213822f3e7454",
+                      "url": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa610c3a50f116c7311d73_Jawad_2_1782911631294.jpg",
+                      "name": "Jawad_2.jpg",
+                      "category": "profile_picture",
+                      "uploadedAt": "2026-07-01T13:13:54.028Z",
+                      "createdAt": "2026-07-01T13:13:54.029Z",
+                      "updatedAt": "2026-07-01T13:13:54.029Z"
+                  },
+                  "employeeId": "MAS-MIS-5062",
+                  "contactNumber": "3117248414",
+                  "email": "jhadi@apac.microagility.com",
+                  "status": "ACTIVE",
+                  "fullName": "Jawad-Ul-Hadi",
+                  "missionStatement": {
+                      "statements": [
+                          {
+                              "id": "6980d9e568587ddf1259d775",
+                              "content": "My mission is to be an innovative, reliable, and forward-thinking software engineer who designs and implements AI-enhanced backend systems that deliver exceptional value to clients and support my team’s growth, guided by innovation, integrity, and continuous learning.",
+                              "status": "APPROVED",
+                              "changesRequired": "",
+                              "createdBy": {
+                                  "userId": "68fa610c3a50f116c7311d73",
+                                  "fullName": "Jawad-Ul-Hadi",
+                                  "email": "jhadi@apac.microagility.com",
+                                  "role": "MEMBER"
+                              },
+                              "reviewer": {
+                                  "userId": "6933726253351f240239cb90",
+                                  "fullName": "L & D - Operations",
+                                  "email": "learning.development@apac.microagility.com",
+                                  "role": "TRAINER"
+                              },
+                              "createdAt": "2025-12-24T17:30:08.985Z",
+                              "reviewedAt": "2025-12-24T17:30:08.985Z"
+                          },
+                          {
+                              "id": "69948b2b68528da919f86eec",
+                              "content": "My mission is to be an innovative, reliable, and forward-thinking software engineer who designs and implements AI-enhanced backend systems that deliver exceptional value to clients and support my team’s growth, guided by innovation, integrity, and continuous learning... test",
+                              "status": "SUGGEST_CHANGES",
+                              "changesRequired": "My mission is to be an innovative, reliable, and forward-thinking software engineer who designs and implements AI-enhanced backend systems that deliver exceptional value to clients and support my team’s growth, guided by innovation, integrity, and continuous learning... test 1",
+                              "createdBy": {
+                                  "userId": "68fa610c3a50f116c7311d73",
+                                  "fullName": "Jawad Ul Hadi",
+                                  "email": "jhadi@apac.microagility.com",
+                                  "role": "MEMBER"
+                              },
+                              "reviewer": {
+                                  "userId": "68fa60d93a50f116c7311d5e",
+                                  "fullName": "Muhammad Umer Awan",
+                                  "email": "mumer@apac.microagility.com",
+                                  "role": "TEAM_LEAD"
+                              },
+                              "createdAt": "2026-02-17T15:37:15.781Z",
+                              "reviewedAt": "2026-02-17T15:41:54.057Z"
+                          },
+                          {
+                              "id": "69948cdf68528da919f86f3a",
+                              "content": "My mission is to be an innovative, reliable, and forward-thinking software engineer who designs and implements AI-enhanced backend systems that deliver exceptional value to clients and support my team’s growth, guided by innovation, integrity, and continuous learning... 1 2 3 4",
+                              "status": "SUGGEST_CHANGES",
+                              "changesRequired": "My mission is to be an innovative, reliable, and forward-thinking software engineer who designs and implements AI-enhanced backend systems that deliver exceptional value to clients and support my team’s growth, guided by innovation, integrity, and continuous learning... 1 2 3 4 5",
+                              "createdBy": {
+                                  "userId": "68fa610c3a50f116c7311d73",
+                                  "fullName": "Jawad Ul Hadi",
+                                  "email": "jhadi@apac.microagility.com",
+                                  "role": "MEMBER"
+                              },
+                              "reviewer": {
+                                  "userId": "68fa60d93a50f116c7311d5e",
+                                  "fullName": "Muhammad Umer Awan",
+                                  "email": "mumer@apac.microagility.com",
+                                  "role": "TEAM_LEAD"
+                              },
+                              "createdAt": "2026-02-17T15:44:31.516Z",
+                              "reviewedAt": "2026-02-17T15:45:28.880Z"
+                          },
+                          {
+                              "id": "69948d4b68528da919f86f7a",
+                              "content": "My mission is to be an innovative, reliable, and forward-thinking software engineer who designs and implements AI-enhanced backend systems that deliver exceptional value to clients and support my team’s growth, guided by innovation, integrity, and continuous learning.",
+                              "status": "APPROVED",
+                              "changesRequired": "",
+                              "createdBy": {
+                                  "userId": "68fa610c3a50f116c7311d73",
+                                  "fullName": "Jawad Ul Hadi",
+                                  "email": "jhadi@apac.microagility.com",
+                                  "role": "MEMBER"
+                              },
+                              "reviewer": {
+                                  "userId": "68fa60d93a50f116c7311d5e",
+                                  "fullName": "Muhammad Umer Awan",
+                                  "email": "mumer@apac.microagility.com",
+                                  "role": "TEAM_LEAD"
+                              },
+                              "createdAt": "2026-02-17T15:46:19.017Z",
+                              "reviewedAt": "2026-02-17T15:47:10.711Z"
+                          }
+                      ],
+                      "createdAt": "2025-12-24T17:30:08.985Z"
+                  },
+                  "successIndicators": [
+                      {
+                          "quarter": 1,
+                          "isActive": false,
+                          "year": 2026,
+                          "indicators": [
+                              {
+                                  "key": 1,
+                                  "id": 1,
+                                  "content": "ATS Architecture for a SAAS product that can be used by multiple organization in a company.",
+                                  "status": "MET",
+                                  "isMoved": false,
+                                  "isTransferred": false,
+                                  "log": "",
+                                  "to": 0,
+                                  "from": 0
+                              },
+                              {
+                                  "key": 1,
+                                  "id": 2,
+                                  "content": "Complete assigned BE tasks of ATS in first quarter.",
+                                  "status": "MET",
+                                  "isMoved": false,
+                                  "isTransferred": false,
+                                  "log": "",
+                                  "to": 0,
+                                  "from": 0
+                              },
+                              {
+                                  "key": 1,
+                                  "id": 3,
+                                  "content": "Lead the AI Recruitment agent feature, satisfactory enough to make further improvements.",
+                                  "status": "MET",
+                                  "isMoved": false,
+                                  "isTransferred": false,
+                                  "log": "",
+                                  "to": 0,
+                                  "from": 0
+                              }
+                          ]
+                      },
+                      {
+                          "quarter": 2,
+                          "isActive": false,
+                          "year": 2026,
+                          "indicators": []
+                      },
+                      {
+                          "quarter": 3,
+                          "isActive": false,
+                          "year": 2026,
+                          "indicators": []
+                      },
+                      {
+                          "quarter": 4,
+                          "isActive": false,
+                          "year": 2026,
+                          "indicators": []
+                      }
+                  ],
+                  "id": "68fa610c3a50f116c7311d76"
+              }
+          },
+          "message": "Profile picture uploaded successfully",
+          "statusCode": 200,
+          "timestamp": "2026-07-01T13:13:54.369Z"
+      }
+order: 1000

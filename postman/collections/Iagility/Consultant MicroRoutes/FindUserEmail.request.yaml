@@ -1,0 +1,11 @@
+$kind: http-request
+url: localhost:3080/user/findUserEmail
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \"email\": \"test101@yopmail.com\"\r
+
+    }"
+order: 45000

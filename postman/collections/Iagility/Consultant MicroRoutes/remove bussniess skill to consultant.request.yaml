@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{Server 1}}/api/removeBusinessSkillConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"BID\": \"5f43a23ba7d5f0638825d2c1\"\r
+
+    }"
+order: 29000

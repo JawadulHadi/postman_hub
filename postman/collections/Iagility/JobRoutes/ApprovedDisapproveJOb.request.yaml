@@ -1,0 +1,29 @@
+$kind: http-request
+url: localhost:3080/api/ApprovedDisapproveJOb
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+  Origin: https://www.iagility.com
+body:
+  type: text
+  content: "{\r
+
+    \    \"job\": {\r
+
+    \        \"_id\": \"64cb4721f656ce00146252dc\",\r
+
+    \        \"ApprovelStatus\": \"Active\",\r
+
+    \        \"status\": \"Open\",\r
+
+    \        \"ApprovedAt\": \"2023-08-03 T18:10:0.249Z\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 7000

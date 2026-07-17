@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{Server 1}}/api/actvities"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 6000

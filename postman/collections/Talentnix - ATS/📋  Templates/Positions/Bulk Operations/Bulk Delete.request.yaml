@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}positionstemplate/bulk/delete"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: text
+  content: |-
+    {
+      "categoryIds": ["id1", "id2"],
+      "departmentIds": ["id1"],
+      "templateIds": ["id1", "id2"],
+      "folderIds": ["id1"]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 2000

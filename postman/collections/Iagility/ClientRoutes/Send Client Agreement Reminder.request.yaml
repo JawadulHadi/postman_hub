@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/sendClientAgreementReminder
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"62fa3fb9d46caf003349aad6\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 18000

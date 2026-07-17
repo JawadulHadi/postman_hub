@@ -1,0 +1,122 @@
+$kind: http-request
+description: |
+  Find All Users
+  Name: Find All
+  Method: GET
+  URL: {{baseUrl}}user
+
+  Purpose
+  Fetch a paginated/filterable list of users.
+
+  Auth
+  Bearer token required.
+  Header:
+
+  Authorization: Bearer {{token}}
+  Query Params (examples)
+  page (number) — e.g. 1
+  limit (number) — e.g. 10
+  search (string) — e.g. hr (matches name/email/employeeId depending on backend)
+  role (string) — e.g. HR
+  status (string) — e.g. Active
+  departmentId (string) — e.g. {{departmentId}}
+  If your backend uses different filters (e.g. sortBy, sortOrder), add them here.
+
+  Example Request
+  GET {{baseUrl}}user?page=1&limit=10&status=Active
+
+  Success Response (200)
+  Content-Type: application/json
+
+  Response Body (shape)
+  {   "success": true,   "data": {      "users": [         {            "_id": "string",            "fullName": "string",            "email": "string",            "role": "string",            "status": "string"         }      ],      "pagination": {         "page": 1,         "limit": 10,         "total": 100      }   },   "message": "string",   "statusCode": 200,   "timestamp": "2026-02-25T00:00:00.000Z"}
+url: "{{baseUrl}}user/all"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      // Find All Users - Request-level Tests
+
+      pm.test("Response status is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Content-Type is application/json", function () {
+          pm.response.to.have.header("Content-Type");
+          pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+      });
+
+      pm.test("Response has valid structure", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("success");
+          pm.expect(jsonData.success).to.be.true;
+          pm.expect(jsonData).to.have.property("data");
+          pm.expect(jsonData).to.have.property("message");
+          pm.expect(jsonData).to.have.property("statusCode");
+      });
+
+      pm.test("Response contains users array", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.have.property("users");
+          pm.expect(jsonData.data.users).to.be.an("array");
+      });
+
+      // JSON Schema validation for user list response
+      const usersResponseSchema = {
+          type: "object",
+          required: ["success", "data", "message", "statusCode"],
+          properties: {
+              success: { type: "boolean" },
+              data: {
+                  type: "object",
+                  required: ["users"],
+                  properties: {
+                      users: {
+                          type: "array",
+                          items: {
+                              type: "object",
+                              required: ["_id", "fullName", "email", "role", "status"],
+                              properties: {
+                                  _id: { type: "string" },
+                                  fullName: { type: "string" },
+                                  employeeId: { type: "string" },
+                                  email: { type: "string" },
+                                  designation: { type: "string" },
+                                  role: { type: "string" },
+                                  status: { type: "string" },
+                                  cell: { type: "string" },
+                                  isVerified: { type: "string" }
+                              }
+                          }
+                      }
+                  }
+              },
+              message: { type: "string" },
+              statusCode: { type: "number" }
+          }
+      };
+
+      pm.test("Response matches JSON schema", function () {
+          const jsonData = pm.response.json();
+          pm.expect(tv4.validate(jsonData, usersResponseSchema)).to.be.true;
+      });
+
+      pm.test("Users array items have required fields", function () {
+          const jsonData = pm.response.json();
+          if (jsonData.data.users && jsonData.data.users.length > 0) {
+              jsonData.data.users.forEach((user, index) => {
+                  pm.expect(user, `User at index ${index}`).to.have.property("_id");
+                  pm.expect(user, `User at index ${index}`).to.have.property("fullName");
+                  pm.expect(user, `User at index ${index}`).to.have.property("email");
+                  pm.expect(user, `User at index ${index}`).to.have.property("role");
+                  pm.expect(user, `User at index ${index}`).to.have.property("status");
+              });
+          }
+      });
+    language: text/javascript
+examples: ./.resources/Find All.resources/examples
+order: 1000

@@ -1,0 +1,47 @@
+$kind: http-request
+url: localhost:5001/api/saveMeeting
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"meetings\": {\r
+
+    \        \"ClientID\": \"686c1eff5dae70cad6036323\",\r
+
+    \        \"meeting_date\": {\r
+
+    \            \"day\": 21,\r
+
+    \            \"month\": 7,\r
+
+    \            \"year\": 2025\r
+
+    \        },\r
+
+    \        \"slot_time\": {\r
+
+    \            \"startTime\": 12,\r
+
+    \            \"endTime\": 14\r
+
+    \        },\r
+
+    \        \"email\": \"client101@mailinator.com\",\r
+
+    \        \"jobId\" : \"686c24ec577dbc103135a414\",\r
+
+    \        \"time_zone\": \"EST\",\r
+
+    \        \"status\": \"Open\",\r
+
+    \        \"created_at\": \"08/05/2022\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 14000

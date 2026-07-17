@@ -1,0 +1,4 @@
+$kind: http-request
+url: localhost:3080/api/ProjectList
+method: POST
+order: 3000

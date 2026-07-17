@@ -1,0 +1,15 @@
+$kind: http-request
+url: localhost:5001/api/getClientList
+method: POST
+headers:
+  Accept: "*/*"
+  Origin: https://www.iagility.com
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ep2}}"
+examples: ./.resources/get Client List.resources/examples
+order: 1000

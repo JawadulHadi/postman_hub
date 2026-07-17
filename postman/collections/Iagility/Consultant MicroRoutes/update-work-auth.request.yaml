@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{Server 1}}/api/update-work-auth"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "consultantUserId": "606c164ce67ff60048ad0f78",
+        "authStatus": "cnic"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 43000

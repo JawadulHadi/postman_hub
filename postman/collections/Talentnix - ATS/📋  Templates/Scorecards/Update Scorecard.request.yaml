@@ -1,0 +1,52 @@
+$kind: http-request
+url: "{{baseUrl}}scorecards/{{scorecardId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: json
+  content: |-
+    {
+        "name": "WordPress Junit Developer",
+        "folderId": "{{folderId}}",
+        "sections": [
+            {
+                "name": "Technical Skills",
+                "order": 0,
+                "items": [
+                    {
+                        "text": "PHP",
+                        "order": 0
+                    },
+                    {
+                        "text": "WordPress Core",
+                        "order": 1
+                    },
+                    {
+                        "text": "MySQL",
+                        "order": 2
+                    }
+                ]
+            },
+            {
+                "name": "Soft Skills",
+                "order": 1,
+                "items": [
+                    {
+                        "text": "Communication",
+                        "order": 0
+                    },
+                    {
+                        "text": "Problem Solving",
+                        "order": 1
+                    }
+                ]
+            }
+        ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 8000

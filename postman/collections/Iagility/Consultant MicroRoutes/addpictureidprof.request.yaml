@@ -1,0 +1,25 @@
+$kind: http-request
+description: "As per the requirment consultant_profile can only be multiple types...other file fieldswill be singal file "
+url: https://devserver.iagility.com/api/addpictureidprof
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+body:
+  type: formdata
+  content:
+    - type: text
+      key: idtype
+      value: cnic
+    - type: file
+      key: idpic
+      src:
+        - /D:/astronomy-1867616_640.jpg
+    - type: text
+      key: " fileorginalName"
+      value: download
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 37000

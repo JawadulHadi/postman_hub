@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{Server 1}}/api/addExperienceConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Exp\": {\r
+
+    \    \"Emp_Job_Title\": \"developer Software\",\r
+
+    \    \"Company_Name\": \"Micro services\",\r
+
+    \    \"Emp_Location\": \"Islamabad\",\r
+
+    \    \"Emp_Description\": \"kaam nai ata\",\r
+
+    \    \"Emp_Experience_Duration\": {\r
+
+    \      \"Emp_DateFrom\": \"2011\",\r
+
+    \      \"Emp_DateTo\": \"2020\",\r
+
+    \      \"Emp_Current_Job_check\": \"true\"\r
+
+    \    }\r
+
+    \  }\r
+
+    }"
+order: 22000

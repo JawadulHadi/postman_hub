@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}tasks/"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: >-
+    {
+      "title": "Review Candidate Application",
+      "description": "Review John Doe's application for Senior Software Engineer position and provide feedback",
+      "assignedTo": "{{userId}}",
+      "relatedTo": {
+        "type": "application",
+        "id": "{{applicationId}}"
+      },
+      "priority": "high",
+      "dueDate": "2026-04-16T00:00:00.000Z",
+      "status": "pending"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 2000

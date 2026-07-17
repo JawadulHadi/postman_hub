@@ -1,0 +1,51 @@
+$kind: http-request
+url: "{{baseUrl}}scorecards/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "name": "Data Analyst Scorecard",
+        "folderId": "{{folderId}}",
+        "sections": [
+            {
+                "name": "Technical Skills",
+                "order": 0,
+                "items": [
+                    {
+                        "text": "PHP",
+                        "order": 0
+                    },
+                    {
+                        "text": "WordPress Core",
+                        "order": 1
+                    },
+                    {
+                        "text": "MySQL",
+                        "order": 2
+                    }
+                ]
+            },
+            {
+                "name": "Soft Skills",
+                "order": 1,
+                "items": [
+                    {
+                        "text": "Communication",
+                        "order": 0
+                    },
+                    {
+                        "text": "Problem Solving",
+                        "order": 1
+                    }
+                ]
+            }
+        ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

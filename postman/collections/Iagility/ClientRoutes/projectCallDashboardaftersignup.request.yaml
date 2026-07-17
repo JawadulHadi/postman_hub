@@ -1,0 +1,43 @@
+$kind: http-request
+url: localhost:3080/api/projectCallDashboardaftersignup
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"meettings\": {\r
+
+    \         \"jobId\" : \"64c36d311001e2001b58cddd\",\r
+
+    \        \"meeting_date\": {\r
+
+    \            \"day\": 29,\r
+
+    \            \"month\": 5,\r
+
+    \            \"year\": 2023\r
+
+    \        },\r
+
+    \        \"slot_time\": {\r
+
+    \            \"startTime\": 3,\r
+
+    \            \"endTime\": 4\r
+
+    \        },\r
+
+    \        \"email\": \"client1@yopmail.com\",\r
+
+    \        \"status\": \"open\",\r
+
+    \        \"created_at\": \"19/05/2023\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 24000

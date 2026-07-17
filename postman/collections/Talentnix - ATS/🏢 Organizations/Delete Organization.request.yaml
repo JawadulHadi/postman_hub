@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}organizations/{{organizationId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{jwtToken}}
+auth:
+  type: noauth
+order: 4000

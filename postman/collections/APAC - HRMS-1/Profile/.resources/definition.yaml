@@ -1,0 +1,9 @@
+$kind: collection
+description: Profile management endpoints for working with user profiles, including profile details, profile pictures, and bulk profile retrieval. This folder focuses on the user-facing profile data exposed within APAC.
+auth:
+  - id: 00173154-0f4b-4b34-a806-06cf0416973e
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"
+order: 6000

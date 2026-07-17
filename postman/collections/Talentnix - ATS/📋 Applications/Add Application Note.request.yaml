@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}applications/{{applicationId}}/notes"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: >-
+    {
+      "content": "Candidate has excellent communication skills and technical knowledge. Scheduled for final interview.",
+      "type": "internal_note",
+      "isPrivate": true
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 1000

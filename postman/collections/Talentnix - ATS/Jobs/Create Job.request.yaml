@@ -1,0 +1,117 @@
+$kind: http-request
+url: "{{baseUrl}}jobs"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: >-
+    {
+        "title": "Senior Data Analyst",
+        "description": "We are looking for a detail-oriented Data Analyst to turn raw data into actionable insights...",
+        "internalId": "AI-2026-005",
+        "department": "{{department}}",
+        "departmentId": "{{departmentId}}",
+        "categoryId": "{{categoryId}}",
+        "status": "active",
+        "locations": [
+            {
+                "city": "Islamabad",
+                "country": "PK",
+                "isPrimary": true,
+                "address": "Islamabad"
+            }
+        ],
+        "isRemote": false,
+        "isPublished": true,
+        "workMode": "hybrid",
+        "type": "position",
+        "positionType": "full_time",
+        "experienceLevel": "mid_level",
+        "educationLevel": "professional",
+        "salaryMin": 200000,
+        "salaryMax": 400000,
+        "salaryRate": "MONTHLY",
+        "salaryCurrency": "PKR",
+        "tags": [
+            "SQL",
+            "Power BI",
+            "Tableau",
+            "Excel",
+            "Data Analysis"
+        ],
+        "requiredSkills": [
+            "SQL",
+            "Excel",
+            "Power BI/Tableau",
+            "Data Visualization",
+            "Statistics",
+            "Reporting"
+        ],
+        "benefits": [
+            "Health Insurance",
+            "Flexible Hours",
+            "Annual Bonus",
+            "Learning Budget"
+        ],
+        "industries": [
+            "Technology",
+            "SaaS"
+        ],
+        "keywords": [
+            "data analyst",
+            "sql",
+            "business intelligence",
+            "reporting",
+            "dashboards",
+            "power bi"
+        ],
+        "applicationSettings": {
+            "applicationMethod": "internal",
+            "personalInfo": {
+                "name": "required",
+                "email": "required",
+                "phoneNumber": "optional",
+                "address": "optional",
+                "desiredSalary": "optional",
+                "preferredLocation": "optional"
+            },
+            "experience": {
+                "resumeUpload": "required",
+                "experienceSummary": "optional",
+                "workHistory": "optional",
+                "education": "optional"
+            },
+            "general": {
+                "coverLetter": "optional"
+            }
+        },
+        "pipelineId": "{{pipelineId}}",
+        "scorecardId": "{{scorecardId}}",
+        "scorecardMode": "single",
+        "hiringManagerId": "{{hiringManagerId}}",
+        "hiringTeam": {
+            "individuals": [
+                {
+                    "roleId": "{{roleId}}",
+                    "userId": "{{hiringManagerId}}"
+                }
+            ],
+            "teams": [
+                {
+                    "roleId": "{{roleId}}",
+                    "teamId": "{{teamId}}"
+                }
+            ]
+        },
+        "teamIds": [
+            "{{teamId}}"
+        ],
+        "internalNotes": "Entry/junior hire for cross-functional reporting support. Budget pre-approved."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: ./.resources/Create Job.resources/examples
+order: 1000

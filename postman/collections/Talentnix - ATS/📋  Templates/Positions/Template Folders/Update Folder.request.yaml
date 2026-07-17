@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}positionstemplate/folders/{{positionFolderId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "Updated Folder Name"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

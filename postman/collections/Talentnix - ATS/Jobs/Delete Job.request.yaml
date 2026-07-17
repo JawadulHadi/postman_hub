@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}jobs"
+method: DELETE
+body:
+  type: json
+  content: "{\r
+
+    \    \"ids\": [\r
+
+    \        \"{{jobId}}\"\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

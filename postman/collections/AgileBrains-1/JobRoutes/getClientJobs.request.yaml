@@ -1,0 +1,19 @@
+$kind: http-request
+url: localhost:3080/api/getCleintJobs
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"id\": \"6479ccee83e1d900337be80a\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0eko}}"
+examples: ./.resources/getClientJobs.resources/examples
+order: 5000

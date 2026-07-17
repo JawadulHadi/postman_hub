@@ -1,0 +1,25 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/assignConsultantJobs
+method: POST
+headers:
+  Origin: https://www.iagility.com
+body:
+  type: json
+  content: "{\r
+
+    \     \"consultantID\": [\"65644ee8fd9a890013fda2cb\", \"6555c75c5cbc7135b41c9ac9\"],\r
+
+    \    \"Consultant_jobs\": {\r
+
+    \       \"JOBID\": \"6564635d8e91ab001432e17e\",\r
+
+    \       \"status\": \"Pending\"\r
+
+    \    }\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 53000

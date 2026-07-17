@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{Server 1}}/api/technicalskills"
+method: GET
+headers:
+  Accept: "*/*"
+examples: ./.resources/technicalskills.resources/examples
+order: 1000

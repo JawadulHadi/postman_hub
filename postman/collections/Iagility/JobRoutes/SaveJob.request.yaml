@@ -1,0 +1,112 @@
+$kind: http-request
+url: "{{API_URL}}/api/SaveJob"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: json
+  content: "{\r
+
+    \    \"Job\": {\r
+
+    \        \"title\":  \"Migration Dev\",\r
+
+    \        \"JobType\": \"Contract\",\r
+
+    \        \"Duration\": {\r
+
+    \            \"year\": \"3\",\r
+
+    \            \"month\": \"1\"\r
+
+    \        },\r
+
+    \        \"location\": \"G-11 Markaz, ISB\",\r
+
+    \        \"careerLevel\": \"entry\",\r
+
+    \        \"companyName\": \"Na_service\",\r
+
+    \        \"NoofPostions\": \"1\",\r
+
+    \        \"JobCategory\": \"Financial Adviser\",\r
+
+    \        \"industry\": \"I.T\",\r
+
+    \        \"Projecttype\": \"Finance\",\r
+
+    \        \"expected_start_date\": \"01/02/2023\",\r
+
+    \        \"JobResponsibilites\": \"Financial\",\r
+
+    \        \"status\": \"Pending\",\r
+
+    \        \"ApprovelStatus\": \"Not Active\",\r
+
+    \        \"remote_work_option\": {\r
+
+    \            \"status\": \"Yes\",\r
+
+    \            \"percentage\": \"50\"\r
+
+    \        },\r
+
+    \        \"hourly_rate\": {\r
+
+    \            \"min\": \"5\",\r
+
+    \            \"max\": \"10\"\r
+
+    \        },\r
+
+    \        \"skills\": [\r
+
+    \            {\r
+
+    \                \"title\": \"Talikng\",\r
+
+    \                \"no_of_years\": \"1\"\r
+
+    \            }\r
+
+    \        ],\r
+
+    \        \"optionalskills\": [\r
+
+    \            {\r
+
+    \                \"title\": \"Managemnet\",\r
+
+    \                \"no_of_years\": \"1\"\r
+
+    \            }\r
+
+    \        ],\r
+
+    \        \"traveling\": {\r
+
+    \            \"status\": \"Yes\",\r
+
+    \            \"reason\": \"Affordable\"\r
+
+    \        },\r
+
+    \        \"projectSeo\": {\r
+
+    \            \"metaTitle\": \"X\",\r
+
+    \            \"metaDescription\": \"Y\"\r
+
+    \        },\r
+
+    \        \"ClientID\": \"68826cefc576c6b6a86aec8f\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 6000

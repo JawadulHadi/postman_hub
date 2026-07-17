@@ -1,0 +1,37 @@
+$kind: http-request
+description: "As per the requirment consultant_profile can only be multiple types...other file fieldswill be singal file "
+url: localhost:3080/api/orupdateConsultantPersonalInformation
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+body:
+  type: formdata
+  content:
+    - type: text
+      key: orUserId
+      value: 6548a5abbba96e00131407ec
+    - type: text
+      key: consaltant
+      value: |-
+        {
+        	"C_First_Name": "Testing",
+        	"C_Last_Name": "Consultant 40",
+        	"Current_Location": {
+        		"Country": "Pakistan",
+        		"Zip_Postal_Code": "46000"
+        	},
+        	"Contact_Information": {
+        		"cell": "+923111721484144",
+        " LinkedIn_URL": "https://www.linkedin.com/in/jawad-ul-hadi-5316b1261"
+        	}
+        }
+    - type: file
+      key: consaltant_resumes
+      src:
+        - /D:/astronomy-1867616_640.jpg
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 4000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://34.117.134.91/api/getMeetingByClientUserId
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"ClientID\": \"62fcc39de2d1d0003262cfa6\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 17000

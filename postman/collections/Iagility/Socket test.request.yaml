@@ -1,0 +1,8 @@
+$kind: http-request
+url: localhost:3080/api/socket
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 15000

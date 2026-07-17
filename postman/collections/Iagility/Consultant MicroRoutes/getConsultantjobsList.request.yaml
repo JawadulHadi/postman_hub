@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getConsultantjobsList
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \"userid\": \"64cb2f22895b3f0014996663\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 54000

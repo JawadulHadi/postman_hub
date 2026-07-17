@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{API_URL}}/api/getAllConsaltantCount"
+method: POST
+headers:
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 4000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/findConsultantTimeZone
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"635ff32de36a3600140857fc\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 65000

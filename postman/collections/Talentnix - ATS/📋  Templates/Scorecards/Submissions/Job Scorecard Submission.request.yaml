@@ -1,0 +1,66 @@
+$kind: http-request
+url: "{{baseUrl}}scorecards/submissions"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: >-
+    {
+        "applicationId": "{{applicationId}}",
+        "jobId": "{{jobId}}",
+        "applicantId": "{{applicantId}}",
+        "scorecardId": "{{scorecardId}}",
+        "sections": [
+            {
+                "sectionId": "507f1f77bcf86cd799439021",
+                "name": "Technical Skills",
+                "items": [
+                    {
+                        "itemId": "507f1f77bcf86cd799439022",
+                        "text": "PHP",
+                        "score": 4,
+                        "comment": "Strong PHP fundamentals"
+                    },
+                    {
+                        "itemId": "507f1f77bcf86cd799439023",
+                        "text": "WordPress Core",
+                        "score": 5,
+                        "comment": "Expert-level WordPress knowledge"
+                    },
+                    {
+                        "itemId": "507f1f77bcf86cd799439024",
+                        "text": "MySQL",
+                        "score": 3,
+                        "comment": "Good database design skills"
+                    }
+                ]
+            },
+            {
+                "sectionId": "507f1f77bcf86cd799439025",
+                "name": "Soft Skills",
+                "items": [
+                    {
+                        "itemId": "507f1f77bcf86cd799439026",
+                        "text": "Communication",
+                        "score": 4,
+                        "comment": "Clear communicator"
+                    },
+                    {
+                        "itemId": "507f1f77bcf86cd799439027",
+                        "text": "Problem Solving",
+                        "score": 4,
+                        "comment": "Methodical approach to debugging"
+                    }
+                ]
+            }
+        ],
+        "overallRating": "strong_yes",
+        "recommendation": "Highly recommend for hire. Strong technical background with excellent soft skills."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

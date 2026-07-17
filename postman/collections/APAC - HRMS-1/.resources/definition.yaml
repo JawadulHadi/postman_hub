@@ -1,0 +1,84 @@
+$kind: collection
+name: APAC - HRMS
+description: |-
+  The APAC collection covers the internal HR and workforce operations API. It contains 52 requests organized across 8 top-level folders (with nested sub-folders):
+
+  - **Auth** — Authentication endpoints including login, token management, and a nested **Health** sub-folder with server health check routes.
+  - **User** — 6 endpoints for user account management: create, read, update, delete, and listing users.
+  - **Profile** — 6 endpoints for employee profile management, with nested sub-folders for **Mission Statement** and **Success Indicators**.
+  - **Department** — Endpoints for creating, retrieving, and listing organizational departments.
+  - **Document** — 6 endpoints for employee document management: upload, retrieve, update, and delete.
+  - **Request** — 4 endpoints for internal approval request workflows: create, list all, process actions, and add remarks.
+  - **Leave Bank** — Leave balance tracking with a nested **Emails** sub-folder containing bulk and single notification email endpoints.
+  - **Recruitment** — 10 endpoints covering the internal recruitment pipeline: job postings, candidate tracking, and hiring workflows.
+
+  All requests use the `{{baseUrl}}` environment variable to target the configured server base URL, supporting Local, Dev, and PROD environment configurations.
+variables:
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGZhNjEwYzNhNTBmMTE2YzczMTFkNzMiLCJyb2xlIjoiTUVNQkVSIiwiZW1haWwiOiJqaGFkaUBtYWlsaW5hdG9yLmNvbSIsInBlcm1pc3Npb25zIjpbImNhbl9zdWJtaXRfcmVxdWVzdCIsImNhbl9tYW5hZ2VfbXlfcmVxdWVzdCIsImNhbl9zdWJtaXRfd2ZoX3JlcXVlc3QiLCJjYW5fbWFuYWdlX215X3dmaF9yZXF1ZXN0IiwiY2FuX3ZpZXdfY29tcGFueV9yZXNvdXJjZSIsImNhbl92aWV3X2xlYXZlX2JhbmsiXSwiaWF0IjoxNzY4MjI4MDUzLCJleHAiOjE3NjgzMTQ0NTN9.I9LSOEIFU8jmtMM4f0_i3MlDnOwX8kGkeFgiPr7bc-0
+  ApAc: https://apacbe-dev.agilebrains.com/
+  username: sadmin@apac.microagility.com
+  password: cluster+@srV01
+scripts:
+  - type: http:afterResponse
+    code: |-
+      // Collection-level Tests for APAC → APAC-ATS
+      // These tests run for all requests in the collection
+
+      pm.test("Response status is successful (2xx-3xx)", function () {
+          pm.expect(pm.response.code).to.be.within(200, 399);
+      });
+
+      // Method-aware status code validation
+      pm.test("Successful request based on method", function () {
+          const method = pm.request.method;
+          if (method === "POST") {
+              // POST requests can return 200, 201, or 202
+              pm.expect(pm.response.code).to.be.oneOf([200, 201, 202]);
+          } else if (method === "PUT" || method === "PATCH") {
+              // PUT/PATCH typically return 200
+              pm.expect(pm.response.code).to.be.oneOf([200, 204]);
+          } else if (method === "DELETE") {
+              // DELETE can return 200, 202, or 204
+              pm.expect(pm.response.code).to.be.oneOf([200, 202, 204]);
+          } else {
+              // GET and other methods typically return 200
+              pm.expect(pm.response.code).to.be.oneOf([200, 304]);
+          }
+      });
+
+      pm.test("Response time is acceptable", function () {
+          // Increased threshold to 5000ms for realistic API response times
+          pm.expect(pm.response.responseTime).to.be.below(5000);
+      });
+
+      pm.test("Content-Type is present", function () {
+          pm.response.to.have.header("Content-Type");
+      });
+
+      pm.test("Response body is valid JSON", function () {
+          try {
+              pm.response.json();
+              pm.expect(true).to.be.true;
+          } catch (e) {
+              // Allow non-JSON responses for certain status codes
+              if (pm.response.code === 204) {
+                  pm.expect(true).to.be.true;
+              } else {
+                  pm.expect.fail("Response body is not valid JSON");
+              }
+          }
+      });
+
+      pm.test("API response has standard structure", function () {
+          const jsonData = pm.response.json();
+          // Most APAC API responses have success, message, and statusCode
+          pm.expect(jsonData).to.have.property("success");
+          pm.expect(jsonData).to.have.property("statusCode");
+      });
+    language: text/javascript
+auth:
+  - id: 37b84531-2274-4f91-b987-158310f0e310
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

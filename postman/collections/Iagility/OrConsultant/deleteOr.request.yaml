@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://34.117.134.91/api/deleteOr
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "userid":"61c20c0f09c045003221a915"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 6000

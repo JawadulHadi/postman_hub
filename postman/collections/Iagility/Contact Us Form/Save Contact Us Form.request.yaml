@@ -1,0 +1,37 @@
+$kind: http-request
+url: localhost:3080/user/saveContactUs
+method: POST
+headers:
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: Jawad-Ul-Hadi
+    - type: text
+      key: email
+      value: jawadulhadicc@gmail.com
+    - type: text
+      key: cell
+      value: "+923467248414"
+    - type: text
+      key: topic
+      value: What is Iagility?
+    - type: text
+      key: message
+      value: Please describe the working of Iagility
+    - type: file
+      key: attachment
+      src:
+        - /D:/Pictures/5512c13361cf0e4596b745b86212fe1a.jpg
+    - type: text
+      key: contactPrefrences
+      value: Email
+    - type: text
+      key: ""
+      value: ""
+      disabled: true
+order: 1000

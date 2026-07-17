@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://34.117.134.91/api/updateSeo
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Seo\": {\r
+
+    \        \"_id\": \"62da937646925e1408c6e98c\",\r
+
+    \        \"projectSeo\": {\r
+
+    \            \"metaTitle\": \"xx\",\r
+
+    \            \"metaDescription\": \"yy\"\r
+
+    \        }\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 12000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://34.117.134.91/api/duplicatieMobilecheack
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "cell":"03099999992"
+    }
+auth:
+  type: noauth
+order: 3000

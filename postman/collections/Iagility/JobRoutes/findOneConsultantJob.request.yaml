@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{API_URL}}/api/findOneConsultantJob"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"68751fc884ff0e0014680ba0\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 21000

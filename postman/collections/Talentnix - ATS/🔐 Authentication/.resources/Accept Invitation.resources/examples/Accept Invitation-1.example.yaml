@@ -1,0 +1,140 @@
+$kind: http-example
+name: Accept Invitation
+request:
+  url: "{{baseUrl}}auth/registration"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "token": "{{invitationToken}}",
+          "password": "{{password}}",
+          "firstName": "Nova",
+          "lastName": "The Gear",
+          "phone": "+1234567890",
+          "title": "CEO",
+          "name": "John Smiths",
+          "website": "https://nexxustech.com",
+          "businessAddresses": [
+              {
+                  "address": "123 Main Street, USA",
+                  "isHeadOffice": true
+              }
+          ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    content-security-policy: "default-src 'self';style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com;script-src 'self' 'unsafe-inline' https://unpkg.com data:;img-src 'self' data: https: blob: https://storage.googleapis.com;font-src 'self' data: https: https://fonts.gstatic.com;connect-src 'self' http://localhost:* https://*.agilebrains.com  https://talentnix.com https://storage.googleapis.com;base-uri 'self';form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests"
+    cross-origin-opener-policy: same-origin
+    cross-origin-resource-policy: same-origin
+    origin-agent-cluster: ?1
+    referrer-policy: no-referrer
+    strict-transport-security: max-age=31536000; includeSubDomains
+    x-content-type-options: nosniff
+    x-dns-prefetch-control: off
+    x-download-options: noopen
+    x-frame-options: SAMEORIGIN
+    x-permitted-cross-domain-policies: none
+    x-xss-protection: "0"
+    x-ratelimit-limit: "1000"
+    x-ratelimit-remaining: "997"
+    date: Fri, 17 Jul 2026 14:23:10 GMT
+    x-ratelimit-reset: "1784298949"
+    x-request-id: f47cb5ae-f944-41aa-9836-01eb841ed4e1
+    vary: Origin, Accept-Encoding
+    access-control-allow-credentials: "true"
+    content-type: application/json; charset=utf-8
+    etag: W/"8a1-7dq4Xc/6EYGrEjr196kGg3UgFlo"
+    content-encoding: br
+    connection: keep-alive
+    keep-alive: timeout=90
+    transfer-encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YTVhM2E0MmVhNTFiNzQ3MWMxZjkzMGEiLCJlbWFpbCI6ImluQG1haWxpbmF0b3IuY29tIiwiZnVsbE5hbWUiOiJOb3ZhIFRoZSBHZWFyIiwiYXZhdGFyIjpudWxsLCJvcmdhbml6YXRpb25JZCI6IjZhNWEzYTQxZWE1MWI3NDcxYzFmOTMwNyIsInJvbGUiOiI2YTM0MzY5NzFjNTI2YWIyYzU1ZjY5ZTQiLCJpYXQiOjE3ODQyOTgxOTUsImV4cCI6MTc4Njg5MDE5NX0.FDb3PVsIlzG7SjmLNYDmA1nNT7O31LP9X0twnaB3mBA",
+          "user": {
+            "userId": "6a5a3a42ea51b7471c1f930a",
+            "status": "active",
+            "email": "in@mailinator.com",
+            "firstName": "Nova",
+            "lastName": "The Gear",
+            "fullName": "Nova The Gear",
+            "phone": "+1234567890",
+            "avatar": null,
+            "language": "en-us",
+            "lastLogin": null,
+            "loginCount": null,
+            "organization": {
+              "orgId": "6a5a3a41ea51b7471c1f9307",
+              "administrators": "6a5a3a42ea51b7471c1f930a",
+              "name": "John Smiths",
+              "slug": "recruit-asia-pte-ltd",
+              "email": "in@mailinator.com",
+              "website": "https://nexxustech.com",
+              "type": "parent",
+              "isActive": true,
+              "timeZone": "Asia/Kuala_Lumpur",
+              "businessAddresses": [
+                {
+                  "address": "123 Main Street, USA",
+                  "isHeadOffice": true
+                }
+              ]
+            },
+            "role": {
+              "name": "Administrator",
+              "roleId": "6a3436971c526ab2c55f69e4",
+              "description": "Full administrative access to settings and data across all organization levels.",
+              "type": "company",
+              "isReadonly": true,
+              "isDefault": true,
+              "permissions": {
+                "approvals": "CAN_EDIT",
+                "authentication": "CAN_EDIT",
+                "organizations": "CAN_EDIT",
+                "generalSettings": "CAN_EDIT",
+                "integrations": "CAN_EDIT",
+                "helloMessenger": "CAN_EDIT",
+                "careerPortal": "CAN_EDIT",
+                "recruiterPortal": "CAN_EDIT",
+                "eeoc": "CAN_EDIT",
+                "gdpr": "CAN_EDIT",
+                "socialDiscovery": "CAN_EDIT",
+                "disPositioning": "CAN_EDIT",
+                "companyPermissions": "CAN_EDIT",
+                "teams": "CAN_EDIT",
+                "users": "CAN_EDIT",
+                "mergeCandidate": "CAN_EDIT",
+                "interviewGuides": "CAN_EDIT",
+                "questionnaires": "CAN_EDIT",
+                "pipelines": "CAN_EDIT",
+                "scheduling": "CAN_EDIT",
+                "scorecards": "CAN_EDIT",
+                "tags": "CAN_EDIT",
+                "messageTemplates": "CAN_EDIT",
+                "positionTemplates": "CAN_EDIT",
+                "nurtureCampaigns": "CAN_EDIT",
+                "eDocuments": "CAN_EDIT",
+                "askAi": true,
+                "createPositions": true,
+                "viewAllPositions": "CAN_EDIT"
+              }
+            },
+            "createdAt": "2026-07-17T14:20:50.049Z",
+            "updatedAt": "2026-07-17T14:23:12.110Z"
+          }
+        },
+        "message": "Registration completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-07-17T14:23:15.239Z",
+        "requestId": "f47cb5ae-f944-41aa-9836-01eb841ed4e1"
+      }
+order: 2077316833346074

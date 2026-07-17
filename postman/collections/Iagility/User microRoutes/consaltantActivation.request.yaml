@@ -1,0 +1,17 @@
+$kind: http-request
+url: localhost:3080/user/activationConsultant
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+body:
+  type: text
+  content: "{\r
+
+    \  \"_id\": \"657be37fafccc51670b0daee\",\r
+
+    \  \"activationCode\": \"983183\"\r
+
+    }"
+order: 4000

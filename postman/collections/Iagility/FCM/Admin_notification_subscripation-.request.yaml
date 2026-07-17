@@ -1,0 +1,16 @@
+$kind: http-request
+name: Admin_notification_subscripation.
+url: https://devserver.iagility.com/api/subscribe_admin
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"registration_token\":\"cfJFQ9a1-wLd95XEY1NmX1:APA91bHIHZUew48VyAR_5Hy-JLNOkJFpfgRNZ19k29kdmaJx2PcMotucRmqVy8XmI-NNud9wl84V7EkGH2in54qEgyjshmsP5aAnKjQCgzSXZc827yWKbsFs7DcUX6w7nopL4cA9v-yK\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 3000

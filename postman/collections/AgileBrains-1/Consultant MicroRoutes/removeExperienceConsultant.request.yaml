@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{Server 1}}/api/removeExperienceConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Exp_ID\": \"7fffffff0000000000000016\"\r
+
+    }"
+examples: ./.resources/removeExperienceConsultant.resources/examples
+order: 20000

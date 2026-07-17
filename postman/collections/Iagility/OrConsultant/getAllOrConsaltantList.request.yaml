@@ -1,0 +1,14 @@
+$kind: http-request
+url: https://server.agilebrains.com/api/getAllOrConsultantList
+method: POST
+headers:
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+body:
+  type: json
+  content: "{\r\n\"skip\": 0\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 5000

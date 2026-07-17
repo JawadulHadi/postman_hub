@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/findOneApplication
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"_id\": \"65543ebf70d9180015f9fadb\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 18000

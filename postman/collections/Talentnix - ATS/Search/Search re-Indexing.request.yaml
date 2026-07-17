@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}search/reindex"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

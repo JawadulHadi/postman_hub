@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/MakeInquiry
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"ConsultantID\": \"6465f565de5353001c6039d0\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0vlo}}"
+order: 31000

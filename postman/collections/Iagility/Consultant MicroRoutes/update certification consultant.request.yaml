@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{Server 1}}/api/updateCertificationConsultant"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Certification\": {\r
+
+    \    \"Cert_Name\": \"SAP\",\r
+
+    \    \"Cert_Expiry\": \"2020\",\r
+
+    \    \"Life_Time_Check\": \"true\"\r
+
+    \  }\r
+
+    }"
+order: 24000

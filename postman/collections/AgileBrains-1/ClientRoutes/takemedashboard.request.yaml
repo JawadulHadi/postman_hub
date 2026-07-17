@@ -1,0 +1,8 @@
+$kind: http-request
+url: localhost:3080/api/takeMeDashboard
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11p9}}"
+order: 13000

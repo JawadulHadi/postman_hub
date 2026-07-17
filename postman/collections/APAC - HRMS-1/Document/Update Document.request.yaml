@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}documents/68d2c22ac82c170993fdd2be"
+method: PUT
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: postman-cloud:///1f0989ba-ae5b-48e0-9813-bc4d03dbe487
+    - type: text
+      key: title
+      value: aPaC
+    - type: text
+      key: category
+      value: PUBLIC
+    - type: text
+      key: isPublic
+      value: "true"
+      disabled: true
+order: 6000

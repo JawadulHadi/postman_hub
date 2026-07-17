@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}roles/{{roleId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{jwtToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 5000

@@ -1,0 +1,41 @@
+$kind: http-request
+url: localhost:3080/api/SuggestInterviewConsultant
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Application\": {\r
+
+    \        \"_id\": \"63edde7c7f007a00141b448f\",\r
+
+    \        \"status\": \"Interview Requested\",\r
+
+    \        \"interviews\": {\r
+
+    \            \"_id\": \"63ef027f3ec9da2cac77ada5\",\r
+
+    \            \"typeOfInterview\": \"In Person\",\r
+
+    \            \"address\": \"address\",\r
+
+    \            \"date\": \"15/12/20200\",\r
+
+    \            \"time_zone\": \"EST\",\r
+
+    \            \"start_time\": \"08:00 PM\",\r
+
+    \            \"end_time\": \"30 mInutes\",\r
+
+    \            \"InterviewStatus\": \"Interview Requested\"\r
+
+    \        }\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 9000

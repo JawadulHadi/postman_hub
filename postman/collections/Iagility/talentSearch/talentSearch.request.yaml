@@ -1,0 +1,20 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/talentSearch
+method: POST
+headers:
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+body:
+  type: json
+  content: |-
+    {
+        "qurey": {          
+           "Email": "majid@mailinator.com"
+        }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 1000

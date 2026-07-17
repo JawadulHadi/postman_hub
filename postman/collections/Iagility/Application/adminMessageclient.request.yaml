@@ -1,0 +1,25 @@
+$kind: http-request
+url: localhost:3080/api/adminMessageclient
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Application\": {\r
+
+    \        \"_id\": \"63f70821eab90b00149b7521\",\r
+
+    \        \"admin_Message_client\": {\r
+
+    \            \"message\": \"\"\r
+
+    \        }\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 2000

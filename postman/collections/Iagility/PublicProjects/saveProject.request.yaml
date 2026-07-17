@@ -1,0 +1,50 @@
+$kind: http-request
+url: http://34.117.134.91/api/SaveProject
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "jobID": "io-ssm-42556",
+      "projectTitleA": "Dev JOB",
+      "projectTitleB": "Dev JOB 2",
+      "workLocation": "ISB",
+      "carrerLevel": "senior",
+      "noOfPositions": "5",
+      "projectType": "native",
+      "duration": "one year",
+      "projectCategory": "Free Lancing",
+      "compensation": "Full",
+      "industry": "IT",
+      "projectResponsibilities": "koi ni",
+      "requiredSkills": [
+        {
+          "skillName": "C++",
+          "yearsOfExperience": 5
+        },
+        {
+          "skillName": "C++",
+          "yearsOfExperience": 5
+        }
+
+      ],
+      "optionalSkills": [
+        {
+          "skillName": "C++",
+          "yearsOfExperience": 5
+        },
+        {
+          "skillName": "C++",
+          "yearsOfExperience": 5
+        }
+      ],
+      "projectSeo": {
+        "metaTitle": "koi bi ni hai",
+        "metaDescription": "kea bolien hum ab"
+      }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 1000

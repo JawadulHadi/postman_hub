@@ -1,0 +1,56 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/updateadmin
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"user\": {\r
+
+    \      \"_id\": \"6479ce1d62f0130032bb5af6\",\r
+
+    \    \"username\": \"muntazirmehdi@iagility.com\",\r
+
+    \    \"password\": \"$2b$10$I9npWUReeDMtAHrolKJO4.Q3gX9tw5AcwC.tU2JzUq2xPAIJ6Ogvu\",\r
+
+    \    \"email\": \"muntazirmehdi@iagility.com\",\r
+
+    \    \"permission\": \"admin\",\r
+
+    \    \"userType\": \"admin\",\r
+
+    \    \"status\": \"Active\",\r
+
+    \    \"cell\": \"+923112233445566\"\r
+
+    \  },\r
+
+    \  \"admin\": {\r
+
+    \        \"FirstName\": \"Mehdi\",\r
+
+    \        \"LastName\": \"Bukhari\",\r
+
+    \        \"Desgination\": \"admin\",\r
+
+    \        \"cell\": \"+923112233445566\",\r
+
+    \        \"JoinDate\": \"1/7/2022\",\r
+
+    \        \"adress\": \"Islamabad\",\r
+
+    \        \"signature\": \"Mehdi Bukhari\",\r
+
+    \        \"userId\": \"6479ce1d62f0130032bb5af6\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 2000

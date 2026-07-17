@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{Server 1}}/api/skilssbyName"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"skillname\": \"Analyst\"\r
+
+    }"
+order: 3000

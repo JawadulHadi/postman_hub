@@ -1,0 +1,114 @@
+$kind: http-example
+request:
+  url: https://devserver.iagility.com/api/getHiringList
+  method: POST
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "2460"
+    ETag: W/"99c-gQh++aBlpAt474aJlMPM+mRgp1M"
+    Date: Thu, 30 Mar 2023 09:48:42 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+          "results": [
+              {
+                  "hiringList": [
+                      {
+                          "_id": "642165a93d13b00048d6c6d8",
+                          "CleintID": "641c35af3d13b00048d6c6c7",
+                          "ConsaltantID": "641c36001ec7fa001570e396",
+                          "HiringDate": "2023-03-27T09:14:03.712+00:00",
+                          "createdby": "641c35af3d13b00048d6c6c7",
+                          "createdAt": "2023-03-27T09:45:13.359Z",
+                          "updatedAt": "2023-03-27T09:45:13.359Z",
+                          "__v": 0
+                      },
+                      {
+                          "_id": "642165ac3d13b00048d6c6d9",
+                          "CleintID": "641c35af3d13b00048d6c6c7",
+                          "ConsaltantID": "641c36001ec7fa001570e396",
+                          "HiringDate": "2023-03-27T09:14:03.712+00:00",
+                          "createdby": "641c35af3d13b00048d6c6c7",
+                          "createdAt": "2023-03-27T09:45:16.456Z",
+                          "updatedAt": "2023-03-27T09:45:16.456Z",
+                          "__v": 0
+                      },
+                      {
+                          "_id": "642165ad3d13b00048d6c6da",
+                          "CleintID": "641c35af3d13b00048d6c6c7",
+                          "ConsaltantID": "641c36001ec7fa001570e396",
+                          "HiringDate": "2023-03-27T09:14:03.712+00:00",
+                          "createdby": "641c35af3d13b00048d6c6c7",
+                          "createdAt": "2023-03-27T09:45:17.564Z",
+                          "updatedAt": "2023-03-27T09:45:17.564Z",
+                          "__v": 0
+                      },
+                      {
+                          "_id": "642165ae3d13b00048d6c6db",
+                          "CleintID": "641c35af3d13b00048d6c6c7",
+                          "ConsaltantID": "641c36001ec7fa001570e396",
+                          "HiringDate": "2023-03-27T09:14:03.712+00:00",
+                          "createdby": "641c35af3d13b00048d6c6c7",
+                          "createdAt": "2023-03-27T09:45:18.665Z",
+                          "updatedAt": "2023-03-27T09:45:18.665Z",
+                          "__v": 0
+                      },
+                      {
+                          "_id": "642165af3d13b00048d6c6dc",
+                          "CleintID": "641c35af3d13b00048d6c6c7",
+                          "ConsaltantID": "641c36001ec7fa001570e396",
+                          "HiringDate": "2023-03-27T09:14:03.712+00:00",
+                          "createdby": "641c35af3d13b00048d6c6c7",
+                          "createdAt": "2023-03-27T09:45:19.843Z",
+                          "updatedAt": "2023-03-27T09:45:19.843Z",
+                          "__v": 0
+                      },
+                      {
+                          "_id": "642165b13d13b00048d6c6dd",
+                          "CleintID": "641c35af3d13b00048d6c6c7",
+                          "ConsaltantID": "641c36001ec7fa001570e396",
+                          "HiringDate": "2023-03-27T09:14:03.712+00:00",
+                          "createdby": "641c35af3d13b00048d6c6c7",
+                          "createdAt": "2023-03-27T09:45:21.060Z",
+                          "updatedAt": "2023-03-27T09:45:21.060Z",
+                          "__v": 0
+                      },
+                      {
+                          "_id": "642288118ad49c0032796337",
+                          "CleintID": "641c35af3d13b00048d6c6c7",
+                          "ConsaltantID": "641c36001ec7fa001570e396",
+                          "HiringDate": "2023-03-29T09:14:03.712+00:00",
+                          "createdby": "641c35af3d13b00048d6c6c7",
+                          "createdAt": "2023-03-28T06:24:17.160Z",
+                          "updatedAt": "2023-03-28T06:24:17.160Z",
+                          "__v": 0
+                      },
+                      {
+                          "_id": "64228c92f9584b2e28aa5c0e",
+                          "createdAt": "2023-03-28T06:43:30.514Z",
+                          "updatedAt": "2023-03-28T06:43:30.514Z",
+                          "__v": 0
+                      },
+                      {
+                          "_id": "64255845baa62c29ccba8732",
+                          "CleintID": "641c35413d13b00048d6c6c1",
+                          "ConsaltantID": "641c35ac1ec7fa001570e29f",
+                          "HiringDate": "Thu Mar 30 2023 14:37:09 GMT+0500 (Pakistan Standard Time)",
+                          "createdby": "641c35413d13b00048d6c6c1",
+                          "createdAt": "2023-03-30T09:37:09.232Z",
+                          "updatedAt": "2023-03-30T09:37:09.232Z",
+                          "__v": 0
+                      }
+                  ]
+              }
+          ]
+      }
+order: 1000

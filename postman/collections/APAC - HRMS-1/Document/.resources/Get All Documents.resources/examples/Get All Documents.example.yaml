@@ -1,0 +1,94 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}documents"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';style-src 'self' 'unsafe-inline' https://unpkg.com;script-src 'self' 'unsafe-inline' https://unpkg.com data:;img-src 'self' data: https: blob:;font-src 'self' data: https:;connect-src 'self' http://localhost:* https://*.agilebrains.com;base-uri 'self';form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "1000"
+    X-RateLimit-Remaining: "994"
+    Date: Tue, 14 Jul 2026 15:35:12 GMT
+    X-RateLimit-Reset: "1784044033"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json
+    ETag: W/"66f-jXks2Rgc/f5JRy6d2HJlVOIx9Cw"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+          "success": true,
+          "data": {
+              "documents": [
+                  {
+                      "isDeleted": false,
+                      "_id": "6903914d7e449ba58b166382",
+                      "title": "Work from Home Policy-MicroAgility Services.pdf",
+                      "originalName": "Work from Home Policy-MicroAgility Services.pdf",
+                      "fileName": "aPaC_1761841484633-jyznc.pdf",
+                      "fileUrl": "https://storage.googleapis.com/iagility-apac/aPaC_1761841484633-jyznc.pdf",
+                      "mimeType": "application/pdf",
+                      "fileSize": 109497,
+                      "category": "Public",
+                      "isPublic": true,
+                      "uploadedBy": "68d5280ea98d09600d6e4ef5",
+                      "createdAt": "2025-10-30T16:24:45.082Z",
+                      "updatedAt": "2025-10-30T16:24:45.084Z",
+                      "__v": 0
+                  },
+                  {
+                      "isDeleted": false,
+                      "_id": "6903911f7e449ba58b16637d",
+                      "title": "MicroAgility APAC - Leave Management Policy.pdf",
+                      "originalName": "MicroAgility APAC - Leave Management Policy.pdf",
+                      "fileName": "aPaC_1761841439481-m2facc.pdf",
+                      "fileUrl": "https://storage.googleapis.com/iagility-apac/aPaC_1761841439481-m2facc.pdf",
+                      "mimeType": "application/pdf",
+                      "fileSize": 192674,
+                      "category": "Public",
+                      "isPublic": true,
+                      "uploadedBy": "68d5280ea98d09600d6e4ef5",
+                      "createdAt": "2025-10-30T16:23:59.953Z",
+                      "updatedAt": "2025-10-30T16:23:59.956Z",
+                      "__v": 0
+                  },
+                  {
+                      "isDeleted": false,
+                      "_id": "690390cf7e449ba58b16636c",
+                      "title": "PickUp & Drop Policy 2024.Pdf",
+                      "originalName": "PickUp & Drop Policy 2024.Pdf",
+                      "fileName": "aPaC_1761841358978-rxirwb.pdf",
+                      "fileUrl": "https://storage.googleapis.com/iagility-apac/aPaC_1761841358978-rxirwb.pdf",
+                      "mimeType": "application/pdf",
+                      "fileSize": 547710,
+                      "category": "Public",
+                      "isPublic": true,
+                      "uploadedBy": "68d5280ea98d09600d6e4ef5",
+                      "createdAt": "2025-10-30T16:22:39.578Z",
+                      "updatedAt": "2025-10-30T16:22:39.586Z",
+                      "__v": 0
+                  }
+              ]
+          },
+          "message": "Documents retrieved successfully",
+          "statusCode": 200,
+          "timestamp": "2026-07-14T15:35:13.835Z"
+      }
+order: 1000

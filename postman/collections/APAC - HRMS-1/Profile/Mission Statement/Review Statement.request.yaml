@@ -1,0 +1,142 @@
+$kind: http-request
+description: |-
+  ## Update Mission Statement
+
+  This endpoint allows you to update the mission statement of a user identified by `userId`. It accepts a PUT request to the specified endpoint and requires a JSON payload to indicate the new status and any feedback related to the mission statement.
+
+  ### Request
+
+  - **Method**: PUT
+      
+  - **Endpoint**: `{{baseUrl}}profiles/mission/::userId`
+      
+
+  #### Request Body
+
+  The request body must be a JSON object containing the following parameters:
+
+  - **status** (string): The new status of the mission statement (e.g., "DISAPPROVED").
+      
+  - **feedback** (string): Feedback regarding the mission statement.
+      
+
+  **Example Request Body**:
+
+  ``` json
+  {
+    "status": "DISAPPROVED",
+    "feedback": "While the language is engaging ..."
+  }
+
+   ```
+
+  ### Response
+
+  On a successful update, the API will return a response with a status code of 200 and a JSON object containing the following structure:
+
+  - **success** (boolean): Indicates whether the update was successful.
+      
+  - **data** (object): Contains the updated mission statement and user information.
+      
+      - **missionStatement** (object): Details of the mission statement including:
+          
+          - **statements** (array): An array of statement objects with their respective details.
+              
+          - **reviewer** (object): Information about the reviewer.
+              
+          - **overallStatus** (string): The overall status of the mission statement.
+              
+          - **createdAt** (string): Timestamp of when the mission statement was created.
+              
+          - **updatedAt** (string): Timestamp of the last update.
+              
+          - **revisionCount** (integer): Number of revisions made to the mission statement.
+              
+          - **feedbackCount** (integer): Count of feedback entries.
+              
+      - **authUser** (object): Information about the authenticated user making the request.
+
+          
+
+  **Example Response**:
+
+  ``` json
+  {
+    "success": true,
+    "data": {
+      "missionStatement": {
+        "statements": [
+          {
+            "id": "",
+            "content": "",
+            "type": "",
+            "status": "",
+            "createdAt": "",
+            "createdBy": {
+              "id": "",
+              "fullName": "",
+              "email": "",
+              "role": ""
+            },
+            "feedbackDate": ""
+          }
+        ],
+        "reviewer": {
+          "userId": "",
+          "fullName": "",
+          "email": "",
+          "role": "",
+          "designation": ""
+        },
+        "overallStatus": "",
+        "createdAt": "",
+        "updatedAt": "",
+        "revisionCount": 0,
+        "feedbackCount": 0
+      },
+      "authUser": {
+        "_id": "",
+        "email": "",
+        "username": "",
+        "role": "",
+        "permissions": [""],
+        "status": "",
+        "cell": 0,
+        "department": {
+          "_id": "",
+          "name": "",
+          "description": "",
+          "isActive": true,
+          "teamLead": "",
+          "createdAt": "",
+          "updatedAt": ""
+        },
+        "createdAt": "",
+        "updatedAt": ""
+      }
+    },
+    "message": "",
+    "statusCode": 0,
+    "timestamp": ""
+  }
+
+   ```
+url: "{{baseUrl}}profiles/mission-statement/::userId"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer YOUR_TOKEN_HERE
+pathVariables:
+  :userId: 68fa610c3a50f116c7311d73
+body:
+  type: json
+  content: |-
+    {
+       "status": "APPROVED"
+       // "changesRequired": "Secure enterprise-level partnerships with three Fortune 500 companies."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 2000

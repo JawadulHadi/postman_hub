@@ -1,0 +1,21 @@
+$kind: http-request
+url: https://server.agilebrains.com/api/findOneJob
+method: GET
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+  User-Agent: Mozilla
+body:
+  type: text
+  content: "{\r
+
+    \  \"id\": \"672b754418e109001a4cec7d\"\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_04c7}}"
+examples: ./.resources/findOneJob.resources/examples
+order: 8000

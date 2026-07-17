@@ -1,0 +1,8 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getAllJobsCount
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0oed}}"
+order: 16000

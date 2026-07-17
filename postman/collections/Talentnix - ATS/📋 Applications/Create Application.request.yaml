@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}applications/"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: >-
+    {
+      "candidateId": "{{candidateId}}",
+      "jobId": "{{jobId}}",
+      "source": "company-career-page",
+      "resume": {
+        "url": "https://example.com/resumes/candidate-resume.pdf",
+        "fileName": "candidate-resume.pdf"
+      },
+      "coverLetter": "Dear Hiring Team,\n\nI am very excited about this opportunity...",
+      "answers": [
+        {
+          "questionId": "question_1",
+          "answer": "5+ years of experience"
+        }
+      ],
+      "notes": "Strong candidate with relevant experience"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

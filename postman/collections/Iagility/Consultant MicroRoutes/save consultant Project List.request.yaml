@@ -1,0 +1,37 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/saveconsultantprojectslist
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"projects_list\": [\r
+
+    \        {\r
+
+    \            \"duration\": {\r
+
+    \                \"date_from\": \"10/01/2023\",\r
+
+    \                \"date_to\": \"\",\r
+
+    \                \"to_present_cheak\": \"true\"\r
+
+    \            },\r
+
+    \            \"pro_title\": \"Jawad bukhari\",\r
+
+    \            \"pro_name\": \"Jawad ul hadi\",\r
+
+    \            \"achievements\": \"1th \"\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 68000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}scorecards/{{scorecardId}}/duplicate"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

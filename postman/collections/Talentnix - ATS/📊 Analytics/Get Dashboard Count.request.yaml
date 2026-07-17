@@ -1,0 +1,15 @@
+$kind: http-request
+description: Retrieve KPI summary for the dashboard. Supports `period` filter
+  (7d, 30d, 90d, 1y).
+url: "{{baseUrl}}analytics/dashboard"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+queryParams:
+  - key: period
+    value: 30d
+    disabled: true
+    description: Time period (7d, 30d, 90d, 1y)
+auth:
+  type: noauth
+order: 1000

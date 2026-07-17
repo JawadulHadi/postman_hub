@@ -1,0 +1,23 @@
+$kind: http-request
+url: localhost:3080/api/updateApplication
+method: POST
+headers:
+  Origin: https://www.iagility.com
+body:
+  type: json
+  content: "{\r
+
+    \    \"Application\": {\r
+
+    \        \"_id\": \"65590001ceb95d00147aade5\",\r
+
+    \        \"status\": \"Viewed\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 19000

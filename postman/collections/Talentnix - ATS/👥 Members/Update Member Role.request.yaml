@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}teams/members/{{userId}}/role"
+method: PATCH
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "roleId": "{{roleId}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 6000

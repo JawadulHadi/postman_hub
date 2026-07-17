@@ -1,0 +1,37 @@
+$kind: http-request
+url: localhost:3080/api/generateExtentendAnoffer
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Application\":\r
+
+    {\r
+
+    \    \"_id\":\"6551a56fb0040800137ac076\",\r
+
+    \    \"status\":\"OfferAccepted\",\r
+
+    \    \"consultantStatus\":\"Interview Requested\",\r
+
+    \    \"extended_offer\":\r
+
+    \    {\r
+
+    \        \"documents_required\":false,\r
+
+    \    \"required_documents\":[],\r
+
+    \    \"other_text\":\"\"\r
+
+    \    }\r
+
+    \    }\r
+
+    \    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 3000

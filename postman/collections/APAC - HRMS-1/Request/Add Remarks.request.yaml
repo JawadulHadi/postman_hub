@@ -1,0 +1,39 @@
+$kind: http-request
+url: "{{baseUrl}}requests/:RequestID/remarks"
+method: PUT
+headers:
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGNjMWYxZDY4MjExOWQ0MmQ0MDMxODIiLCJyb2xlIjoiSFIiLCJlbWFpbCI6ImhyQG1haWxpbmF0b3IuY29tIiwicGVybWlzc2lvbnMiOlsiY2FuX3N1Ym1pdF9yZXF1ZXN0IiwiY2FuX21hbmFnZV90ZWFtX3JlcXVlc3RzIiwiY2FuX2NvbW1lbnRfcmVxdWVzdCIsImNhbl92aWV3X2NvbXBhbnlfcmVzb3VyY2UiLCJjYW5fYWRkX2NvbXBhbnlfcmVzb3VyY2UiLCJjYW5fdXBkYXRlX2NvbXBhbnlfcmVzb3VyY2UiLCJjYW5fZGVsZXRlX2NvbXBhbnlfcmVzb3VyY2UiLCJjYW5fdmlld19teV9yZXF1ZXN0cyIsImNhbl9zdWJtaXRfcmVxdWVzdCIsImNhbl91cGRhdGVfdXNlciIsImNhbl9kZWxldGVfdXNlciIsImNhbl92aWV3X2FsbF9yZXF1ZXN0cyIsImNhbl9zdWJtaXRfcmVxdWVzdCIsImNhbl91cGRhdGVfdXNlciIsImNhbl9kZWxldGVfdXNlciIsImNhbl92aWV3X2FsbF9yZXF1ZXN0cyIsImNhbl9hcHByb3ZlX3JlcXVlc3QiLCJjYW5fY29tbWVudF9yZXF1ZXN0IiwiY2FuX2Rpc2FwcHJvdmVfcmVxdWVzdCIsImNhbl9tYW5hZ2VfZW1wbG95ZWVzIiwiY2FuX2FkZF91c2VyIiwiY2FuX3VwZGF0ZV91c2VyIiwiY2FuX2RlbGV0ZV91c2VyIiwiY2FuX21hbmFnZV91c2VycyIsImNhbl9hZGRfdXNlciIsImNhbl91cGRhdGVfdXNlciIsImNhbl9kZWxldGVfdXNlciIsImNhbl9tYW5hZ2VfZGVwYXJ0bWVudHMiLCJjYW5fYWRkX2RlcGFydG1lbnQiLCJjYW5fdXBkYXRlX2RlcGFydG1lbnQiLCJjYW5fZGVsZXRlX2RlcGFydG1lbnQiXSwiaWF0IjoxNzU5MjM2NDczLCJleHAiOjE3NTkzMjI4NzN9.L4lFrLYHc1ioEHPqpNDodwjlZpsy5gRmXrINAvIS-VY
+pathVariables:
+  RequestID: 6982813f451154b5c14f71e1
+body:
+  type: json
+  content: "{\r
+
+    \    \"remark\": \"Manzoor – Bas video calls ke liye pants pehen lena\"\r
+
+    }\r
+
+    // \"remark\": \"Shows remarkable skill in appearing busy without interrupting their rest cycles.\"\r
+
+    //     “Consistently delivers work so late it technically becomes next quarter’s achievement.”\r
+
+    // “Shows remarkable skill in appearing busy without interrupting their rest cycles.”\r
+
+    // “Always willing to help—usually by suggesting someone else should do it.”\r
+
+    // “Sets the bar low, then impressively manages to limbo under it.”\r
+
+    // “A true master of deadlines… specifically, missing them.”\r
+
+    // “Handles tasks with great care—so much care that they avoid touching them entirely.”\r
+
+    // \" Takes initiative by volunteering others for responsibilities.\"\r
+
+    // “Shows excellent consistency: same mistakes, every time.”\r
+
+    // “Exceeds expectations—mostly because expectations are now zero.”"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 4000

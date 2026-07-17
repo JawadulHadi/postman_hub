@@ -1,0 +1,23 @@
+$kind: http-request
+url: localhost:3080/api/ConsultantComment
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Comment\": {\r
+
+    \        \"CommentText\": \"Haji Je Admin\",\r
+
+    \        \"displayingId\": \"6555da71fd06b900149f24e7\",\r
+
+    \        \"consultant_name\": \"mira\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 64000

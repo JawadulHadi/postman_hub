@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{API_URL}}/api/getActiveClientList"
+method: POST
+headers:
+  Accept: "*/*"
+  Origin: https://www.iagility.com
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 4000

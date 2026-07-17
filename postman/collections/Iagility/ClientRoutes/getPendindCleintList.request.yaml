@@ -1,0 +1,12 @@
+$kind: http-request
+description: |
+  only send admin role id
+url: "{{API_URL}}/api/getPendindCleintList"
+method: POST
+headers:
+  Accept: "*/*"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 6000

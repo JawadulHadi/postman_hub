@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getjobsflitercount
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"6471ad908de6b80014a52da5\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 57000

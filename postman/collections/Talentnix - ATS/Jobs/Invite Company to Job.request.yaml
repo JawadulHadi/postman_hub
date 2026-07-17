@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}jobs/{{jobId}}/invite"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"companyEmail\": \"jawadulhadicc@gmail.com\",\r
+
+    \    \"message\": \"We would like to invite you to collaborate on this
+    position\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 8000

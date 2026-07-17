@@ -1,0 +1,122 @@
+$kind: http-request
+url: localhost:3080/api/UpadateJob
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: json
+  content: "{\r
+
+    \    \"Job\": {\r
+
+    \        \"_id\": \"6334346ec8ebea001a16fce9\",\r
+
+    \        \"title\": \"Testing U\",\r
+
+    \        \"JobType\": \"permanent/contract\",\r
+
+    \        \"Duration\": {\r
+
+    \            \"year\": \"3\",\r
+
+    \            \"month\": \"1\"\r
+
+    \        },\r
+
+    \        \"location\": \"Islamabad\",\r
+
+    \        \"careerLevel\": \"entry\",\r
+
+    \        \"companyName\": \"Mango Market\",\r
+
+    \        \"NoofPostions\": \"1\",\r
+
+    \        \"JobCategory\": \"Web/ Development\",\r
+
+    \        \"industry\": \"I.T\",\r
+
+    \        \"Projecttype\": \"Web /Development\",\r
+
+    \        \"expected_start_date\": \"28/4/09/2022\",\r
+
+    \        \"JobResponsibilites\": \"Web /Development\",\r
+
+    \        \"status\": \"Open\",\r
+
+    \        \"reOpen\": \"No\",\r
+
+    \        \"editJob\" : \"Noteditproject\",\r
+
+    \        \"ApprovelStatus\": \"Active\",\r
+
+    \        \"remote_work_option\": {\r
+
+    \            \"status\": \"Yes\",\r
+
+    \            \"percentage\": \"50\"\r
+
+    \        },\r
+
+    \        \"hourly_rate\": {\r
+
+    \            \"min\": \"15\",\r
+
+    \            \"max\": \"20\"\r
+
+    \        },\r
+
+    \        \"skills\": [\r
+
+    \            {\r
+
+    \                \"title\": \"Talikng\",\r
+
+    \                \"no_of_years\": \"2\"\r
+
+    \            }\r
+
+    \        ],\r
+
+    \        \"optionalskills\": [\r
+
+    \            {\r
+
+    \                \"title\": \"Managemnet\",\r
+
+    \                \"no_of_years\": \"2\"\r
+
+    \            }\r
+
+    \        ],\r
+
+    \        \"traveling\": {\r
+
+    \            \"status\": \"Yes\",\r
+
+    \            \"reason\": \"Affordable\"\r
+
+    \        },\r
+
+    \        \"projectSeo\": {\r
+
+    \            \"metaTitle\": \"X\",\r
+
+    \            \"metaDescription\": \"Y\"\r
+
+    \        },\r
+
+    \        \"ClientID\": \"633421b0f40b820048b67fa8\",\r
+
+    \        \"ConsultantID\": \"633433abd7ee780013bbd142\",\r
+
+    \        \"ConsultantApproval\": true\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 9000

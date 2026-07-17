@@ -1,0 +1,8 @@
+$kind: http-request
+url: localhost:5001/api/getAgreementForm
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 20000

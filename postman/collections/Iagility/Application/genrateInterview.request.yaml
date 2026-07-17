@@ -1,0 +1,34 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/genrateInterview
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: Application
+      value: |-
+        {
+                "_id": "6564680d8e91ab001432e37f",
+                "status": "Interview Requested",
+                "interview": [{
+                    "typeOfInterview": "Telephonic",
+                    "address": "G-11, Markaz, Islamabad",
+                    "date": "30/11/2023",
+                    "time_zone": "EST",
+                    "start_time": "08:00 PM",
+                    "end_time": "08:30 PM",
+                    "InterviewStatus": "Interview Requested"
+                }]
+            }
+    - type: file
+      key: directionsFile
+      src: []
+    - type: text
+      key: ""
+      value: ""
+      disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 8000

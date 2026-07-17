@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}pipelines/"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 7000

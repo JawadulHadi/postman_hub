@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{Server 1}}/user/codeRegenerate"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "_id": "607d60092733bc0031fea570"
+    }
+order: 8000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getOpenJobCountForClient
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"63207a55a655380014470f98\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_08j0}}"
+order: 15000

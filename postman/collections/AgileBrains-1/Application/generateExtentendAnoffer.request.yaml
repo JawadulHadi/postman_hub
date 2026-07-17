@@ -1,0 +1,37 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/generateExtentendAnoffer
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Application\":\r
+
+    {\r
+
+    \    \"_id\":\"63fee252414c3e0013f78963\",\r
+
+    \    \"status\":\"OfferAccepted\",\r
+
+    \    \"consultantStatus\":\"Interview Requested\",\r
+
+    \    \"extended_offer\":\r
+
+    \    {\r
+
+    \        \"documents_required\":false,\r
+
+    \    \"required_documents\":[],\r
+
+    \    \"other_text\":\"\"\r
+
+    \    }\r
+
+    \    }\r
+
+    \    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0h4t}}"
+order: 3000

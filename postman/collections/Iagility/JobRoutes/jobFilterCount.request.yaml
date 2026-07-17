@@ -1,0 +1,10 @@
+$kind: http-request
+url: localhost:3080/api/jobFilterCount
+method: POST
+headers:
+  Origin: https://www.iagility.com
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 19000

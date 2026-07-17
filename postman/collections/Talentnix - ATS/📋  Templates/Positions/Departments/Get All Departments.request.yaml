@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}positionstemplate/departments"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 2000

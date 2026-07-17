@@ -1,0 +1,602 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}timesheets/upload"
+  method: POST
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: file
+        src: postman-cloud:///1f17f9a5-8710-48d0-b9b0-b9f186a3ae3b
+        description: PDF, DOCX, XLSX, XLS, PNG or JPG (max 20 MB)
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Security-Policy: "default-src 'self';style-src 'self' 'unsafe-inline' https://unpkg.com;script-src 'self' 'unsafe-inline' https://unpkg.com data:;img-src 'self' data: https: blob:;font-src 'self' data: https:;connect-src 'self' http://localhost:* https://*.agilebrains.com;base-uri 'self';form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "1000"
+    X-RateLimit-Remaining: "984"
+    Date: Tue, 14 Jul 2026 15:40:37 GMT
+    X-RateLimit-Reset: "1784044033"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json
+    ETag: W/"1163-B5U87g+edcTMW5pJqnAq4yb+wU8"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+          "success": true,
+          "data": {
+              "_id": "6a565876daa879ed23f539dd",
+              "originalFileName": "Attendance Sheet - Test.xlsx",
+              "originalFileType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "originalFileUrl": "https://storage.googleapis.com/iagility-apac/timesheet_6a565876daa879ed23f539dd_original.xlsx",
+              "generatedExcelUrl": "https://storage.googleapis.com/iagility-apac/timesheet_6a565876daa879ed23f539dd_generated.xlsx",
+              "spreadsheetData": {
+                  "sheetName": "Dashboard",
+                  "rows": [
+                      [
+                          null,
+                          "MicroAgility Services, Pakistan",
+                          "MicroAgility Services, Pakistan",
+                          "MicroAgility Services, Pakistan",
+                          "MicroAgility Services, Pakistan",
+                          "MicroAgility Services, Pakistan",
+                          null,
+                          "Year 2024",
+                          "Short Hours",
+                          "Casual Leave",
+                          "Sick Leave",
+                          "Absent",
+                          "Extra Hours"
+                      ],
+                      [
+                          null,
+                          "G-11 Markaz ,Islamabad",
+                          "G-11 Markaz ,Islamabad",
+                          "G-11 Markaz ,Islamabad",
+                          "G-11 Markaz ,Islamabad",
+                          "G-11 Markaz ,Islamabad",
+                          null,
+                          "Year 2024",
+                          "Short Hours",
+                          "Casual Leave",
+                          "Sick Leave",
+                          "Absent",
+                          "Extra Hours"
+                      ],
+                      [
+                          null,
+                          "LEAVE BANK | 2024",
+                          "LEAVE BANK | 2024",
+                          "LEAVE BANK | 2024",
+                          "LEAVE BANK | 2024",
+                          "LEAVE BANK | 2024",
+                          null,
+                          "Year 2024",
+                          "Short Hours",
+                          "Casual Leave",
+                          "Sick Leave",
+                          "Absent",
+                          "Extra Hours"
+                      ],
+                      [
+                          null,
+                          null,
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Employee No:",
+                          "",
+                          "",
+                          "",
+                          "",
+                          null,
+                          "January",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Name of Employee:",
+                          "Syed Ali Abbas",
+                          "Syed Ali Abbas",
+                          "Syed Ali Abbas",
+                          "Syed Ali Abbas",
+                          null,
+                          "January",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Designation:",
+                          "",
+                          "",
+                          "",
+                          "",
+                          null,
+                          "February",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          "February",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "SICK LEAVE BALANCE",
+                          "SICK LEAVE BALANCE",
+                          null,
+                          "Status/ Remarks",
+                          "Status/ Remarks",
+                          null,
+                          "February",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Availed",
+                          "",
+                          null,
+                          "Positive (Paid)",
+                          "Negative (Deduction)",
+                          null,
+                          "March",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Total No. of Paid Leaves ",
+                          "",
+                          null,
+                          "Positive (Paid)",
+                          "Negative (Deduction)",
+                          null,
+                          "March",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Balance",
+                          "",
+                          null,
+                          "",
+                          "",
+                          null,
+                          "March",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Balance",
+                          "",
+                          null,
+                          "",
+                          "",
+                          null,
+                          "April",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          "April",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "CASUAL LEAVE BALANCE",
+                          "CASUAL LEAVE BALANCE",
+                          null,
+                          "Status/ Remarks",
+                          "Status/ Remarks",
+                          null,
+                          "April",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Availed (including Short Hours)",
+                          "",
+                          null,
+                          "Positive (Paid)",
+                          "Negative (Deduction)",
+                          null,
+                          "May",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Total No. of Paid Leaves ",
+                          "",
+                          null,
+                          "Positive (Paid)",
+                          "Negative (Deduction)",
+                          null,
+                          "May",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Net Balance",
+                          "",
+                          null,
+                          "Positive (Paid)",
+                          "Negative (Deduction)",
+                          null,
+                          "June",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Overtime ",
+                          "",
+                          null,
+                          "Positive (Paid)",
+                          "Negative (Deduction)",
+                          null,
+                          "June",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Other Leaves",
+                          "0",
+                          null,
+                          "",
+                          "",
+                          null,
+                          "July",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Balance",
+                          "",
+                          null,
+                          "",
+                          "",
+                          null,
+                          "July",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          "July",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "TOTAL BALANCE",
+                          "TOTAL BALANCE",
+                          null,
+                          "Status/ Remarks",
+                          "Status/ Remarks",
+                          null,
+                          "August",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Availed",
+                          "",
+                          null,
+                          "Positive (Paid)",
+                          "Negative (Deduction)",
+                          null,
+                          "August",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Total No. of Paid Leaves ",
+                          "",
+                          null,
+                          "Positive (Paid)",
+                          "Negative (Deduction)",
+                          null,
+                          "September",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "Balance",
+                          "",
+                          null,
+                          "",
+                          "",
+                          null,
+                          "September",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          "September",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "SHORT HOURS (in days)",
+                          "SHORT HOURS (in days)",
+                          null,
+                          "OVERTIME (in days)",
+                          "OVERTIME (in days)",
+                          null,
+                          "October",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "",
+                          "",
+                          null,
+                          "",
+                          "",
+                          null,
+                          "October",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          null,
+                          "",
+                          "",
+                          "",
+                          "",
+                          null,
+                          "October",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "OTHER LEAVES (CL)",
+                          "OTHER LEAVES (CL)",
+                          null,
+                          "OTHER LEAVES (SL)",
+                          "OTHER LEAVES (SL)",
+                          null,
+                          "November",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          null,
+                          "",
+                          null,
+                          null,
+                          "",
+                          null,
+                          "November",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          "December",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          "This is a system generated slip and requires no signature.",
+                          "This is a system generated slip and requires no signature.",
+                          "This is a system generated slip and requires no signature.",
+                          "This is a system generated slip and requires no signature.",
+                          "This is a system generated slip and requires no signature.",
+                          null,
+                          "December",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          "Total",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ],
+                      [
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          null,
+                          "Total",
+                          "",
+                          "",
+                          "",
+                          "",
+                          ""
+                      ]
+                  ],
+                  "columns": []
+              },
+              "processingStatus": "COMPLETED",
+              "uploadedBy": "68d5280ea98d09600d6e4ef5",
+              "uploadedAt": "2026-07-14T15:40:38.638Z",
+              "isDeleted": false,
+              "createdAt": "2026-07-14T15:40:38.645Z",
+              "updatedAt": "2026-07-14T15:40:43.112Z",
+              "__v": 0
+          },
+          "message": "📄 Timesheet uploaded and processed successfully.",
+          "statusCode": 201,
+          "timestamp": "2026-07-14T15:40:43.457Z"
+      }
+order: 1000

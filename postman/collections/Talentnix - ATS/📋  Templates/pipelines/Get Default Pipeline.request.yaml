@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}pipelines/default?type=position"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+queryParams:
+  - key: type
+    value: position
+    description: Pipeline type
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

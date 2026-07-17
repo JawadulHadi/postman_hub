@@ -1,0 +1,11 @@
+$kind: http-request
+name: https://postalmail.agilebrains.com/api/v1/send/message
+url: https://postalmail.agilebrains.com/api/v1/send/message
+method: POST
+headers:
+  X-Server-API-Key: Q2lHmTvY0Tf12IY0tbm0MkfU
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"plain_body":"test","to":["jj@yopmail.com"],"from":"no-reply@iagility.com","subject":"Test"}'
+order: 16000

@@ -1,0 +1,25 @@
+$kind: http-request
+description: "As per the requirment consultant_profile can only be multiple types...other file fieldswill be singal file "
+url: https://devserver.iagility.com/api/addworkauthprof
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+body:
+  type: formdata
+  content:
+    - type: text
+      key: work_auth_type
+      value: cnic
+    - type: file
+      key: work_auth_file
+      src:
+        - /D:/astronomy-1867616_640.jpg
+    - type: text
+      key: fileorginalName
+      value: hello.pdf
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 38000

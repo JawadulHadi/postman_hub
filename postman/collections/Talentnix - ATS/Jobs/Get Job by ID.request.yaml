@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}jobs/{{jobId}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: ./.resources/Get Job by ID.resources/examples
+order: 3000

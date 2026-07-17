@@ -1,0 +1,25 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/RemoveConsultantjobs
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"consultantID\": \"6346ab98190484001509fec9\",\r
+
+    \    \"Consultant_jobs\": {\r
+
+    \        \"JOBID\": \"63515c5f22d0920700965bbb\",\r
+
+    \        \"status\": \"declined\"\r
+
+    \    },\r
+
+    \    \"JOBID\": \"63515c5f22d0920700965bbb\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0owa}}"
+order: 57000

@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}email-webhook/status"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"message\": {\r
+
+    \        \"id\": 41581,\r
+
+    \        \"token\": \"abc123\",\r
+
+    \        \"message_id\": \"msg-001\",\r
+
+    \        \"to\": \"novanexus414@gmail.com\",\r
+
+    \        \"from\": \"no-reply@agilebrains.com\",\r
+
+    \        \"subject\": \"Interview Invitation\",\r
+
+    \        \"timestamp\": 1747267200\r
+
+    \    },\r
+
+    \    \"status\": \"Sent\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 3000

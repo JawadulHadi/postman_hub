@@ -1,0 +1,63 @@
+$kind: http-request
+url: "{{API_URL}}/user/saveClient"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: "*/*"
+  - key: Origin
+    value: https://www.iagility.com
+  - key: ""
+    value: ""
+    disabled: true
+body:
+  type: json
+  content: "{\r
+
+    \    \"user\": {\r
+
+    \        \"username\": \"Madam_Inmotion@mailinator.com\",\r
+
+    \        \"password\": \"QAZ123456\",\r
+
+    \        \"email\": \"Madam_Inmotion@mailinator.com\",\r
+
+    \        \"permission\": \"client\",\r
+
+    \        \"userType\": \"client\",\r
+
+    \        \"status\": \"Not Active\",\r
+
+    \        \"cell\": \"+923359520000076\"\r
+
+    \    },\r
+
+    \    \"client\": {\r
+
+    \        \"firstName\": \"Package.json\",\r
+
+    \        \"lastName\": \"Scripts\",\r
+
+    \        \"Desgination\": \"Owner\",\r
+
+    \        \"companyName\": \"Donkey Eating Production\",\r
+
+    \        \"companyWebsite\": \"www.Donkey.com\",\r
+
+    \        \"bussniessEmail\": \"Madam_Inmotion@mailinator.com\",\r
+
+    \        \"cell\": \"+923359520000076\",\r
+
+    \        \"ext\": \"+92\",\r
+
+    \        \"JoinDate\": \"18/11/2023\",\r
+
+    \        \"ApprovelStatus\": \"Not Active\",\r
+
+    \        \"Industry\": \"iAgility_Down\"\r
+
+    \    }\r
+
+    }"
+order: 8000

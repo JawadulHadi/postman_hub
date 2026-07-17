@@ -1,0 +1,17 @@
+$kind: http-example
+request:
+  url: https://server.agilebrains.com/api/getAllConsultantList
+  method: POST
+  headers:
+    Accept: "*/*"
+    Origin: https://www.agilebrains.com
+  body:
+    type: json
+    content: "{\r\n    \"skip\":0\r\n}"
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

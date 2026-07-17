@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}teams/"
+method: POST
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Engineering Team",
+      "description": "Team responsible for engineering recruitment",
+      "type": "hiring"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 2000

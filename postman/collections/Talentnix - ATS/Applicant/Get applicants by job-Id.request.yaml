@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}applicants/app/{{jobId}}"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+    disabled: true
+  - key: limit
+    value: "20"
+    disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 4000

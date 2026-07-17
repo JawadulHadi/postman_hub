@@ -1,0 +1,467 @@
+$kind: http-request
+name: Add/Update Indicators
+description: |-
+  ### Overview
+
+  This endpoint adds or updates success indicators for a specific user profile.
+
+  - **Purpose**: Create or modify quarterly success indicators associated with a user.
+      
+  - **Entity**: Success indicators grouped by quarter and year for a single user.
+      
+
+  ### HTTP Method and Path
+
+  - **Method**: `POST`
+      
+  - **Path**: `{{baseUrl}}profiles/indicators/:userId`
+      
+  - **Path Variables**:
+      
+      - `:userId` (string, required) – The unique identifier of the user whose success indicators are being added or updated.
+
+          
+
+  ### Authentication
+
+  - **Type**: Bearer token
+      
+  - **Header**:
+      
+      - `Authorization: Bearer {{token}}`
+
+          
+  - The `{{token}}` variable should be set in the active environment before sending the request.
+      
+
+  ### Request Body
+
+  - **Content Type**: `application/json`
+      
+  - **Top‑level structure**:
+      
+      - `successIndicators` (array, required)
+
+          
+
+  Each item in `successIndicators` represents one quarter for a given year:
+
+  ``` json
+  {
+    "successIndicators": [
+      {
+        "quarter": 1,
+        "year": 2026,
+        "isActive": true,
+        "indicators": [
+          {
+            "key": 1,
+            "id": 1,
+            "content": "Define and document overall architecture roadmap for the year",
+            "status": "IN_PROGRESS",
+            "isMoved": false,
+            "isTransferred": false,
+            "reason": "",
+            "to": null,
+            "from": null
+          },
+          {
+            "key": 2,
+            "id": 2,
+            "content": "Finalize tech stack and standards for core services",
+            "status": "UNMET",
+            "isMoved": true,
+            "isTransferred": true,
+            "reason": "",
+            "to": null,
+            "from": null
+          }
+        ]
+      }
+    ]
+  }
+
+   ```
+
+  #### Field Details
+
+  - `successIndicators` (array)
+      
+      - List of quarterly success indicator groups for the user.
+
+          
+  - `quarter` (number) – Quarter of the year (1–4).
+      
+  - `year` (number) – Calendar year of the indicators.
+      
+  - `isActive` (boolean) – Indicates whether this quarter is currently active for the user.
+      
+  - `indicators` (array)
+      
+      - List of individual success indicators for the given quarter.
+
+          
+
+  Each item in `indicators` has:
+
+  - `key` (number) – Client/key identifier for the indicator (often used for UI ordering).
+      
+  - `id` (number) – Server‑side or logical identifier of the indicator.
+      
+  - `content` (string) – Description of the success indicator.
+      
+  - `status` (string) – Current status of the indicator. Example values:
+      
+      - `IN_PROGRESS`
+          
+      - `UNMET`
+          
+      - (Other values may be supported by the API, depending on server rules.)
+
+          
+  - `isMoved` (boolean) – Indicates if the indicator has been moved to another quarter or context.
+      
+  - `isTransferred` (boolean) – Indicates if the indicator has been transferred (e.g., to another owner or period).
+      
+  - `reason` (string or null) – Optional reason for moving/transferring or for an unmet status.
+      
+  - `to` (string or null) – Optional destination (e.g., target quarter/period) when moved/transferred.
+      
+  - `from` (string or null) – Optional source (e.g., original quarter/period) when moved/transferred.
+      
+
+  ### Response
+
+  A successful creation/update returns HTTP **201** with the following shape (fields based on the latest response):
+
+  ``` json
+  {
+    "success": true,
+    "data": [
+      {
+        "quarter": 1,
+        "isActive": true,
+        "year": 2026,
+        "indicators": [
+          {
+            "content": "Define and document overall architecture roadmap for the year",
+            "status": "In Progress",
+            "reason": null,
+            "isMoved": false,
+            "isTransferred": false,
+            "to": null,
+            "from": null,
+            "key": 1,
+            "id": 1
+          },
+          {
+            "content": "Finalize tech stack and standards for core services",
+            "status": "Unmet",
+            "reason": null,
+            "isMoved": true,
+            "isTransferred": true,
+            "to": null,
+            "from": null,
+            "key": 2,
+            "id": 2
+          }
+        ]
+      },
+      {
+        "quarter": 2,
+        "isActive": false,
+        "year": 2026,
+        "indicators": []
+      },
+      {
+        "quarter": 3,
+        "isActive": false,
+        "year": 2026,
+        "indicators": []
+      },
+      {
+        "quarter": 4,
+        "isActive": false,
+        "year": 2026,
+        "indicators": []
+      }
+    ],
+    "message": "Success indicators submitted successfully",
+    "statusCode": 200,
+    "timestamp": "2026-01-31T05:56:28.617Z"
+  }
+
+   ```
+
+  #### Response Field Details
+
+  - `success` (boolean) – Indicates whether the operation succeeded.
+      
+  - `data` (array)
+      
+      - Returns one entry per quarter for the given year, each with:
+          
+          - `quarter` (number)
+              
+          - `year` (number)
+              
+          - `isActive` (boolean)
+              
+          - `indicators` (array of indicators with the same structure as the request, but with server‑formatted `status` values such as `In Progress` / `Unmet`).
+
+              
+  - `message` (string) – Human‑readable status message about the operation.
+      
+  - `statusCode` (number) – Application‑level status code (e.g., `200` for success) returned in the body.
+      
+  - `timestamp` (string, ISO 8601) – Server timestamp when the operation was processed.
+      
+
+  ### Notes
+
+  - Status values may be sent in uppercase (e.g., `IN_PROGRESS`, `UNMET`) and returned with formatting (e.g., `In Progress`, `Unmet`).
+      
+  - Ensure the `:userId` in the path matches the user whose indicators you want to add or update.
+      
+  - Only the request description (this documentation panel) is intended to be modified; other settings (URL, method, headers, body, tests, and examples) should remain unchanged.
+url: "{{baseUrl}}profiles/indicators/:userId"
+method: POST
+pathVariables:
+  userId: 68fa40393a50f116c7311610
+body:
+  type: json
+  content: "{\r
+
+    \   \"successIndicators\": [\r
+
+    \      {\r
+
+    \         \"quarter\": 1,\r
+
+    \         \"year\": 2026,\r
+
+    \         \"isActive\": true,\r
+
+    \         \"indicators\": [\r
+
+    \            {\r
+
+    \               \"key\": 1,\r
+
+    \               \"id\": 1,\r
+
+    \               \"content\": \"Define and document overall architecture roadmap for the year\",\r
+
+    \               \"status\": \"IN_PROGRESS\",\r
+
+    \               \"isMoved\": false,\r
+
+    \               \"isTransferred\": false,\r
+
+    \               \"log\": \"\",\r
+
+    \               \"to\": null,\r
+
+    \               \"from\": null\r
+
+    \            }\r
+
+    \           \r
+
+    \         ]\r
+
+    \      },\r
+
+    \      {\r
+
+    \         \"quarter\": 2,\r
+
+    \         \"year\": 2026,\r
+
+    \         \"isActive\": true,\r
+
+    \         \"indicators\": [\r
+
+    \            {\r
+
+    \               \"key\": 2,\r
+
+    \               \"id\": 1,\r
+
+    \               \"content\": \"Implement core microservices and baseline CI/CD pipeline\",\r
+
+    \               \"status\": \"IN_PROGRESS\",\r
+
+    \               \"isMoved\": false,\r
+
+    \               \"isTransferred\": false,\r
+
+    \               \"log\": \"\",\r
+
+    \               \"to\": null,\r
+
+    \               \"from\": null\r
+
+    \            },\r
+
+    \            {\r
+
+    \               \"key\": 2,\r
+
+    \               \"id\": 2,\r
+
+    \               \"content\": \"Introduce observability (logging, metrics, tracing) for core flows\",\r
+
+    \               \"status\": \"IN_PROGRESS\",\r
+
+    \               \"isMoved\": false,\r
+
+    \               \"isTransferred\": false,\r
+
+    \               \"log\": \"\",\r
+
+    \               \"to\": null,\r
+
+    \               \"from\": null\r
+
+    \            }\r
+
+    \         ]\r
+
+    \      },\r
+
+    \      {\r
+
+    \         \"quarter\": 3,\r
+
+    \         \"year\": 2026,\r
+
+    \         \"isActive\": true,\r
+
+    \         \"indicators\": [\r
+
+    \            {\r
+
+    \               \"key\": 3,\r
+
+    \               \"id\": 1,\r
+
+    \               \"content\": \"Scale services for performance and reliability (load tests, SLOs)\",\r
+
+    \               \"status\": \"IN_PROGRESS\",\r
+
+    \               \"isMoved\": false,\r
+
+    \               \"isTransferred\": false,\r
+
+    \               \"log\": \"\",\r
+
+    \               \"to\": null,\r
+
+    \               \"from\": null\r
+
+    \            },\r
+
+    \            {\r
+
+    \               \"key\": 3,\r
+
+    \               \"id\": 2,\r
+
+    \               \"content\": \"Improve developer experience (tooling, templates, documentation)\",\r
+
+    \               \"status\": \"IN_PROGRESS\",\r
+
+    \               \"isMoved\": false,\r
+
+    \               \"isTransferred\": false,\r
+
+    \               \"log\": \"\",\r
+
+    \               \"to\": null,\r
+
+    \               \"from\": null\r
+
+    \            }\r
+
+    \         ]\r
+
+    \      },\r
+
+    \      {\r
+
+    \         \"quarter\": 4,\r
+
+    \         \"year\": 2026,\r
+
+    \         \"isActive\": true,\r
+
+    \         \"indicators\": [\r
+
+    \            {\r
+
+    \               \"key\": 4,\r
+
+    \               \"id\": 1,\r
+
+    \               \"content\": \"Stabilize platform, address tech debt and harden security posture\",\r
+
+    \               \"status\": \"IN_PROGRESS\",\r
+
+    \               \"isMoved\": false,\r
+
+    \               \"isTransferred\": false,\r
+
+    \               \"log\": \"\",\r
+
+    \               \"to\": null,\r
+
+    \               \"from\": null\r
+
+    \            },\r
+
+    \            {\r
+
+    \               \"key\": 4,\r
+
+    \               \"id\": 2,\r
+
+    \               \"content\": \"Plan next-year roadmap based on usage metrics and stakeholder feedback\",\r
+
+    \               \"status\": \"IN_PROGRESS\",\r
+
+    \               \"isMoved\": false,\r
+
+    \               \"isTransferred\": false,\r
+
+    \               \"log\": \"\",\r
+
+    \               \"to\": null,\r
+
+    \               \"from\": null\r
+
+    \            }\r
+
+    \         ]\r
+
+    \      }\r
+
+    \   ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response status is successful (2xx-3xx)", function () {
+          pm.response.to.be.success;
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+    language: text/javascript
+order: 1000

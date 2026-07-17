@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}jobs"
+method: GET
+queryParams:
+  - key: search
+    value: ""
+    disabled: true
+    description: Full-text search term
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+examples: ./.resources/List All Jobs.resources/examples
+order: 2000

@@ -1,0 +1,55 @@
+$kind: http-request
+url: "{{baseUrl}}pipelines/{{pipelineId}}"
+method: PATCH
+headers:
+  Authorization: Bearer {{jwtToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "name": "Nova Hired Pipeline - Updated",
+        "stages": [
+            {
+                "_id": "65b000000000000000000001",
+                "name": "Applied",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000008"
+            },
+            {
+                "_id": "65b000000000000000000002",
+                "name": "Feedback",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000001"
+            },
+            {
+                "_id": "65b000000000000000000003",
+                "name": "Interviewing",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000002"
+            },
+            {
+                "_id": "65b000000000000000000004",
+                "name": "Made Offer",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000004"
+            },
+            {
+                "_id": "65b000000000000000000005",
+                "name": "Disqualified",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000005"
+            },
+            {
+                "_id": "65b000000000000000000006",
+                "name": "Hired",
+                "isOnlyForHiringManagers": false,
+                "stageTypeId": "65a000000000000000000006"
+            }
+        ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 8000

@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}jobs"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "ids": [
+            "{{jobId}}"
+        ],
+        "tags": [
+            "Product Management",
+            "Agile",
+            "SaaS"
+        ],
+        "status": "ACTIVE",
+        "isPublished": true
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+order: 5000

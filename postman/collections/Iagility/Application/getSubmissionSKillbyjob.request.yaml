@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getSubmissionSKillbyjob
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"JOBID\": \"65543cc470d9180015f9faa0\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 14000

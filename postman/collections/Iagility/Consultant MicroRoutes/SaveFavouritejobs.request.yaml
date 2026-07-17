@@ -1,0 +1,19 @@
+$kind: http-request
+url: localhost:3080/api/SaveFavouritejobs
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Favourite_jobs\" : {\r
+
+    \        \"JOBID\": \"64c8a4bd230bbd0014ccf247\"\r
+
+    \    } \r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 58000

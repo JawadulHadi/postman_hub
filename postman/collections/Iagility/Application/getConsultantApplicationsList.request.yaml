@@ -1,0 +1,8 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getConsultantApplicationsList
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 22000
