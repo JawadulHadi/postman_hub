@@ -1,6 +1,6 @@
 # **Centralized API Collections**
 
-Postman collections and environment configs for all MicroAgility platform projects organized by module, with local and live environments ready to go.
+Postman collections and environment configs for all projects organized by module, with local and live environments ready to go.
 
 ---
 
