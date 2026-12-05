@@ -1,0 +1,66 @@
+name: APAC-HRMS-DEV
+values:
+  - key: baseUrl
+    value: 'https://apacbe-dev.agilebrains.com/'
+    description: 'CANONICAL base URL for the APAC API. Keep the trailing slash — requests concatenate the path onto it. Use {{baseUrl}} everywhere.'
+  - key: username
+    value: admin@example.com
+    description: Login username (email). Replace with your own account locally.
+  - key: password
+    value: ''
+    description: 'Login password. SET LOCALLY ONLY — never commit a real value. (type: secret)'
+  - key: token
+    value: ''
+    description: 'CANONICAL bearer token. Auto-populated by Auth - Login. (type: secret)'
+  - key: userId
+    value: ''
+    description: 'User ID for path params (e.g. /user/:userId).'
+  - key: createdUserId
+    value: ''
+    description: User ID captured after Create User (renamed from USER_ID_FROM_CREATED_USER for consistency).
+  - key: userEmail
+    value: jane.doe@example.com
+    description: Email for creating a new user (placeholder).
+  - key: firstName
+    value: Jane
+    description: First name for creating a user (placeholder).
+  - key: lastName
+    value: Doe
+    description: Last name for creating a user (placeholder).
+  - key: designation
+    value: Software Engineer
+    description: Designation for creating a user.
+  - key: departmentId
+    value: ''
+    description: Department ID (user creation and department requests).
+  - key: cell
+    value: '+12345678901'
+    description: Cell phone number (format +XXXXXXXXXXX).
+  - key: role
+    value: MEMBER
+    description: 'Role for creating a user (MEMBER, TEAM_LEAD, HR, ...). Renamed from ''Role'' to lowercase for consistency.'
+  - key: requestId
+    value: ''
+    description: Request ID for request action/remarks endpoints (renamed from 'RequestID').
+  - key: candidateId
+    value: ''
+    description: Candidate ID for recruitment endpoints (renamed from 'CandidateId').
+  - key: recordId
+    value: ''
+    description: Generic record ID used in archive/onboard endpoints (renamed from 'id' to avoid collisions).
+  - key: publicToken
+    value: ''
+    description: Token used in public recruitment routes.
+  - key: employeeId
+    value: MAS-XXX-0000
+    description: Employee ID (leave bank / timesheet queries) — placeholder.
+  - key: month
+    value: december
+    description: 'Month for leave bank queries (january, february, ...).'
+  - key: year
+    value: '2026'
+    description: Year for leave bank queries.
+  - key: timesheetId
+    value: ''
+    description: 'Timesheet MongoDB ObjectId for /timesheets/:id routes.'
+color: 180

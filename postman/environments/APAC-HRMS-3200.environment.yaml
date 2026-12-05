@@ -1,0 +1,456 @@
+name: APAC-HRMS-3200
+values:
+  - key: baseUrl
+    value: 'http://localhost:3200/'
+    description: 'CANONICAL base URL for the APAC API. Keep the trailing slash — requests concatenate the path onto it. Use {{baseUrl}} everywhere.'
+  - key: username
+    value: sadmin@apac.microagility.com
+    description: Login username (email). Replace with your own account locally.
+  - key: password
+    value: ''
+    description: 'Login password. SET LOCALLY ONLY — never commit a real value. (type: secret)'
+  - key: token
+    value: ''
+    description: 'CANONICAL bearer token. Auto-populated by Auth - Login. (type: secret)'
+  - key: userId
+    value: ''
+    description: 'User ID for path params (e.g. /user/:userId).'
+  - key: createdUserId
+    value: ''
+    description: User ID captured after Create User (renamed from USER_ID_FROM_CREATED_USER for consistency).
+  - key: userEmail
+    value: jane.doe@example.com
+    description: Email for creating a new user (placeholder).
+  - key: firstName
+    value: Jane
+    description: First name for creating a user (placeholder).
+  - key: lastName
+    value: Doe
+    description: Last name for creating a user (placeholder).
+  - key: designation
+    value: Software Engineer
+    description: Designation for creating a user.
+  - key: departmentId
+    value: ''
+    description: Department ID (user creation and department requests).
+  - key: cell
+    value: '+12345678901'
+    description: Cell phone number (format +XXXXXXXXXXX).
+  - key: role
+    value: MEMBER
+    description: 'Role for creating a user (MEMBER, TEAM_LEAD, HR, ...). Renamed from ''Role'' to lowercase for consistency.'
+  - key: requestId
+    value: ''
+    description: Request ID for request action/remarks endpoints (renamed from 'RequestID').
+  - key: candidateId
+    value: ''
+    description: Candidate ID for recruitment endpoints (renamed from 'CandidateId').
+  - key: recordId
+    value: ''
+    description: Generic record ID used in archive/onboard endpoints (renamed from 'id' to avoid collisions).
+  - key: publicToken
+    value: ''
+    description: Token used in public recruitment routes.
+  - key: employeeId
+    value: MAS-XXX-0000
+    description: Employee ID (leave bank / timesheet queries) — placeholder.
+  - key: month
+    value: december
+    description: 'Month for leave bank queries (january, february, ...).'
+  - key: year
+    value: '2026'
+    description: Year for leave bank queries.
+  - key: timesheetId
+    value: ''
+    description: 'Timesheet MongoDB ObjectId for /timesheets/:id routes.'
+  - key: auth_secret_0qsh
+    value: ''
+  - key: auth_secret_0zg6
+    value: ''
+  - key: auth_secret_09hw
+    value: ''
+  - key: auth_secret_0xk3
+    value: ''
+  - key: auth_secret_0h4t
+    value: ''
+  - key: auth_secret_0uuq
+    value: ''
+  - key: auth_secret_1c6c
+    value: ''
+  - key: auth_secret_08lq
+    value: ''
+  - key: auth_secret_194k
+    value: ''
+  - key: auth_secret_056d
+    value: ''
+  - key: auth_secret_0uuf
+    value: ''
+  - key: auth_secret_0322
+    value: ''
+  - key: auth_secret_0av4
+    value: ''
+  - key: auth_secret_0dud
+    value: ''
+  - key: auth_secret_0kju
+    value: ''
+  - key: auth_secret_11b0
+    value: ''
+  - key: auth_secret_17ms
+    value: ''
+  - key: auth_secret_00sa
+    value: ''
+  - key: auth_secret_0s75
+    value: ''
+  - key: auth_secret_0wh6
+    value: ''
+  - key: auth_secret_08dq
+    value: ''
+  - key: auth_secret_0p4n
+    value: ''
+  - key: auth_secret_11kw
+    value: ''
+  - key: auth_secret_0sas
+    value: ''
+  - key: auth_secret_0ec9
+    value: ''
+  - key: auth_secret_06by
+    value: ''
+  - key: auth_secret_0qf7
+    value: ''
+  - key: auth_secret_05z3
+    value: ''
+  - key: auth_secret_0s3t
+    value: ''
+  - key: auth_secret_0ipo
+    value: ''
+  - key: auth_secret_070t
+    value: ''
+  - key: auth_secret_0b4n
+    value: ''
+  - key: auth_secret_15ku
+    value: ''
+  - key: auth_secret_0l1p
+    value: ''
+  - key: auth_secret_0a2n
+    value: ''
+  - key: auth_secret_0jov
+    value: ''
+  - key: auth_secret_0z7z
+    value: ''
+  - key: auth_secret_06x4
+    value: ''
+  - key: auth_secret_03jx
+    value: ''
+  - key: auth_secret_09lw
+    value: ''
+  - key: auth_secret_0zq7
+    value: ''
+  - key: auth_secret_1drs
+    value: ''
+  - key: auth_secret_11n2
+    value: ''
+  - key: auth_secret_0vcf
+    value: ''
+  - key: auth_secret_088v
+    value: ''
+  - key: auth_secret_0hte
+    value: ''
+  - key: auth_secret_07j7
+    value: ''
+  - key: auth_secret_0owa
+    value: ''
+  - key: auth_secret_1cpl
+    value: ''
+  - key: auth_secret_05zg
+    value: ''
+  - key: auth_secret_0v3q
+    value: ''
+  - key: auth_secret_11jb
+    value: ''
+  - key: auth_secret_0164
+    value: ''
+  - key: auth_secret_0ejf
+    value: ''
+  - key: auth_secret_0bxm
+    value: ''
+  - key: auth_secret_0f7e
+    value: ''
+  - key: auth_secret_0duv
+    value: ''
+  - key: auth_secret_0k91
+    value: ''
+  - key: auth_secret_0dkj
+    value: ''
+  - key: auth_secret_1bxu
+    value: ''
+  - key: auth_secret_10ms
+    value: ''
+  - key: auth_secret_1b8s
+    value: ''
+  - key: auth_secret_17vd
+    value: ''
+  - key: auth_secret_11xo
+    value: ''
+  - key: auth_secret_0wa9
+    value: ''
+  - key: auth_secret_14m8
+    value: ''
+  - key: auth_secret_1dut
+    value: ''
+  - key: auth_secret_0wai
+    value: ''
+  - key: auth_secret_0oed
+    value: ''
+  - key: auth_secret_12g1
+    value: ''
+  - key: auth_secret_0uq8
+    value: ''
+  - key: auth_secret_04i6
+    value: ''
+  - key: auth_secret_0vlo
+    value: ''
+  - key: auth_secret_13pn
+    value: ''
+  - key: auth_secret_0bln
+    value: ''
+  - key: auth_secret_0ep2
+    value: ''
+  - key: auth_secret_0o0j
+    value: ''
+  - key: auth_secret_1buc
+    value: ''
+  - key: auth_secret_1920
+    value: ''
+  - key: auth_secret_0fr1
+    value: ''
+  - key: auth_secret_04t2
+    value: ''
+  - key: auth_secret_013j
+    value: ''
+  - key: auth_secret_0eqh
+    value: ''
+  - key: auth_secret_0u3n
+    value: ''
+  - key: auth_secret_0ot8
+    value: ''
+  - key: auth_secret_06z2
+    value: ''
+  - key: auth_secret_145q
+    value: ''
+  - key: auth_secret_0wnj
+    value: ''
+  - key: auth_secret_11p9
+    value: ''
+  - key: auth_secret_0hnq
+    value: ''
+  - key: auth_secret_0uhy
+    value: ''
+  - key: auth_secret_0rrp
+    value: ''
+  - key: auth_secret_0cht
+    value: ''
+  - key: auth_secret_1efq
+    value: ''
+  - key: auth_secret_057c
+    value: ''
+  - key: auth_secret_0dv4
+    value: ''
+  - key: auth_secret_0n9t
+    value: ''
+  - key: auth_secret_182k
+    value: ''
+  - key: auth_secret_06ry
+    value: ''
+  - key: auth_secret_08j0
+    value: ''
+  - key: auth_secret_07sv
+    value: ''
+  - key: auth_secret_0be1
+    value: ''
+  - key: auth_secret_0ycy
+    value: ''
+  - key: auth_secret_04c7
+    value: ''
+  - key: auth_secret_0zin
+    value: ''
+  - key: auth_secret_0eko
+    value: ''
+  - key: auth_secret_0zeq
+    value: ''
+  - key: auth_secret_0rq6
+    value: ''
+  - key: auth_secret_0hpc
+    value: ''
+  - key: auth_secret_0f7i
+    value: ''
+  - key: auth_secret_15x8
+    value: ''
+  - key: auth_secret_14cb
+    value: ''
+  - key: auth_secret_0jng
+    value: ''
+  - key: auth_secret_0qam
+    value: ''
+  - key: auth_secret_12zw
+    value: ''
+  - key: auth_secret_1bnl
+    value: ''
+  - key: auth_secret_04ds
+    value: ''
+  - key: auth_secret_148d
+    value: ''
+  - key: auth_secret_00hz
+    value: ''
+  - key: json_web_token_0r0q
+    value: ''
+  - key: supabase_service_role_api_key_0bkc
+    value: ''
+  - key: supabase_service_role_api_key_097x
+    value: ''
+  - key: supabase_service_role_api_key_0g8u
+    value: ''
+  - key: supabase_service_role_api_key_0htd
+    value: ''
+  - key: supabase_service_role_api_key_0bnz
+    value: ''
+  - key: supabase_service_role_api_key_094q
+    value: ''
+  - key: supabase_service_role_api_key_079g
+    value: ''
+  - key: supabase_service_role_api_key_0ogs
+    value: ''
+  - key: supabase_service_role_api_key_16oc
+    value: ''
+  - key: supabase_service_role_api_key_1agm
+    value: ''
+  - key: supabase_service_role_api_key_15os
+    value: ''
+  - key: supabase_service_role_api_key_00jz
+    value: ''
+  - key: supabase_service_role_api_key_0smv
+    value: ''
+  - key: supabase_service_role_api_key_0k8y
+    value: ''
+  - key: supabase_service_role_api_key_08fk
+    value: ''
+  - key: supabase_service_role_api_key_0328
+    value: ''
+  - key: supabase_service_role_api_key_19n7
+    value: ''
+  - key: supabase_service_role_api_key_02zl
+    value: ''
+  - key: supabase_service_role_api_key_0p08
+    value: ''
+  - key: supabase_service_role_api_key_126a
+    value: ''
+  - key: supabase_service_role_api_key_0l46
+    value: ''
+  - key: supabase_service_role_api_key_0p12
+    value: ''
+  - key: supabase_service_role_api_key_13sp
+    value: ''
+  - key: supabase_service_role_api_key_0t89
+    value: ''
+  - key: supabase_service_role_api_key_0zty
+    value: ''
+  - key: supabase_service_role_api_key_17ot
+    value: ''
+  - key: supabase_service_role_api_key_0ndc
+    value: ''
+  - key: supabase_service_role_api_key_01mk
+    value: ''
+  - key: supabase_service_role_api_key_07bs
+    value: ''
+  - key: supabase_service_role_api_key_19tl
+    value: ''
+  - key: supabase_service_role_api_key_0uk7
+    value: ''
+  - key: supabase_service_role_api_key_0ogu
+    value: ''
+  - key: supabase_service_role_api_key_0heu
+    value: ''
+  - key: supabase_service_role_api_key_175g
+    value: ''
+  - key: supabase_service_role_api_key_05a2
+    value: ''
+  - key: supabase_service_role_api_key_17ph
+    value: ''
+  - key: supabase_service_role_api_key_13sl
+    value: ''
+  - key: supabase_service_role_api_key_0ca9
+    value: ''
+  - key: supabase_service_role_api_key_138i
+    value: ''
+  - key: supabase_service_role_api_key_00ba
+    value: ''
+  - key: supabase_service_role_api_key_1d9q
+    value: ''
+  - key: supabase_service_role_api_key_134z
+    value: ''
+  - key: supabase_service_role_api_key_0utu
+    value: ''
+  - key: supabase_service_role_api_key_0197
+    value: ''
+  - key: supabase_service_role_api_key_1e0n
+    value: ''
+  - key: supabase_service_role_api_key_0i2j
+    value: ''
+  - key: supabase_service_role_api_key_1431
+    value: ''
+  - key: supabase_service_role_api_key_0g58
+    value: ''
+  - key: supabase_service_role_api_key_05sg
+    value: ''
+  - key: supabase_service_role_api_key_1146
+    value: ''
+  - key: supabase_service_role_api_key_0yjc
+    value: ''
+  - key: supabase_service_role_api_key_10wp
+    value: ''
+  - key: supabase_service_role_api_key_0bjk
+    value: ''
+  - key: supabase_service_role_api_key_0w8b
+    value: ''
+  - key: supabase_service_role_api_key_0c0z
+    value: ''
+  - key: supabase_service_role_api_key_045j
+    value: ''
+  - key: supabase_service_role_api_key_05ol
+    value: ''
+  - key: supabase_service_role_api_key_0mhe
+    value: ''
+  - key: supabase_service_role_api_key_0nzo
+    value: ''
+  - key: supabase_service_role_api_key_0y5b
+    value: ''
+  - key: supabase_service_role_api_key_0vyv
+    value: ''
+  - key: supabase_service_role_api_key_0yt7
+    value: ''
+  - key: supabase_service_role_api_key_0g80
+    value: ''
+  - key: supabase_service_role_api_key_02h1
+    value: ''
+  - key: supabase_service_role_api_key_0qne
+    value: ''
+  - key: supabase_service_role_api_key_14ck
+    value: ''
+  - key: supabase_service_role_api_key_1d2q
+    value: ''
+  - key: supabase_service_role_api_key_07rx
+    value: ''
+  - key: supabase_service_role_api_key_0v59
+    value: ''
+  - key: supabase_service_role_api_key_1e6l
+    value: ''
+  - key: supabase_service_role_api_key_0d0r
+    value: ''
+  - key: bearer_token_0y8e
+    value: ''
+  - key: bearer_token_0abr
+    value: ''
+  - key: bearer_token_1c0o
+    value: ''
+  - key: auth_secret_0l11
+    value: ''
+color: 180
