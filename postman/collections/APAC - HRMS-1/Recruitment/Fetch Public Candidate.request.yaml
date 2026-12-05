@@ -1,6 +1,0 @@
-$kind: http-request
-url: "{{baseUrl}}recruitment-public/candidate/?token=of7uz3fteh1tc5hpncqms"
-method: GET
-queryParams:
-  token: of7uz3fteh1tc5hpncqms
-order: 10000

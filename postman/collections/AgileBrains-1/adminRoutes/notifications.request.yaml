@@ -1,8 +1,0 @@
-$kind: http-request
-url: http://34.117.134.91/api/notifications
-method: POST
-auth:
-  type: bearer
-  credentials:
-    token: "{{json_web_token_0jng}}"
-order: 6000

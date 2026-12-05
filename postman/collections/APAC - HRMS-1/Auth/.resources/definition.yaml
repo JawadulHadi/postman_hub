@@ -1,3 +1,0 @@
-$kind: collection
-description: "Endpoints for authentication and account lifecycle: login, activation, token validation, password reset, and logout. These requests are typically the entry points to acquire and refresh tokens used across the APAC APIs."
-order: 1000

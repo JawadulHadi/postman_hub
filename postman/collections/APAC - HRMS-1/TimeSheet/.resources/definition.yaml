@@ -1,3 +1,0 @@
-$kind: collection
-description: StartFragmentTimesheet module endpoints (import into the APAC collection or run standalone). Uses {{baseUrl}} (trailing slash) and {{token}} from the APAC-HRMS environment. Covers upload, paginated list (now includes \`pages\`), get, spreadsheet update (422 on failure), and soft delete.EndFragment
-order: 10000

@@ -1,9 +1,0 @@
-$kind: collection
-description: Health and token validation endpoints used to check service status and verify authentication tokens. These are useful for uptime checks, monitoring, and quick environment validation.
-auth:
-  - id: 643dfa06-d745-4359-90c4-a2d1312e89ae
-    type: bearer
-    name: bearer auth
-    credentials:
-      token: "{{token}}"
-order: 1000

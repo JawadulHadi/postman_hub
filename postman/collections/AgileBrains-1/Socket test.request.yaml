@@ -1,8 +1,0 @@
-$kind: http-request
-url: localhost:3080/api/socket
-method: POST
-auth:
-  type: bearer
-  credentials:
-    token: "{{auth_secret_1cwv}}"
-order: 15000

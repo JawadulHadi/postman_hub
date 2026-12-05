@@ -1,9 +1,0 @@
-$kind: http-request
-url: "{{baseUrl}}documents"
-method: GET
-auth:
-  type: bearer
-  credentials:
-    token: "{{token}}"
-examples: ./.resources/Get All Documents.resources/examples
-order: 2000

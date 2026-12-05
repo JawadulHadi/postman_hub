@@ -1,7 +1,0 @@
-$kind: collection
-description: Recruitment workflow endpoints for managing candidates, requesting additional or complete information, onboarding, archiving, and public-facing candidate interactions. Use this folder to exercise the full recruitment lifecycle in APAC.
-auth:
-  - id: 9e1b38cf-decd-4221-bfe8-8477b5b5eb93
-    type: bearer
-    name: bearer auth
-order: 8000

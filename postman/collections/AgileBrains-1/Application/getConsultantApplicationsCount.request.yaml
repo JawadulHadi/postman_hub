@@ -1,8 +1,0 @@
-$kind: http-request
-url: localhost:3080/api/getConsultantApplicationsCount
-method: POST
-auth:
-  type: bearer
-  credentials:
-    token: "{{supabase_service_role_api_key_17ms}}"
-order: 11000

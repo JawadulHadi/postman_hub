@@ -1,4 +1,0 @@
-$kind: http-request
-url: https://agilebrains.com
-method: GET
-order: 16000

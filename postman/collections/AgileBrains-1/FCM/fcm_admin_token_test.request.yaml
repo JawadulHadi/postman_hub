@@ -1,4 +1,0 @@
-$kind: http-request
-url: https://devserver.iagility.com/user/fcm_demo_message_admin
-method: POST
-order: 1000

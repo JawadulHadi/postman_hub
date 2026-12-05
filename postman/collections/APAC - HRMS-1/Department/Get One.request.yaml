@@ -1,6 +1,0 @@
-$kind: http-request
-url: "{{baseUrl}}departments/68d088ab52b91a26b1bf85ae"
-method: GET
-headers:
-  Authorization: Bearer your-token-here
-order: 2000

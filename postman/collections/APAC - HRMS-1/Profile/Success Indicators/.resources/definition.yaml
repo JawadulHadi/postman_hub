@@ -1,3 +1,0 @@
-$kind: collection
-description: Success indicator endpoints for adding or updating performance or success metrics associated with users. These APIs are typically used in performance management or evaluation workflows.
-order: 2000

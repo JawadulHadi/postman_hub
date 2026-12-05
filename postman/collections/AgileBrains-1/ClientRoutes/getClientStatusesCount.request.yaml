@@ -1,9 +1,0 @@
-$kind: http-request
-url: localhost:3080/api/getClientStatusesCount
-method: POST
-auth:
-  type: bearer
-  credentials:
-    token: "{{json_web_token_13pn}}"
-examples: ./.resources/getClientStatusesCount.resources/examples
-order: 30000

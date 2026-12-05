@@ -1,8 +1,0 @@
-$kind: http-request
-url: localhost:3080/api/seenall
-method: POST
-auth:
-  type: bearer
-  credentials:
-    token: "{{json_web_token_14cb}}"
-order: 7000

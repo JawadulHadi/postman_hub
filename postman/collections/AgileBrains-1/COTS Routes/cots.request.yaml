@@ -1,7 +1,0 @@
-$kind: http-request
-url: "{{Server 1}}/api/cots"
-method: GET
-headers:
-  Accept: "*/*"
-examples: ./.resources/cots.resources/examples
-order: 1000

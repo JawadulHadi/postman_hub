@@ -1,9 +1,0 @@
-$kind: collection
-description: Leave bank management endpoints for uploading, listing, and clearing leave records. Use this folder to manage bulk leave data and its lifecycle within the APAC system.
-auth:
-  - id: fdff42cd-862b-4f1d-afda-f4e47fea4a27
-    type: bearer
-    name: bearer auth
-    credentials:
-      token: "{{token}}"
-order: 7000

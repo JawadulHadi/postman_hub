@@ -1,3 +1,0 @@
-$kind: collection
-description: User administration endpoints for managing user entities and their associated profiles (create, update, fetch single or all users) and handling password changes. Use these for core user management workflows.
-order: 2000
