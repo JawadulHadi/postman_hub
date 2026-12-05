@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Marks the answer helpful / not helpful with an optional comment and attachment.
+
+  **Route:** `POST /hr-agent/answers/{{answer_id}}/feedback`
+
+  **Access:** Permission `can_view_company_resource`. Only your own answers.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Employee | Answer was correct | 200 "Feedback saved" |
+  | Employee | Answer missed a detail, attach screenshot | 200 (`feedback: not_helpful` + `attachment`) |
+  | Employee | Rate someone else answer | 403/404 |
+url: "{{base_url}}/hr-agent/answers/{{answer_id}}/feedback"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: feedback
+      value: helpful
+      description: helpful | not_helpful
+    - type: text
+      key: comment
+      value: Clear answer, thanks.
+      description: Optional, max 1000 chars
+    - type: file
+      key: attachment
+      src:
+        - ""
+      description: Optional screenshot / PDF / DOCX
+      disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 2000

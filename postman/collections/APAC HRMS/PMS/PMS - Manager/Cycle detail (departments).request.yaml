@@ -1,0 +1,61 @@
+$kind: http-request
+description: |-
+  Cycle and its departments with lead, completion, average and evaluation progress by employees (evaluated / in progress / not started). Filtered and paged on the server. `departmentOptions` always lists every department for the filter dropdown. Stores `pms_department_id`.
+
+  **Route:** `GET /pms/cycles/{{pms_year}}`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Find departments that are behind | 200 `departments`, `departmentOptions`, `pagination` |
+  | HR | One department only (departmentId) | 200, one row, `departmentOptions` still complete |
+url: "{{base_url}}/pms/cycles/{{pms_year}}?departmentId={{pms_department_id}}"
+method: GET
+queryParams:
+  - key: departmentId
+    value: "{{pms_department_id}}"
+    description: "The department filter: only this department"
+  - key: search
+    value: shahzaib
+    disabled: true
+    description: Department or team lead name contains this text
+  - key: page
+    value: "1"
+    disabled: true
+    description: Page number; send neither page nor limit to get everything
+  - key: limit
+    value: "10"
+    disabled: true
+    description: Items per page (1-100)
+  - key: include
+    value: dashboard
+    disabled: true
+    description: Also return the dashboard in the same response
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+
+      pm.test('Status is 200 or 404', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });
+
+      pm.test('Envelope reports success', function () { 
+          if (pm.response.code === 200) {
+              pm.expect(json).to.have.property('success', true); 
+          } else {
+              pm.expect(json).to.have.property('success', false);
+          }
+      });
+
+      { const v = pick("departments.0.departmentId", "departments.0._id", "departments.0.id"); if (v !== undefined) { pm.environment.set('pms_department_id', String(v)); } else { console.warn('Could not capture pms_department_id from the response'); } }
+      pm.test('Response time is less than 2s', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });
+      pm.test('Content-Type is application/json', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });
+    language: text/javascript
+examples: ./.resources/Cycle detail (departments).resources/examples
+order: 4000

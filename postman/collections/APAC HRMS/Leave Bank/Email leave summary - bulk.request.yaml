@@ -1,0 +1,46 @@
+$kind: http-request
+description: |-
+  Sends leave-bank emails to the listed employees (or to everyone if `employeeIds` is omitted).
+
+  **Route:** `POST /leavebank/emails/bulk`
+
+  **Access:** Permission `can_manage_leave_bank`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin | Notify specific employees after an import | 200/201 with sent / failed counts |
+  | HR Admin | Empty body -> email all users | Batched send to everyone - use with care |
+url: "{{base_url}}/leavebank/emails/bulk?year={{leave_year}}&month={{leave_month}}"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  - key: year
+    value: "{{leave_year}}"
+    description: Year
+  - key: month
+    value: "{{leave_month}}"
+    description: Month
+  - key: department
+    value: Solutions Delivery Team
+    disabled: true
+    description: Department (currently ignored)
+body:
+  type: json
+  content: |-
+    {
+      "employeeIds": [
+        "{{employee_id}}"
+      ],
+      "baseUrl": "{{frontend_url}}/leavebank"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 4000

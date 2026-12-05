@@ -1,0 +1,16 @@
+$kind: http-request
+url: localhost:36081/api/getAdmin
+method: GET
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+  user-Agent: Mozilla
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_12zw}}"
+settings:
+  disabledSystemHeaders: []
+examples: ./.resources/getAdmin.resources/examples
+order: 4000

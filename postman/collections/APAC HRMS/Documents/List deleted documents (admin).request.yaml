@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Soft-deleted documents awaiting restore or purge.
+
+  **Route:** `GET /documents/admin/deleted`
+
+  **Access:** Permission `can_view_company_resource`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin | Audit deletions | 200 paginated |
+url: "{{base_url}}/documents/admin/deleted?page=1&limit=10"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+    description: Page
+  - key: limit
+    value: "10"
+    description: Items per page (max 100)
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 7000

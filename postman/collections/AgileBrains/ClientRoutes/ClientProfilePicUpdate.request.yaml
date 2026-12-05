@@ -1,0 +1,16 @@
+$kind: http-request
+url: localhost:3080/api/ClientProfilePicUpdate
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: profile_pic
+      src:
+        - /E:/Personal Data/Trans/Pics/720x1560-Wallpaper-134--380x823.jpg
+      disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1buc}}"
+order: 26000

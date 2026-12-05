@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  Second candidate used for the archive example (onboarded candidates cannot be archived). Stores `candidate_archive_id`.
+
+  **Route:** `POST /recruitment/candidate`
+
+  **Access:** Permission `can_manage_candidates`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Recruiter | Applicant withdrew before onboarding | Created, later archived |
+url: "{{base_url}}/recruitment/candidate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{candidate_email_archive}}",
+      "firstName": "John",
+      "lastName": "Roe",
+      "jobTitle": "QA Engineer",
+      "department": "{{department_id}}",
+      "timingStart": "10:00 AM",
+      "timingEnd": "07:00 PM"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set('candidate_email_archive', 'candidate.archive.' + Date.now().toString().slice(-8) + '@mailinator.com');
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("_id", "id"); if (v !== undefined) { pm.environment.set('candidate_archive_id', String(v)); } else { console.warn('Could not capture candidate_archive_id from the response'); } }
+    language: text/javascript
+order: 3000

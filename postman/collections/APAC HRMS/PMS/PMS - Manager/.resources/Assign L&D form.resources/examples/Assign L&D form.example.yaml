@@ -1,0 +1,101 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/ld/assign"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "assessorId": "{{trainer_user_id}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "9"
+    Date: Fri, 13 Nov 2026 19:30:47 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "875"
+    ETag: W/"36b-yQv8gifQh3Yhk6K7oFtsknQwqKg"
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "type": "ld",
+          "status": "assigned",
+          "items": [
+            {
+              "id": "LnD1",
+              "title": "Learning Credit Completion & Training Attendance Track"
+            },
+            {
+              "id": "LnD2",
+              "title": "Punctuality for Training"
+            },
+            {
+              "id": "LnD3",
+              "title": "Training Program Participation"
+            },
+            {
+              "id": "LnD4",
+              "title": "Learning Adoption"
+            },
+            {
+              "id": "LnD5",
+              "title": "Behavior in Training"
+            }
+          ],
+          "includeRemarks": true,
+          "ratings": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "remarks": "",
+          "assignee": {
+            "id": "6933726253351f240239cb90",
+            "name": "L&D - Operations",
+            "role": "L&D",
+            "email": "learning.development@mailinator.com"
+          },
+          "assignedAt": "2026-11-13T19:30:48.779Z",
+          "publicToken": null,
+          "publicUrl": null,
+          "assessorName": "",
+          "assessmentDate": null,
+          "score": null,
+          "kpiScore": null,
+          "valuesScore": null,
+          "recommendedForPromotion": null,
+          "evaluatedAt": null,
+          "draftSavedAt": null
+        },
+        "message": "Assessment assigned successfully.",
+        "statusCode": 200,
+        "timestamp": "2026-11-13T19:30:49.121Z"
+      }
+order: 1000

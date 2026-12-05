@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Reviewer approves the statement or asks for changes.
+
+  **Route:** `PUT /profiles/mission-statement/{{member_user_id}}`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR / Team Lead (reviewer) | Approve the statement | 200, status APPROVED |
+  | HR / Team Lead (reviewer) | Send back with `status: SUGGEST_CHANGES` and `changesRequired` | 200 |
+
+  ### Notes
+  - status values: PENDING, APPROVED, SUGGEST_CHANGES.
+url: "{{base_url}}/profiles/mission-statement/{{member_user_id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "APPROVED",
+      "changesRequired": "None - well written."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 3000

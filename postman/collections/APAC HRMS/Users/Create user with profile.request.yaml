@@ -1,0 +1,61 @@
+$kind: http-request
+description: |-
+  Creates an account plus its profile and emails an activation code. A unique email / username is generated in the pre-request script.
+
+  **Route:** `POST /user/user`
+
+  **Access:** Permissions `can_manage_users` **and** `can_add_user`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin | Onboard a new employee | 200/201, `data.user._id`, activation email sent |
+  | HR Admin | Email or username already exists | 400 Bad Request |
+  | Member | Tries to create users | 403 Forbidden |
+
+  ### Notes
+  - Only fields from CreateUserProfileDto are accepted (`forbidNonWhitelisted`).
+  - `password` is optional and omitted here - the user sets it at activation.
+  - Valid roles: SUPER_ADMIN, COO, HR_ADMIN, HR, TRAINER, RECRUITER, TEAM_LEAD, MEMBER, REPORTING_LINE.
+url: "{{base_url}}/user/user"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{new_user_email}}",
+      "username": "{{new_user_username}}",
+      "role": "MEMBER",
+      "cell": "+923001234567",
+      "department": "{{department_id}}",
+      "permissions": [
+        "can_submit_request",
+        "can_view_company_resource"
+      ],
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "designation": "Software Engineer",
+      "contactNumber": "+923001234567",
+      "dateOfJoining": "2026-11-01",
+      "pmsEnabled": true,
+      "employmentType": "Employee",
+      "engagementType": "Client Facing"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      const s = Date.now().toString().slice(-8);
+      pm.environment.set('new_user_email', 'demo.user.' + s + '@mailinator.com');
+      pm.environment.set('new_user_username', 'demo.user.' + s);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("user._id", "user.id"); if (v !== undefined) { pm.environment.set('new_user_id', String(v)); } else { console.warn('Could not capture new_user_id from the response'); } }
+    language: text/javascript
+order: 5000

@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  Requests the caller may see: all for HR / Admin, own team for Team Lead, own for Member.
+
+  **Route:** `GET /requests/all`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR / COO | Review everything waiting for action | 200, paginated list |
+  | Team Lead | Approve my team requests | 200, only team requests |
+  | Member | See own requests only | 200 |
+url: "{{base_url}}/requests/all?status=PENDING&page=1&limit=10"
+method: GET
+queryParams:
+  - key: status
+    value: PENDING
+    description: PENDING, APPROVED, DISAPPROVED, IN_PROCESS, REJECTED, WITHDRAWN, COMPLETED
+  - key: page
+    value: "1"
+    description: Page number (default 1)
+  - key: limit
+    value: "10"
+    description: Items per page (default 10, max 100)
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_team_lead}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 5000

@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  Sets the dates on which reminder emails are sent for the cycle.
+
+  **Route:** `PUT /pms/cycles/2026/reminders`
+
+  **Access:** HR or `can_manage_pms`.
+
+  **Body:** `reminderDates` - array of `YYYY-MM-DD` strings.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Schedule reminders for pending assessments | 200, dates saved in `data.cycle.reminderDates` |
+url: "{{base_url}}/pms/cycles/2026/reminders"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "reminderDates": [
+            "2026-12-03",
+            "2026-12-04" 
+        ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+order: 1000

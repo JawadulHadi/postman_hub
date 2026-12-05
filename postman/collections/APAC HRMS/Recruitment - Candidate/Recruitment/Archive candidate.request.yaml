@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  Archives a candidate record (not allowed once onboarded).
+
+  **Route:** `DELETE /recruitment/archive/{{candidate_archive_id}}`
+
+  **Access:** Permission `can_manage_candidates`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Recruiter | Candidate declined | 200 archived |
+  | Recruiter | Candidate already onboarded | 400 |
+url: "{{base_url}}/recruitment/archive/{{candidate_archive_id}}"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 8000

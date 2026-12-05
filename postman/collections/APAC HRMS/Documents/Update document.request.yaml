@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  Changes title / category and optionally replaces the file.
+
+  **Route:** `PUT /documents/{{document_id}}`
+
+  **Access:** Permission `can_update_company_resource`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin | Rename or reclassify a document | 200 |
+  | HR Admin | Replace the PDF with a new version | 200 (send `file`) |
+url: "{{base_url}}/documents/{{document_id}}"
+method: PUT
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - ""
+      description: Optional replacement file
+      disabled: true
+    - type: text
+      key: title
+      value: Leave Policy 2026 (revised)
+      description: New title
+    - type: text
+      key: category
+      value: Public
+      description: Category
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 4000

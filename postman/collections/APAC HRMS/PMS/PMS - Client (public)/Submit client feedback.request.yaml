@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Client submits one rating (1-10) per KPI.
+
+  **Route:** `POST /pms-public/feedback/{{pms_client_token}}`
+
+  **Access:** Public token. 10 / minute.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Client | Rate the employee | 200 "Thank you, your feedback has been submitted." |
+  | Client | Submits twice | Rejected - already evaluated |
+
+  ### Notes
+  - Ratings count equals the number of client KPIs (3 in the demo).
+url: "{{base_url}}/pms-public/feedback/{{pms_client_token}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "ratings": [
+            9,
+            8,
+            10
+        ],
+        "remarks": "Responsive, proactive and easy to work with."
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Submit client feedback.resources/examples
+order: 2000

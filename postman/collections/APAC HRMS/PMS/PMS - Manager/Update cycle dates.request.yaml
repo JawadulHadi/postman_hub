@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Changes the cycle dates (status stays active).
+
+  **Route:** `PATCH /pms/cycles/{{pms_year}}`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Extend the cycle by a month | 200 |
+url: "{{base_url}}/pms/cycles/{{pms_year}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "startDate": "2026-01-01",
+      "endDate": "2026-12-31"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 2000

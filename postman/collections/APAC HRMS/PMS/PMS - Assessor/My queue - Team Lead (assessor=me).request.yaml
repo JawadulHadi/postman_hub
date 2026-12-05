@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  The same rows as GET /pms/my-assessments for one cycle and one form type, with the usual paging.
+
+  **Route:** `GET /pms/cycles/{{pms_year}}/forms/team_lead`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Team Lead | What do I still have to evaluate? | 200, only forms assigned to me |
+url: "{{base_url}}/pms/cycles/{{pms_year}}/forms/team_lead?assessor=me&status=assigned"
+method: GET
+queryParams:
+  - key: assessor
+    value: me
+    description: Only the forms you are the assessor of
+  - key: status
+    value: assigned
+    description: Waiting on you
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_team_lead}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/My queue - Team Lead (assessor=me).resources/examples
+order: 5000

@@ -1,0 +1,16 @@
+$kind: http-request
+url: localhost:5002/api/getActiveJobCount
+method: POST
+headers:
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+  User-Agent: Mozilla
+body:
+  type: text
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0hpc}}"
+examples: ./.resources/getActiveJobCount.resources/examples
+order: 2000

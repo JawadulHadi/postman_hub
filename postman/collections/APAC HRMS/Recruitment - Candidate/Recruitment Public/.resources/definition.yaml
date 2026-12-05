@@ -1,0 +1,3 @@
+$kind: collection
+description: Candidate-facing routes behind single-use token links. No JWT.
+order: 1000

@@ -1,0 +1,21 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/updatePortfolioConsultant
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: "{\r
+
+    \  \"Portfolio\": {\r
+
+    \    \"_id\": \"62ff802922bf390034992230\",\r
+
+    \    \"Portfolio_Title\": \"Job.pdf\"\r
+
+    \  }\r
+
+    }"
+examples: ./.resources/update portfolio consultant.resources/examples
+order: 9000

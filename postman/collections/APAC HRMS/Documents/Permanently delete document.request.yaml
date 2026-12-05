@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  **Irreversible** - removes the record and its GCS object.
+
+  **Route:** `DELETE /documents/admin/permanent/{{document_id}}`
+
+  **Access:** Permission `can_update_company_resource`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Super Admin / HR Admin | Legal retention period is over | 200, file gone from GCS |
+url: "{{base_url}}/documents/admin/permanent/{{document_id}}"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 10000

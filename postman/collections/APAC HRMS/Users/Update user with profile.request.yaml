@@ -1,0 +1,56 @@
+$kind: http-request
+description: |-
+  Updates account and profile fields of the demo user created above.
+
+  **Route:** `PUT /user/{{new_user_id}}`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Promote / change designation, toggle PMS enrolment | 200 with updated user |
+  | HR | Invalid enum (e.g. role) | 400 with validation message |
+
+  ### Notes
+  - The route currently has no permission guard (a TODO in the controller) - any signed-in user can call it. Treat as a known gap.
+url: "{{base_url}}/user/{{new_user_id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        //   "firstName": "Jane",
+        //   "lastName": "Doe-Smith",
+        //   "designation": "Senior Software Engineer",
+        //   "contactNumber": "+923001234568",
+        "pmsEnabled": true,
+        "employmentType": "Employee",
+        "engagementType": "Client Facing",
+        "permissions": [
+            "can_manage_my_request",
+            "can_manage_apac_requests",
+            "can_apac_comment_request",
+            "can_manage_my_wfh_request",
+            "can_manage_apac_wfh_request",
+            "can_comment_apac_wfh_request",
+            "can_view_leave_bank",
+            "can_manage_leave_bank",
+            "can_submit_request",
+            "can_view_company_resource",
+            "can_submit_wfh_request",
+            "can_take_pms_action"
+        ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Update user with profile.resources/examples
+order: 6000

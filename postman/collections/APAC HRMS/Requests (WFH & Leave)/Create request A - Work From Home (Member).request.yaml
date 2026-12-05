@@ -1,0 +1,56 @@
+$kind: http-request
+description: |-
+  Member asks to work from home on three dates. Stores `request_id`.
+
+  **Route:** `POST /requests`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Member | Plan next week from home | 201, status PENDING, first approval stage |
+  | Member | Dates already requested | 400 overlap |
+  | Member | More than 30 dates | 400 |
+
+  ### Notes
+  - `requestType` values: CASUAL, SICK, ANNUAL, MATERNITY, MARRIAGE, CHILD_DELIVERY, MEDICAL_EMERGENCY, COMPENSATORY_LEAVE, WORK_FROM_HOME, LATE_ARRIVAL, HALF_DAY, TRAINING.
+  - Dates are generated in the pre-request script (future weekdays).
+url: "{{base_url}}/requests"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "requestType": "WORK_FROM_HOME",
+      "requestedDates": [
+        "{{request_date_1}}",
+        "{{request_date_2}}",
+        "{{request_date_3}}"
+      ],
+      "reason": "Home internet installed; focused sprint work."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_member}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Generates five distinct future weekdays so repeated runs never overlap earlier requests
+      const start = new Date(); start.setUTCDate(start.getUTCDate() + 14 + Math.floor(Math.random() * 300));
+      const out = []; const cur = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate()));
+      while (out.length < 5) { cur.setUTCDate(cur.getUTCDate() + 1); const dow = cur.getUTCDay(); if (dow !== 0 && dow !== 6) out.push(cur.toISOString().slice(0, 10)); }
+      out.forEach(function (d, i) { pm.environment.set('request_date_' + (i + 1), d); });
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("_id", "id"); if (v !== undefined) { pm.environment.set('request_id', String(v)); } else { console.warn('Could not capture request_id from the response'); } }
+    language: text/javascript
+order: 1000

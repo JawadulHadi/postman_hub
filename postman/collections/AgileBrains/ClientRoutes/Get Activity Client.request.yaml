@@ -1,0 +1,8 @@
+$kind: http-request
+url: localhost:5001/api/actvities
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0eqh}}"
+order: 21000

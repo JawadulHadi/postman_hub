@@ -1,0 +1,29 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/adminDecliend
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \"Application\":\r
+
+    \ {\r
+
+    \        \"_id\": \"63d3ea1de621c70014edd8d3\",\r
+
+    \         \"JOBID\": \"63d3e6f5e621c70014edd89d\",\r
+
+    \          \"ConsaltantId\": \"63d3e850540ec30014fcb024\",\r
+
+    \          \"reason\": \"Not Interested, not availabe, not confirm\"\r
+
+    \r
+
+    \ }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{supabase_service_role_api_key_0322}}"
+order: 16000

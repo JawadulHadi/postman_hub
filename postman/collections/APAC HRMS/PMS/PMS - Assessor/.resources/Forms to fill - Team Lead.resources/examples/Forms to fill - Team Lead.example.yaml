@@ -1,0 +1,1475 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/forms/team_lead"
+  method: GET
+  queryParams:
+    - key: assessor
+      value: me
+      disabled: true
+      description: me = only the forms you are the assessor of
+    - key: status
+      value: assigned
+      disabled: true
+      description: assigned | evaluated
+    - key: page
+      value: "1"
+      disabled: true
+      description: Page number
+    - key: limit
+      value: "10"
+      disabled: true
+      description: Items per page
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "8"
+    Date: Thu, 12 Nov 2026 22:14:42 GMT
+    X-RateLimit-Reset: "3"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"4e6f-099m+hTGyhJmK6m6HwEsdWDWPgg"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "cycle": {
+            "year": 2026,
+            "title": "2026 APAC Performance",
+            "status": "active",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31",
+            "departmentsCount": 11,
+            "employeesCount": 52,
+            "serviceCount": 5,
+            "nonServiceCount": 47,
+            "assessmentsTotal": 161,
+            "assessmentsEvaluated": 0,
+            "assessmentsPending": 55,
+            "completion": 0,
+            "averageScore": null,
+            "employeesEvaluated": 0,
+            "employeesInProgress": 0,
+            "employeesNotStarted": 52,
+            "employeeCompletion": 0
+          },
+          "evaluations": [
+            {
+              "employee": {
+                "id": "68fa33333a50f116c73112c2",
+                "name": "Farin Baiq",
+                "designation": "Technical Product Lead",
+                "email": "fareen@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5047",
+                "avatarUrl": null,
+                "tier": null
+              },
+              "department": {
+                "id": "68d087a152b91a26b1bf857d",
+                "name": "JobsInGTA"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "submitted",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Meeting deadlines"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Ownership and initiative"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Communication"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Collaboration with the team"
+                  },
+                  {
+                    "id": "V5",
+                    "title": "Problem solving"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  10,
+                  8,
+                  8,
+                  9,
+                  8,
+                  7,
+                  9,
+                  7,
+                  8,
+                  7,
+                  8
+                ],
+                "remarks": "Handles pressure well and supports teammates.",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "COO",
+                  "email": null
+                },
+                "assignedAt": "2026-02-14T10:18:16.814Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "Muhammad Usman",
+                "assessmentDate": "2026-02-18",
+                "score": 8.17,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa39423a50f116c73114e6",
+                "name": "Nasir Ahmer",
+                "designation": "Assistant Team Lead Finance",
+                "email": "nahmer@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7017",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa39423a50f116c73114e6_1761233532014.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d0885b52b91a26b1bf85a0",
+                "name": "Finance"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Technical depth"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Reliability"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Mentoring and knowledge sharing"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Quality of work"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  10,
+                  9,
+                  10,
+                  10,
+                  8,
+                  10,
+                  9,
+                  9,
+                  9,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "COO",
+                  "email": null
+                },
+                "assignedAt": "2026-01-28T21:18:51.861Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "Muhammad Usman",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": "2026-02-03T22:38:31.447Z",
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa3ff83a50f116c73115fe",
+                "name": "Shahzeb Khan",
+                "designation": "Senior Team Lead - Recruitment",
+                "email": "skhan1@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4002",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa3ff83a50f116c73115fe_cropped-image_1783953004622.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "submitted",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Mentoring and knowledge sharing"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Quality of work"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Meeting deadlines"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Ownership and initiative"
+                  },
+                  {
+                    "id": "V5",
+                    "title": "Communication"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  8,
+                  6,
+                  7,
+                  7,
+                  7,
+                  8,
+                  9,
+                  8,
+                  6,
+                  7
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "COO",
+                  "email": null
+                },
+                "assignedAt": "2026-03-08T00:38:05.384Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "Muhammad Usman",
+                "assessmentDate": "2026-03-15",
+                "score": 7.42,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa40753a50f116c7311622",
+                "name": "Hina Shoukat",
+                "designation": "Acting Lead HR Admin",
+                "email": "hanna@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4082",
+                "avatarUrl": null,
+                "tier": null
+              },
+              "department": {
+                "id": "68d0873852b91a26b1bf8576",
+                "name": "Operations"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "submitted",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Communication"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Collaboration with the team"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Problem solving"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Technical depth"
+                  },
+                  {
+                    "id": "V5",
+                    "title": "Reliability"
+                  },
+                  {
+                    "id": "V6",
+                    "title": "Mentoring and knowledge sharing"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  6,
+                  8,
+                  8,
+                  8,
+                  7,
+                  8,
+                  7,
+                  7,
+                  6,
+                  8,
+                  7,
+                  9
+                ],
+                "remarks": "Consistently delivers good work and keeps the team informed.",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "Team Lead",
+                  "email": null
+                },
+                "assignedAt": "2026-05-11T08:09:07.017Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "Muhammad Usman",
+                "assessmentDate": "2026-05-13",
+                "score": 7.54,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa451e3a50f116c7311700",
+                "name": "Ebad Khan",
+                "designation": "Act. Lead Learning & Development",
+                "email": "ekhan@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-HR-6013",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa451e3a50f116c7311700_cropped-image_1767028322413.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d0873852b91a26b1bf8576",
+                "name": "Operations"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Reliability"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Mentoring and knowledge sharing"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Quality of work"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Meeting deadlines"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "Team Lead",
+                  "email": null
+                },
+                "assignedAt": "2026-02-14T13:05:02.033Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4a9b3a50f116c7311796",
+                "name": "Samrullah Nazir",
+                "designation": "Team Lead - Business Development",
+                "email": "ron@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": true,
+                "clientName": "Demo Client",
+                "employeeId": "MAS-CAN-4061",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa4a9b3a50f116c7311796_1762355442220.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "submitted",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Collaboration with the team"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Problem solving"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Technical depth"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Reliability"
+                  },
+                  {
+                    "id": "V5",
+                    "title": "Mentoring and knowledge sharing"
+                  },
+                  {
+                    "id": "V6",
+                    "title": "Quality of work"
+                  },
+                  {
+                    "id": "V7",
+                    "title": "Meeting deadlines"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  6,
+                  6,
+                  7,
+                  7,
+                  6,
+                  7,
+                  8,
+                  8,
+                  7,
+                  6,
+                  5,
+                  8,
+                  6
+                ],
+                "remarks": "Meets expectations; more initiative on new tasks would help.",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "COO",
+                  "email": null
+                },
+                "assignedAt": "2026-06-03T16:34:31.451Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "Muhammad Usman",
+                "assessmentDate": "2026-06-08",
+                "score": 6.71,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa57903a50f116c7311a4f",
+                "name": "Iftikhar Zulfiqar",
+                "designation": "Lead Admin",
+                "email": "izulfiqar@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7038",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa57903a50f116c7311a4f_1761238260906.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68efb5f4156089c620b75d35",
+                "name": "Admin"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "submitted",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Technical depth"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Reliability"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Mentoring and knowledge sharing"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Quality of work"
+                  },
+                  {
+                    "id": "V5",
+                    "title": "Meeting deadlines"
+                  },
+                  {
+                    "id": "V6",
+                    "title": "Ownership and initiative"
+                  },
+                  {
+                    "id": "V7",
+                    "title": "Communication"
+                  },
+                  {
+                    "id": "V8",
+                    "title": "Collaboration with the team"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  9,
+                  7,
+                  7,
+                  8,
+                  7,
+                  7,
+                  9,
+                  8,
+                  8,
+                  7,
+                  9,
+                  7,
+                  8,
+                  8
+                ],
+                "remarks": "Meets expectations; more initiative on new tasks would help.",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "COO",
+                  "email": null
+                },
+                "assignedAt": "2026-02-05T05:21:31.435Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "Muhammad Usman",
+                "assessmentDate": "2026-02-26",
+                "score": 7.8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa5d793a50f116c7311bcd",
+                "name": "Muzaffar Tahir",
+                "designation": "Lead Designer",
+                "email": "mtahir@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5016",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/document_68d5280ea98d09600d6e4ef5_1561194362604_1766590214967.jpeg",
+                "tier": null
+              },
+              "department": {
+                "id": "68efb7c3156089c620b75d56",
+                "name": "Graphic Designing"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "submitted",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Reliability"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Mentoring and knowledge sharing"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Quality of work"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Meeting deadlines"
+                  },
+                  {
+                    "id": "V5",
+                    "title": "Ownership and initiative"
+                  },
+                  {
+                    "id": "V6",
+                    "title": "Communication"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  7,
+                  8,
+                  9,
+                  7,
+                  8,
+                  9,
+                  7,
+                  8,
+                  6,
+                  7,
+                  9
+                ],
+                "remarks": "Clear improvement since the last review.",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "COO",
+                  "email": null
+                },
+                "assignedAt": "2026-03-27T05:34:20.636Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "Muhammad Usman",
+                "assessmentDate": "2026-04-04",
+                "score": 7.77,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa60d93a50f116c7311d5e",
+                "name": "Muhammad Umer Awan",
+                "designation": "Lead Product Owner",
+                "email": "mumer@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": true,
+                "clientName": "Umair Saeed",
+                "employeeId": "MAS-REC-3004",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa60d93a50f116c7311d5e_1761239935545.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d0892452b91a26b1bf85bc",
+                "name": "Solutions Delivery Team"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "submitted",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Meeting deadlines"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Ownership and initiative"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Communication"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Collaboration with the team"
+                  },
+                  {
+                    "id": "V5",
+                    "title": "Problem solving"
+                  },
+                  {
+                    "id": "V6",
+                    "title": "Technical depth"
+                  },
+                  {
+                    "id": "V7",
+                    "title": "Reliability"
+                  },
+                  {
+                    "id": "V8",
+                    "title": "Mentoring and knowledge sharing"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  6,
+                  7,
+                  7,
+                  5,
+                  6,
+                  6,
+                  6,
+                  7,
+                  7,
+                  6,
+                  5,
+                  7,
+                  5,
+                  7,
+                  6
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "COO",
+                  "email": null
+                },
+                "assignedAt": "2026-06-05T05:34:32.832Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "Muhammad Usman",
+                "assessmentDate": "2026-06-16",
+                "score": 6.2,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa6e2e3a50f116c731221a",
+                "name": "Ali Abbas",
+                "designation": "Team Lead - Business Development",
+                "email": "aabbas@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": true,
+                "clientName": "Northwind Traders",
+                "employeeId": "MAS-BD-2001",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa6e2e3a50f116c731221a_cropped-image_1782340907983.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d0880852b91a26b1bf8592",
+                "name": "BD USA"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Collaboration within the team"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Documentation quality"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Ownership of assigned tasks"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership to completion.",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace the unconventional",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "COO",
+                  "email": "musman@mailinator.com"
+                },
+                "assignedAt": "2026-11-12T22:09:41.826Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fb7c343a50f116c7312ed8",
+                "name": "Taimoor Mushtaq",
+                "designation": "Client Project Success Lead",
+                "email": "tbrown@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4095",
+                "avatarUrl": null,
+                "tier": null
+              },
+              "department": {
+                "id": "68d0873852b91a26b1bf8576",
+                "name": "Operations"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Communication"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Collaboration with the team"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Problem solving"
+                  },
+                  {
+                    "id": "V4",
+                    "title": "Technical depth"
+                  },
+                  {
+                    "id": "V5",
+                    "title": "Reliability"
+                  },
+                  {
+                    "id": "V6",
+                    "title": "Mentoring and knowledge sharing"
+                  },
+                  {
+                    "id": "V7",
+                    "title": "Quality of work"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  6,
+                  5,
+                  6,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "Team Lead",
+                  "email": null
+                },
+                "assignedAt": "2026-04-23T13:58:59.385Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "Muhammad Usman",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": "2026-05-02T05:30:11.689Z",
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "6adf8536edfff8fbafe7837e",
+                "name": "Mehreen Rizwan",
+                "designation": "Learning & Development Associate",
+                "email": "mehreen@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "EMP-APAC-H651",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_6adf8536edfff8fbafe7837e_cropped-image_1793046998256.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d0873852b91a26b1bf8576",
+                "name": "Operations"
+              },
+              "assessment": {
+                "type": "team_lead",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "V1",
+                    "title": "Collaboration with the team"
+                  },
+                  {
+                    "id": "V2",
+                    "title": "Problem solving"
+                  },
+                  {
+                    "id": "V3",
+                    "title": "Technical depth"
+                  },
+                  {
+                    "id": "CV1",
+                    "title": "Take ownership",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV2",
+                    "title": "Commit to customer success",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV3",
+                    "title": "Embrace unconventional solutions",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV4",
+                    "title": "Strive for greatness",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV5",
+                    "title": "Build trust",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV6",
+                    "title": "Win together",
+                    "group": "core_value"
+                  },
+                  {
+                    "id": "CV7",
+                    "title": "Keep it simple",
+                    "group": "core_value"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "role": "Team Lead",
+                  "email": null
+                },
+                "assignedAt": "2026-01-20T01:07:52.240Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            }
+          ],
+          "pagination": {
+            "total": 12,
+            "page": 1,
+            "limit": 12,
+            "totalPages": 1
+          }
+        },
+        "message": "Operation completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-11-12T22:14:47.335Z"
+      }
+order: 1000

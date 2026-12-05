@@ -1,0 +1,31 @@
+$kind: http-request
+description: "As per the requirment consultant_profile can only be multiple types...other file fieldswill be singal file "
+url: localhost:3080/api/updateconsultantappliedjOb
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: "*/*"
+  Origin: https://www.agilebrains.com
+body:
+  type: urlencoded
+  content:
+    - key: consaltant
+      value: |-
+        {
+        "is_signUp":false,
+        "is_applied": true
+        }
+    - key: profile_status
+      value: "10"
+      disabled: true
+    - key: JOB_ID
+      value: 657931ba26414d3be8651cef
+    - key: ""
+      value: ""
+      disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_10ms}}"
+examples: ./.resources/update consultant applied jOb.resources/examples
+order: 37000

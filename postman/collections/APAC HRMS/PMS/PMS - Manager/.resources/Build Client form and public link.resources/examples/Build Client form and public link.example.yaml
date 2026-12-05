@@ -1,0 +1,97 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/client/form"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "kpis": [
+          "Collaboration within the team",
+          "Documentation quality",
+          "Ownership of assigned tasks"
+        ],
+        "clientName": "Northwind Traders",
+        "clientEmail": "jhadi@apac.microagility.com"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "9"
+    Date: Thu, 12 Nov 2026 22:11:03 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "783"
+    ETag: W/"30f-PpKfnSqY37TvkWE96U9lQJWa9n8"
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "type": "client",
+          "status": "assigned",
+          "items": [
+            {
+              "id": "C1",
+              "title": "Collaboration within the team"
+            },
+            {
+              "id": "C2",
+              "title": "Documentation quality"
+            },
+            {
+              "id": "C3",
+              "title": "Ownership of assigned tasks"
+            }
+          ],
+          "includeRemarks": true,
+          "ratings": [
+            null,
+            null,
+            null
+          ],
+          "remarks": "",
+          "assignee": {
+            "id": null,
+            "name": "Northwind Traders",
+            "role": "Client",
+            "email": "jhadi@apac.microagility.com"
+          },
+          "assignedAt": "2026-11-12T22:11:06.422Z",
+          "publicToken": "PC7UnQMS",
+          "publicUrl": "https://apac-dev.agilebrains.com/pms-feedback/PC7UnQMS",
+          "assessorName": "",
+          "assessmentDate": null,
+          "score": null,
+          "kpiScore": null,
+          "valuesScore": null,
+          "recommendedForPromotion": null,
+          "evaluatedAt": null,
+          "draftSavedAt": null
+        },
+        "message": "Assessment form generated successfully.",
+        "statusCode": 200,
+        "timestamp": "2026-11-12T22:11:06.776Z"
+      }
+order: 1000

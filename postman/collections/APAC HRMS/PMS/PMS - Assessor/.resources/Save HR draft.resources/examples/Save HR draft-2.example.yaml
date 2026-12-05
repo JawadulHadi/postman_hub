@@ -1,0 +1,140 @@
+$kind: http-example
+name: Save HR draft
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/hr/draft"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "ratings": [
+              8,
+              7,
+              null,
+              9,
+              8,
+              7,
+              8,
+              null,
+              9,
+              10
+          ],
+          "remarks": "In progress - still collecting feedback."
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "9"
+    Date: Fri, 13 Nov 2026 19:28:49 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"41c-VqPW0ldaoB1pywhFEE1oIMDfiIE"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "type": "hr",
+          "status": "assigned",
+          "items": [
+            {
+              "id": "CC1",
+              "title": "Grounded confidence"
+            },
+            {
+              "id": "CC2",
+              "title": "Kindness and Respect"
+            },
+            {
+              "id": "CC3",
+              "title": "Passion & Commitment"
+            },
+            {
+              "id": "CC4",
+              "title": "Articulate Communication"
+            },
+            {
+              "id": "CC5",
+              "title": "Dependability"
+            },
+            {
+              "id": "CC6",
+              "title": "Flexibility and agility"
+            },
+            {
+              "id": "CC7",
+              "title": "Teamwork"
+            },
+            {
+              "id": "CC8",
+              "title": "Trustworthiness & Integrity"
+            },
+            {
+              "id": "CC9",
+              "title": "Punctuality"
+            },
+            {
+              "id": "CC10",
+              "title": "Policy Adherence"
+            }
+          ],
+          "includeRemarks": true,
+          "ratings": [
+            8,
+            7,
+            null,
+            9,
+            8,
+            7,
+            8,
+            null,
+            9,
+            10
+          ],
+          "remarks": "In progress - still collecting feedback.",
+          "assignee": {
+            "id": "68de5e08d4105ceba857cb51",
+            "name": "HR Department",
+            "role": "HR",
+            "email": "hr.isb@mailinator.com"
+          },
+          "assignedAt": "2026-11-13T19:26:52.005Z",
+          "publicToken": null,
+          "publicUrl": null,
+          "assessorName": "",
+          "assessmentDate": null,
+          "score": null,
+          "kpiScore": null,
+          "valuesScore": null,
+          "recommendedForPromotion": null,
+          "evaluatedAt": null,
+          "draftSavedAt": "2026-11-13T19:28:52.244Z"
+        },
+        "message": "Draft saved.",
+        "statusCode": 200,
+        "timestamp": "2026-11-13T19:28:52.606Z"
+      }
+order: 3000

@@ -1,0 +1,3 @@
+$kind: collection
+description: Login for every demo persona, token handling, password recovery and activation. Auth routes are throttled (5/min). Logout is in the last folder so it does not end your session early.
+order: 2000

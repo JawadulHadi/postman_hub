@@ -1,0 +1,50 @@
+$kind: http-request
+description: |-
+  Team lead and members with the status of each form. Members are filtered and paged on the server; the department summary still counts everyone.
+
+  **Route:** `GET /pms/cycles/{{pms_year}}/departments/{{pms_department_id}}`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Chase pending forms in one team (progress=in_progress) | 200, `members` + `pagination` |
+  | HR | Find the A players of a team (tier=A) | 200 |
+url: "{{base_url}}/pms/cycles/{{pms_year}}/departments/{{pms_department_id}}"
+method: GET
+queryParams:
+  - key: search
+    value: ""
+    disabled: true
+    description: Name, email or employee id contains this text
+  - key: tier
+    value: A
+    disabled: true
+    description: A | B1 | B2 | C
+  - key: progress
+    value: in_progress
+    disabled: true
+    description: evaluated | in_progress | not_started
+  - key: page
+    value: "1"
+    disabled: true
+    description: Page number
+  - key: limit
+    value: "10"
+    disabled: true
+    description: Members per page (1-100)
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Department detail.resources/examples
+order: 6000

@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{Server 1}}/api/addpictureidprof"
+  method: POST
+  headers:
+    Content-Type: multipart/form-data
+    Accept: "*/*"
+  body:
+    type: formdata
+    content:
+      - type: text
+        key: idtype
+        value: cnic
+      - type: file
+        key: idpic
+        src: []
+      - type: text
+        key: " fileorginalName"
+        value: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

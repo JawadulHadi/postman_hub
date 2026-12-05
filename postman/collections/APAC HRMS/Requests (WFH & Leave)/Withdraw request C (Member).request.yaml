@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Owner withdraws a request that is still pending.
+
+  **Route:** `PUT /requests/{{request_id_3}}/withdraw`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Member | Plans changed - withdraw before approval | 200 "Withdrawn successfully", status WITHDRAWN |
+  | Member | Request already approved | 400 cannot withdraw |
+url: "{{base_url}}/requests/{{request_id_3}}/withdraw"
+method: PUT
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_member}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 13000

@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Negative test: validation rejects an empty body (global ValidationPipe).
+
+  **Route:** `POST /auth/login`
+
+  **Access:** Public.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Frontend developer | Submit the form with empty fields | 400 with the validation messages (Username is required / Password is required) |
+url: "{{base_url}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 400', function () { pm.expect(pm.response.code).to.be.oneOf([400]); });
+      pm.test('Error envelope has a message', function () { pm.expect(json).to.have.property('message'); });
+    language: text/javascript
+order: 9000

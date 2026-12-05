@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  One department with team lead details.
+
+  **Route:** `GET /departments/{{department_id}}`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Any employee | Open a department page | 200 `department` |
+  | Unknown id | Id not found | Service error (see ApiResponse in controller) |
+url: "{{base_url}}/departments/{{department_id}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 2000

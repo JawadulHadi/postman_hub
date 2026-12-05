@@ -1,0 +1,3 @@
+$kind: collection
+description: "Candidate pipeline for recruiters / HR. All routes need `can_manage_candidates`. Flow: add > request clarification > (candidate submits via 13 · Public) > request personal info > (candidate submits) > complete > onboard."
+order: 2000

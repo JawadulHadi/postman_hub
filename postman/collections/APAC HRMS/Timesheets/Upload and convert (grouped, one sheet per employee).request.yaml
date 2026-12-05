@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  Same as upload but produces a multi-tab workbook with one worksheet per employee.
+
+  **Route:** `POST /timesheets/upload-grouped`
+
+  **Access:** Permission `can_manage_timesheets`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Payroll / HR | Per-employee tabs for review | 201 `downloadUrl` |
+  | Payroll / HR | Unreadable file | 422 |
+url: "{{base_url}}/timesheets/upload-grouped"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - ""
+      description: PDF, DOCX, XLSX (first sheet), XLS, PNG or JPG, max 20 MB
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("id"); if (v !== undefined) { pm.environment.set('timesheet_id', String(v)); } else { console.warn('Could not capture timesheet_id from the response'); } }
+    language: text/javascript
+order: 2000

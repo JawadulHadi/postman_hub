@@ -1,0 +1,71 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/pms/cycles"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "year": {{pms_year}},
+        "startDate": "2026-01-01",
+        "endDate": "2026-12-31"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "201"
+    server: nginx/1.18.0 (Ubuntu)
+    date: Fri, 13 Nov 2026 18:51:06 GMT
+    content-type: application/json; charset=utf-8
+    content-length: "524"
+    content-security-policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    cross-origin-opener-policy: same-origin
+    cross-origin-resource-policy: same-origin
+    origin-agent-cluster: ?1
+    referrer-policy: no-referrer
+    strict-transport-security: max-age=31536000; includeSubDomains
+    x-content-type-options: nosniff
+    x-dns-prefetch-control: off
+    x-download-options: noopen
+    x-frame-options: SAMEORIGIN
+    x-permitted-cross-domain-policies: none
+    x-xss-protection: "0"
+    x-ratelimit-limit: "10"
+    x-ratelimit-remaining: "9"
+    x-ratelimit-reset: "60"
+    vary: Origin, Accept-Encoding
+    access-control-allow-credentials: "true"
+    etag: W/"20c-zKW2DKyE/OvBGCxby9L1xmNQwDo"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "year": 2025,
+          "title": "2025 APAC Performance",
+          "status": "active",
+          "startDate": "2026-01-01",
+          "endDate": "2026-12-31",
+          "departmentsCount": 11,
+          "employeesCount": 52,
+          "serviceCount": 5,
+          "nonServiceCount": 47,
+          "assessmentsTotal": 161,
+          "assessmentsEvaluated": 0,
+          "assessmentsPending": 0,
+          "completion": 0,
+          "averageScore": null,
+          "employeesEvaluated": 0,
+          "employeesInProgress": 0,
+          "employeesNotStarted": 52,
+          "employeeCompletion": 0
+        },
+        "message": "Performance cycle created successfully.",
+        "statusCode": 201,
+        "timestamp": "2026-11-13T18:51:06.683Z"
+      }
+order: 1000

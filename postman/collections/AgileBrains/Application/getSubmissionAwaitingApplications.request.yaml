@@ -1,0 +1,8 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/getSubmissionAwaitingApplications
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11b0}}"
+order: 12000

@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: localhost:3080/api/updateConsultantPersonalInformations
+  method: POST
+  headers:
+    Content-Type: multipart/form-data
+    Accept: "*/*"
+    Origin: https://www.agilebrains.com
+  body:
+    type: urlencoded
+    content:
+      - key: consaltant
+        value: |-
+          {
+          "is_applied": "false",
+          "is_signUp": "true"
+          }
+      - key: profile_status
+        value: "10"
+        disabled: true
+      - key: JOB_ID
+        value: 657165aa3ba77900150792f7
+        disabled: true
+      - key: ""
+        value: ""
+        disabled: true
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

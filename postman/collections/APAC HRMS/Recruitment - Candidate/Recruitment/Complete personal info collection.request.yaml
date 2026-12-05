@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Marks the document collection complete once everything was received.
+
+  **Route:** `POST /recruitment/complete-info/{{candidate_id}}`
+
+  **Access:** Permission `can_manage_candidates`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Recruiter | All documents verified | 200 candidate moves on |
+url: "{{base_url}}/recruitment/complete-info/{{candidate_id}}"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 6000

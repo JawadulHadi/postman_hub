@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  A user who cannot log in sends a request using their registered email.
+
+  **Route:** `POST /support`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Locked-out employee | Cannot sign in, needs help | 201 "Request Submitted Successfully" |
+  | Locked-out employee | Email not registered | Rejected by the service |
+url: "{{base_url}}/support"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{support_email}}",
+      "body": "I cannot sign in after my password reset. Please check my account status."
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  Negative test: Team Lead remarks are required.
+
+  **Route:** `POST /pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/team_lead/submit`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Team Lead | Tries to evaluate without remarks | 400 "Remarks are required." |
+url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/team_lead/submit"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ratings": [
+        9,
+        8,
+        9,
+        8,
+        9,
+        10,
+        9,
+        8,
+        9,
+        9
+      ],
+      "recommendedForPromotion": false
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_team_lead}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 400', function () { pm.expect(pm.response.code).to.be.oneOf([400]); });
+      pm.test('Error envelope has a message', function () { pm.expect(json).to.have.property('message'); });
+    language: text/javascript
+order: 12000

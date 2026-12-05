@@ -1,0 +1,13 @@
+$kind: http-request
+url: https://server.agilebrains.com/api/getAllApprovedConsaltantList
+method: POST
+headers:
+  Origin: https://www.agilebrains.com
+body:
+  type: json
+  content: "{\r\n    \"skip\":0\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1cpl}}"
+order: 56000

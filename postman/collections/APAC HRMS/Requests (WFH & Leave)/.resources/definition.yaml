@@ -1,0 +1,3 @@
+$kind: collection
+description: "Multi-level approval workflow: member creates, then HR / Team Lead / COO / Super Admin act depending on `currentStage`. Run the creates first - they store request ids."
+order: 8000

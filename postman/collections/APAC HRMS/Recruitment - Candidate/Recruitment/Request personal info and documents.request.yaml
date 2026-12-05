@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Generates the personal-information / documents form link. Stores `candidate_personal_token`.
+
+  **Route:** `POST /recruitment/personal-info/{{candidate_id}}`
+
+  **Access:** Permission `can_manage_candidates`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Recruiter | Candidate accepted the offer terms | 200 `token`, `copyLink` |
+
+  ### Notes
+  - Run after the candidate submitted the clarification form.
+url: "{{base_url}}/recruitment/personal-info/{{candidate_id}}"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("token"); if (v !== undefined) { pm.environment.set('candidate_personal_token', String(v)); } else { console.warn('Could not capture candidate_personal_token from the response'); } }
+    language: text/javascript
+order: 5000

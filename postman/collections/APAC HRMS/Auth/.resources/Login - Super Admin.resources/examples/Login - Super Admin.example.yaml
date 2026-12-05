@@ -1,0 +1,149 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/auth/login"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "username": "{{sa_username}}",
+        "password": "{{sa_password}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "5"
+    X-RateLimit-Remaining: "3"
+    Date: Thu, 12 Nov 2026 21:52:16 GMT
+    X-RateLimit-Reset: "5"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"fc4-uXV0rbctQwsqcxn7HURN3kKvngM"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGQ1MjgwZWE5OGQwOTYwMGQ2ZTRlZjUiLCJyb2xlIjoiU1VQRVJfQURNSU4iLCJlbWFpbCI6InN1cGVyQG1haWxpbmF0b3IuY29tIiwicGVybWlzc2lvbnMiOlsiY2FuX21hbmFnZV9teV9yZXF1ZXN0IiwiY2FuX21hbmFnZV9teV93ZmhfcmVxdWVzdCIsImNhbl9tYW5hZ2VfYXBhY19yZXF1ZXN0cyIsImNhbl9tYW5hZ2VfYXBhY193ZmhfcmVxdWVzdCIsImNhbl9hcGFjX2FwcHJvdmVfcmVxdWVzdCIsImNhbl9hcHByb3ZlX2FwYWNfd2ZoX3JlcXVlc3QiLCJjYW5fYXBhY19kaXNhcHByb3ZlX3JlcXVlc3QiLCJjYW5fZGlzYXBwcm92ZV9hcGFjX3dmaF9yZXF1ZXN0IiwiY2FuX2FwYWNfY29tbWVudF9yZXF1ZXN0IiwiY2FuX2NvbW1lbnRfYXBhY193ZmhfcmVxdWVzdCIsImNhbl9tYW5hZ2VfdXNlcnMiLCJjYW5fYWRkX3VzZXIiLCJjYW5fdXBkYXRlX3VzZXIiLCJjYW5fZGVsZXRlX3VzZXIiLCJjYW5fdmlld19sZWF2ZV9iYW5rIiwiY2FuX21hbmFnZV9sZWF2ZV9iYW5rIiwiY2FuX21hbmFnZV9jYW5kaWRhdGVzIiwiY2FuX3ZpZXdfY29tcGFueV9yZXNvdXJjZSIsImNhbl9hZGRfY29tcGFueV9yZXNvdXJjZSIsImNhbl91cGRhdGVfY29tcGFueV9yZXNvdXJjZSIsImNhbl9kZWxldGVfY29tcGFueV9yZXNvdXJjZSIsImNhbl9tYW5hZ2VfZGVwYXJ0bWVudHMiLCJjYW5fbWFuYWdlX2l0X3JlcXVlc3RzIiwiY2FuX21hbmFnZV9sZF9yZXF1ZXN0cyIsImNhbl9tYW5hZ2VfdGFza3MiLCJjYW5fdmlld19yZXBvcnRzIiwiY2FuX2V4cG9ydF9yZXBvcnRzIiwiY2FuX21hbmFnZV9zdXBwb3J0IiwiY2FuX21hbmFnZV90aW1lc2hlZXRzIiwiY2FuX21hbmFnZV9wbXMiXSwiaWF0IjoxNzk0NTIwMzM3fQ.L-u1qMpOoDi2ciFKFLq1vieRmlyT2va39mTGkGd7NU0",
+          "user": {
+            "_id": "68d5280ea98d09600d6e4ef5",
+            "fullName": "System Administrator",
+            "employeeId": "EMP-SYSTEM-001",
+            "email": "super@mailinator.com",
+            "designation": "System Administrator",
+            "role": "Super Admin",
+            "displayRole": "Super Admin",
+            "status": "Active",
+            "cell": "923000000000",
+            "isVerified": true,
+            "lastActivatedAt": "2025-09-25T11:33:03.493Z",
+            "profile": {
+              "_id": "68d5280fa98d09600d6e4ef7",
+              "userId": "68d5280ea98d09600d6e4ef5",
+              "employeeId": "EMP-SYSTEM-001",
+              "designation": "System Administrator",
+              "fullName": "System Administrator",
+              "firstName": "System",
+              "lastName": "Administrator",
+              "email": "super@mailinator.com",
+              "role": "Super Admin",
+              "status": "Active",
+              "contactNumber": "923000000000",
+              "profilePicture": {
+                "_id": "6ace8639e5b44f42b94e30c5",
+                "url": "https://storage.googleapis.com/iagility-apac/profile_pic_68d5280ea98d09600d6e4ef5_cropped-image_1791919673446.jpg",
+                "name": "cropped-image.jpg",
+                "category": "profile_picture",
+                "uploadedAt": "2026-10-13T19:27:53.897Z",
+                "createdAt": "2026-10-13T19:27:53.898Z",
+                "updatedAt": "2026-10-13T19:27:53.898Z"
+              },
+              "pmsEnabled": false,
+              "missionStatement": {
+                "statement": "",
+                "status": ""
+              },
+              "documents": []
+            },
+            "department": {
+              "_id": "68e032fc272c2d324a7d646d",
+              "name": "APAC Systems Support",
+              "description": "APAC Management Portal Super Admin team responsible for overall system maintenance, user management, and operational integrity of the APAC Management System. This team has full administrative privileges across all departments and functions.",
+              "isActive": true,
+              "teamLead": "68d5280ea98d09600d6e4ef5",
+              "teamLeadDetail": {
+                "fullName": "Systems Support",
+                "firstName": "Systems",
+                "lastName": "Support",
+                "username": "System_Administrator",
+                "designation": "System Administrator",
+                "email": "super@mailinator.com",
+                "role": "Super Admin",
+                "userId": "68d5280ea98d09600d6e4ef5"
+              },
+              "createdAt": "2025-10-03T20:33:00.499Z",
+              "updatedAt": "2025-10-03T20:33:00.499Z"
+            },
+            "permissions": [
+              "can_manage_my_request",
+              "can_manage_my_wfh_request",
+              "can_manage_apac_requests",
+              "can_manage_apac_wfh_request",
+              "can_apac_approve_request",
+              "can_approve_apac_wfh_request",
+              "can_apac_disapprove_request",
+              "can_disapprove_apac_wfh_request",
+              "can_apac_comment_request",
+              "can_comment_apac_wfh_request",
+              "can_manage_users",
+              "can_add_user",
+              "can_update_user",
+              "can_delete_user",
+              "can_view_leave_bank",
+              "can_manage_leave_bank",
+              "can_manage_candidates",
+              "can_view_company_resource",
+              "can_add_company_resource",
+              "can_update_company_resource",
+              "can_delete_company_resource",
+              "can_manage_departments",
+              "can_manage_it_requests",
+              "can_manage_ld_requests",
+              "can_manage_tasks",
+              "can_view_reports",
+              "can_export_reports",
+              "can_manage_support",
+              "can_manage_timesheets",
+              "can_manage_pms"
+            ],
+            "loginCount": 401,
+            "createdAt": "2025-09-25T11:31:26.888Z",
+            "updatedAt": "2026-11-12T16:48:22.048Z"
+          }
+        },
+        "message": "🎉 Welcome back! Great to see you again.",
+        "statusCode": 200,
+        "timestamp": "2026-11-12T21:52:17.733Z"
+      }
+order: 1000

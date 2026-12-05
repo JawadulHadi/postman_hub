@@ -8,6 +8,8 @@ cloudResources:
     ../postman/collections/Iagility: 31569104-5429a37c-7e5d-4def-861d-1ee10ed17b18
     ../postman/collections/Talentnix - ATS: 31569104-240c3b57-a179-4ad0-b572-a6083fe9af01
     ../postman/collections/APAC - Documented Endpoints: 31569104-aa79b90e-0fad-44ef-a88c-2b99dd3e7389
+    ../postman/collections/APAC HRMS: f75d2f69-cf2d-47de-a763-69a99da470f7
+    ../postman/collections/AgileBrains: a150c240-0cdb-4959-9ae0-08f0ddb9cc97
   environments:
     ../postman/environments/APAC-HRMS-3200.environment.yaml: 31569104-3586405e-6a50-4541-8d47-c46ae30f227b
     ../postman/environments/APAC-HRMS-DEV.environment.yaml: 31569104-121ade24-44b7-4bea-a021-388ce5ea2863

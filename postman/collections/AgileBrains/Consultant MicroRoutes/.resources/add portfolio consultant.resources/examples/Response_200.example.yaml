@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: https://devserver.iagility.com/api/addPortfolioConsultant
+  method: POST
+  headers:
+    Content-Type: multipart/form-data
+    Accept: "*/*"
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: consultant_profile
+        src:
+          - /E:/Personal Data/Trans/Pics/120315464_680075159278212_4857735015688721003_n.jpg
+      - type: text
+        key: PortFolio_Title
+        value: Jawad July
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

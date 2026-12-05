@@ -1,0 +1,33 @@
+$kind: http-request
+url: https://server.iagility.com/api/SaveSubmission
+method: POST
+headers:
+  Origin: https://www.iagility.com
+body:
+  type: json
+  content: "{\r
+
+    \    \"Submission\": {\r
+
+    \        \"availbility\": \"1 Week\",\r
+
+    \        \"bill_rate\": \"20\",\r
+
+    \        \"interview_availability\": \"Sunday\",\r
+
+    \        \"JOBID\": \"6471ad47fece5d0014465e60\",\r
+
+    \        \"applicationid\": \"6471b044fece5d0014465e76\",\r
+
+    \        \"adminId\": \"614584409e95093930d145f6\",\r
+
+    \        \"consultantId\": \"6471ad908de6b80014a52da5\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0kju}}"
+order: 13000

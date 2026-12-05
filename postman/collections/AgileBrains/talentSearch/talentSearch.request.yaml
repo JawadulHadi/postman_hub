@@ -1,0 +1,20 @@
+$kind: http-request
+url: localhost:3080/api/talentSearch
+method: POST
+headers:
+  - key: Origin
+    value: https://www.iagility.com
+    disabled: true
+body:
+  type: json
+  content: |-
+    {
+        "qurey": {          
+           "Location": "Singapore"
+        }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0qf7}}"
+order: 1000

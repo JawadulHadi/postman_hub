@@ -1,0 +1,4706 @@
+$kind: http-example
+name: Forms to fill - HR
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/forms/hr"
+  method: GET
+  queryParams:
+    - key: search
+      value: ""
+      disabled: true
+      description: Employee name, email or employee id contains this text
+    - key: departmentId
+      value: "{{pms_department_id}}"
+      disabled: true
+      description: The department filter
+    - key: status
+      value: assigned
+      disabled: true
+      description: assigned = waiting on the assessor | evaluated = done
+    - key: assessor
+      value: me
+      disabled: true
+      description: me = only the forms you are the assessor of (your queue)
+    - key: page
+      value: "1"
+      disabled: true
+      description: Page number; send neither page nor limit to get everything
+    - key: limit
+      value: "10"
+      disabled: true
+      description: Items per page (1-100)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "9"
+    Date: Fri, 13 Nov 2026 19:16:18 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"fe2a-sz+zQBgR0+5FX78Jf3nxLjRSoRI"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "cycle": {
+            "year": 2026,
+            "title": "2026 APAC Performance",
+            "status": "active",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31",
+            "departmentsCount": 11,
+            "employeesCount": 52,
+            "serviceCount": 6,
+            "nonServiceCount": 46,
+            "assessmentsTotal": 162,
+            "assessmentsEvaluated": 100,
+            "assessmentsPending": 48,
+            "completion": 62,
+            "averageScore": 7.76,
+            "employeesEvaluated": 27,
+            "employeesInProgress": 10,
+            "employeesNotStarted": 15,
+            "employeeCompletion": 52
+          },
+          "evaluations": [
+            {
+              "employee": {
+                "id": "68fa33333a50f116c73112c2",
+                "name": "Farin Baiq",
+                "designation": "Technical Product Lead",
+                "email": "fareen@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5047",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087a152b91a26b1bf857d",
+                "name": "JobsInGTA"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9
+                ],
+                "remarks": "Consistently delivers good work and keeps the team informed.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-31T21:58:09.053Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-06-17",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-06-17T23:45:12.018Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa33eb3a50f116c73112d4",
+                "name": "Muhammad Maroof",
+                "designation": "Sr. Full Stack Consultant",
+                "email": "mmaroof@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5028",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087a152b91a26b1bf857d",
+                "name": "JobsInGTA"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8
+                ],
+                "remarks": "Strong progress this year; keep building on it.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-10T14:55:50.778Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-03-02",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-03-02T07:23:00.410Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa34403a50f116c73112e6",
+                "name": "Saud Khan",
+                "designation": "Associate Front-End Developer",
+                "email": "skhan@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5112",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087a152b91a26b1bf857d",
+                "name": "JobsInGTA"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-01-06T11:02:23.651Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa347d3a50f116c73112f8",
+                "name": "Muhammad Bilal",
+                "designation": "Sr. Frontend Developer",
+                "email": "mbilal@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5105",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa347d3a50f116c73112f8_cropped-image_1769528643405.jpg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087a152b91a26b1bf857d",
+                "name": "JobsInGTA"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7
+                ],
+                "remarks": "Handles pressure well and supports teammates.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-01-21T01:22:26.525Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-01-24",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-01-24T16:17:24.947Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa34bf3a50f116c731130b",
+                "name": "Hafiz Ahsin Raza",
+                "designation": "Sr. Backend Developer",
+                "email": "ahsin@mailinator.com",
+                "role": "member",
+                "isServiceUser": true,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5109",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa34bf3a50f116c731130b_cropped-image_1771616052478.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d087a152b91a26b1bf857d",
+                "name": "JobsInGTA"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": "hr.isb@mailinator.com"
+                },
+                "assignedAt": "2026-11-12T22:53:38.431Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa39423a50f116c73114e6",
+                "name": "Nasir Ahmer",
+                "designation": "Assistant Team Lead Finance",
+                "email": "nahmer@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7017",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa39423a50f116c73114e6_1761233532014.jpg",
+                "tier": "B2"
+              },
+              "department": {
+                "id": "68d0885b52b91a26b1bf85a0",
+                "name": "Finance"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  7,
+                  6,
+                  7,
+                  6,
+                  7,
+                  7,
+                  6,
+                  7,
+                  6
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-23T14:00:31.741Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-03-04",
+                "score": 6.6,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-03-04T06:29:12.592Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa39e03a50f116c7311524",
+                "name": "Syed Rahimullah",
+                "designation": "Acting Lead Finance",
+                "email": "srahimullah@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7033",
+                "avatarUrl": null,
+                "tier": "C"
+              },
+              "department": {
+                "id": "68d0885b52b91a26b1bf85a0",
+                "name": "Finance"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  5,
+                  3,
+                  4,
+                  5,
+                  4,
+                  5,
+                  3,
+                  4,
+                  5,
+                  4
+                ],
+                "remarks": "Reliable and easy to work with.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-03-04T16:12:06.963Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-03-07",
+                "score": 4.2,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-03-07T22:29:11.223Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa3a1f3a50f116c7311536",
+                "name": "Salman Haider",
+                "designation": "Sr. Finance Executive",
+                "email": "shaider@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7027",
+                "avatarUrl": null,
+                "tier": null
+              },
+              "department": {
+                "id": "68d0885b52b91a26b1bf85a0",
+                "name": "Finance"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "Draft: still collecting feedback.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-30T05:49:33.633Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": "2026-05-31T14:28:41.288Z",
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa3ac23a50f116c731156c",
+                "name": "Iman Nazir",
+                "designation": "Finance Associate",
+                "email": "inazir@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7040",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa3ac23a50f116c731156c_1761233675984.jpg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d0885b52b91a26b1bf85a0",
+                "name": "Finance"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7
+                ],
+                "remarks": "Reliable and easy to work with.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-19T04:16:55.472Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-05-23",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-05-23T14:12:59.068Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa3f2a3a50f116c73115ec",
+                "name": "Haq Nawaz",
+                "designation": "Office Boy",
+                "email": "haqnawaz7307@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7014",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa3f2a3a50f116c73115ec_1761239118081.jpg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68efb5f4156089c620b75d35",
+                "name": "Admin"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-17T10:15:17.929Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-03-05",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-03-05T09:45:18.570Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa3ff83a50f116c73115fe",
+                "name": "Shahzeb Khan",
+                "designation": "Senior Team Lead - Recruitment",
+                "email": "skhan1@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4002",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa3ff83a50f116c73115fe_cropped-image_1783953004622.jpg",
+                "tier": "A"
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  10,
+                  9,
+                  9,
+                  10,
+                  9,
+                  10,
+                  9,
+                  9,
+                  10
+                ],
+                "remarks": "Reliable and easy to work with.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-03-09T19:18:14.088Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-03-16",
+                "score": 9.4,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-03-16T06:01:11.615Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa40753a50f116c7311622",
+                "name": "Hina Shoukat",
+                "designation": "Acting Lead HR Admin",
+                "email": "hanna@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4082",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d0873852b91a26b1bf8576",
+                "name": "Operations"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-03-06T01:40:21.992Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa41eb3a50f116c7311643",
+                "name": "Hamza Ahmed Abbasi",
+                "designation": "Talent Acquisition Executive",
+                "email": "hahmed@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-HR-6015",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa41eb3a50f116c7311643_1761303933491.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "Draft: still collecting feedback.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-01-24T22:48:28.904Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": "2026-02-04T12:23:31.664Z",
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa42723a50f116c7311667",
+                "name": "Farrukh Habib",
+                "designation": "Acting Lead Recruiter",
+                "email": "fhabib@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4088",
+                "avatarUrl": null,
+                "tier": "B2"
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  6,
+                  7,
+                  7,
+                  6,
+                  7,
+                  6,
+                  7,
+                  7,
+                  6
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-03-08T23:57:47.687Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-03-28",
+                "score": 6.6,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-03-28T13:46:06.741Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa42ac3a50f116c7311679",
+                "name": "Abdullah Abbasi",
+                "designation": "Senior Recruitment Executive",
+                "email": "aabasi@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4104",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa42ac3a50f116c7311679_1763735249418.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-09T09:56:27.939Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa44783a50f116c73116ca",
+                "name": "Eman Pervaiz",
+                "designation": "Recruitment Associate",
+                "email": "emanpervaiz@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4156",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9
+                ],
+                "remarks": "Strong progress this year; keep building on it.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-04-12T11:09:21.346Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-04-30",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-04-30T18:34:38.600Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa451e3a50f116c7311700",
+                "name": "Ebad Khan",
+                "designation": "Act. Lead Learning & Development",
+                "email": "ekhan@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-HR-6013",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa451e3a50f116c7311700_cropped-image_1767028322413.jpg",
+                "tier": "A"
+              },
+              "department": {
+                "id": "68d0873852b91a26b1bf8576",
+                "name": "Operations"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  9,
+                  10,
+                  9,
+                  10,
+                  9,
+                  9,
+                  10,
+                  9,
+                  10
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-01-15T22:04:47.034Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-01-27",
+                "score": 9.4,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-01-27T12:16:33.809Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4a9b3a50f116c7311796",
+                "name": "Samrullah Nazir",
+                "designation": "Team Lead - Business Development",
+                "email": "ron@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": true,
+                "clientName": "Northwind Traders",
+                "employeeId": "MAS-CAN-4061",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa4a9b3a50f116c7311796_1762355442220.jpg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8
+                ],
+                "remarks": "Consistently delivers good work and keeps the team informed.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-04-08T14:11:42.062Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-04-16",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-04-16T14:48:50.202Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4b2c3a50f116c73117d7",
+                "name": "Razia Fazal",
+                "designation": "Acting Sales Lead",
+                "email": "razia@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4113",
+                "avatarUrl": null,
+                "tier": "C"
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  5,
+                  3,
+                  4,
+                  5,
+                  4,
+                  5,
+                  3,
+                  4,
+                  5,
+                  4
+                ],
+                "remarks": "Meets expectations; more initiative on new tasks would help.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-04-12T22:22:42.690Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-04-29",
+                "score": 4.2,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-04-29T07:15:49.775Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4b6a3a50f116c73117e9",
+                "name": "Sehrish Alam",
+                "designation": "Acting Sales Lead",
+                "email": "sara@mailinator.com",
+                "role": "member",
+                "isServiceUser": true,
+                "clientName": "Demo Client",
+                "employeeId": "MAS-CAN-4117",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-19T21:02:01.979Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-06-07",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-06-07T04:45:34.798Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4bb03a50f116c73117fb",
+                "name": "Ibtisam Sarfraz",
+                "designation": "Senior Client Experience & Quality Assurance Executive",
+                "email": "isarfraz@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4131",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa4bb03a50f116c73117fb_1761249081441.jpg",
+                "tier": "A"
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  9,
+                  10,
+                  9,
+                  10,
+                  9,
+                  9,
+                  10,
+                  9,
+                  10
+                ],
+                "remarks": "Reliable and easy to work with.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-04-18T05:51:36.383Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-05-01",
+                "score": 9.4,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-05-01T10:27:32.026Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4bf03a50f116c731180e",
+                "name": "Kanwar Muhammad Qasim",
+                "designation": "Business Development Executive",
+                "email": "asamad@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4130",
+                "avatarUrl": null,
+                "tier": "C"
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  5,
+                  4,
+                  5,
+                  3,
+                  4,
+                  5,
+                  4,
+                  5,
+                  3,
+                  4
+                ],
+                "remarks": "Consistently delivers good work and keeps the team informed.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-06-04T05:18:19.947Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-06-12",
+                "score": 4.2,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-06-12T18:11:46.810Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4cb63a50f116c7311871",
+                "name": "Farzeen Awan",
+                "designation": "Business Development Executive",
+                "email": "ibeckham@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4148",
+                "avatarUrl": null,
+                "tier": "C"
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  4,
+                  5,
+                  4,
+                  5,
+                  3,
+                  4,
+                  5,
+                  4,
+                  5,
+                  3
+                ],
+                "remarks": "Clear improvement since the last review.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-11T01:14:18.836Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-05-29",
+                "score": 4.2,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-05-29T05:39:18.100Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4d3c3a50f116c7311896",
+                "name": "Mohsin Naqvi",
+                "designation": "Business Development Executive",
+                "email": "elson@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4147",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa4d3c3a50f116c7311896_1761316024651.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "Draft: the remaining items follow after the next review.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-10T10:27:54.351Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": "2026-05-14T22:07:47.205Z",
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4da03a50f116c73118ba",
+                "name": "Akash Anand",
+                "designation": "Business Development Associate",
+                "email": "aanand@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4143",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa4da03a50f116c73118ba_cropped-image_1784038498312.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "Draft: still collecting feedback.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-02T21:30:23.994Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": "2026-02-05T12:51:03.996Z",
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4ddf3a50f116c73118cc",
+                "name": "Hussnain Khan",
+                "designation": "Business Development Executive",
+                "email": "hross@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4149",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa4ddf3a50f116c73118cc_cropped-image_1768329944942.jpg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-28T14:27:55.131Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-03-16",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-03-16T17:41:30.592Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa4e6e3a50f116c7311902",
+                "name": "Subhah Maryam Ali",
+                "designation": "Business Development Executive",
+                "email": "smaryam@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4150",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa4e6e3a50f116c7311902_1761249730367.jpg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8
+                ],
+                "remarks": "Reliable and easy to work with.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-22T21:51:46.427Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-05-31",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-05-31T10:41:34.459Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa57903a50f116c7311a4f",
+                "name": "Iftikhar Zulfiqar",
+                "designation": "Lead Admin",
+                "email": "izulfiqar@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7038",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa57903a50f116c7311a4f_1761238260906.jpg",
+                "tier": "A"
+              },
+              "department": {
+                "id": "68efb5f4156089c620b75d35",
+                "name": "Admin"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  10,
+                  9,
+                  9,
+                  10,
+                  9,
+                  10,
+                  9,
+                  9,
+                  10
+                ],
+                "remarks": "Meets expectations; more initiative on new tasks would help.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-03-08T05:05:46.563Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-03-27",
+                "score": 9.4,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-03-27T20:53:10.028Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa58923a50f116c7311a8e",
+                "name": "Muhammad Junaid",
+                "designation": "Recruitment Executive",
+                "email": "mjunaid@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4126",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-10T09:47:58.443Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa59393a50f116c7311aa0",
+                "name": "Javeria Arshad",
+                "designation": "Acting Lead Talent Acquisition & Employee Experience",
+                "email": "jarchid@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-HR-6012",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9
+                ],
+                "remarks": "Strong progress this year; keep building on it.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-04-15T02:56:29.334Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-04-28",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-04-28T18:58:21.688Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa5ca73a50f116c7311b41",
+                "name": "Alina Arif",
+                "designation": "Recruitment Executive",
+                "email": "aarif@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4118",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa5ca73a50f116c7311b41_cropped-image_1785855735144.jpg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-03-09T21:14:44.027Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa5d3f3a50f116c7311baa",
+                "name": "Kainat Khan",
+                "designation": "IT-HelpDesk Executive",
+                "email": "kkhan@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5098",
+                "avatarUrl": null,
+                "tier": "B2"
+              },
+              "department": {
+                "id": "68d0883552b91a26b1bf8599",
+                "name": "IT"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  7,
+                  6,
+                  7,
+                  6,
+                  7,
+                  7,
+                  6,
+                  7,
+                  6
+                ],
+                "remarks": "Strong progress this year; keep building on it.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-06-01T00:29:38.430Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-06-08",
+                "score": 6.6,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-06-08T05:22:18.271Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa5d793a50f116c7311bcd",
+                "name": "Muzaffar Tahir",
+                "designation": "Lead Designer",
+                "email": "mtahir@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5016",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/document_68d5280ea98d09600d6e4ef5_1561194362604_1766590214967.jpeg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68efb7c3156089c620b75d56",
+                "name": "Graphic Designing"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-10T18:32:08.375Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-05-29",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-05-29T00:53:23.915Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa5e033a50f116c7311bf1",
+                "name": "Hamid Akhtar",
+                "designation": "Video Editor",
+                "email": "hakhtar@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5083",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa5e033a50f116c7311bf1_1766063790556.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68efb7c3156089c620b75d56",
+                "name": "Graphic Designing"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-16T06:36:38.789Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa5e4f3a50f116c7311c39",
+                "name": "Taqi Raza",
+                "designation": "Senior Digital Marketer",
+                "email": "traza@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5070",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa5e4f3a50f116c7311c39_cropped-image_1768837499866.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d088ab52b91a26b1bf85ae",
+                "name": "Digital Marketing"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-03-30T14:45:26.034Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa5eb03a50f116c7311c7c",
+                "name": "Muhammad Waqas Janjua",
+                "designation": "SEO Expert",
+                "email": "mwaqas@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-REC-3022",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa5eb03a50f116c7311c7c_1761314797828.jpg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d088ab52b91a26b1bf85ae",
+                "name": "Digital Marketing"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-04-29T09:55:16.503Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-05-09",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-05-09T22:41:52.020Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa60d93a50f116c7311d5e",
+                "name": "Muhammad Umer Awan",
+                "designation": "Lead Product Owner",
+                "email": "mumer@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": true,
+                "clientName": "Demo Client",
+                "employeeId": "MAS-REC-3004",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa60d93a50f116c7311d5e_1761239935545.jpg",
+                "tier": "A"
+              },
+              "department": {
+                "id": "68d0892452b91a26b1bf85bc",
+                "name": "Solutions Delivery Team"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  10,
+                  9,
+                  10,
+                  9,
+                  9,
+                  10,
+                  9,
+                  10,
+                  9
+                ],
+                "remarks": "Consistently delivers good work and keeps the team informed.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-01-11T01:56:40.808Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-01-18",
+                "score": 9.4,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-01-18T03:32:33.248Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa650c3a50f116c7311f89",
+                "name": "Bahawal Habib Jaan",
+                "designation": "Lead Generation Expert",
+                "email": "bhabib@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-DM-8126",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d0880852b91a26b1bf8592",
+                "name": "BD USA"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-01-21T02:51:28.336Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-02-03",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-02-03T17:46:20.804Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa6e2e3a50f116c731221a",
+                "name": "Ali Abbas",
+                "designation": "Team Lead - Business Development",
+                "email": "aabbas@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": true,
+                "clientName": "Northwind Traders",
+                "employeeId": "MAS-BD-2001",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa6e2e3a50f116c731221a_cropped-image_1782340907983.jpg",
+                "tier": "A"
+              },
+              "department": {
+                "id": "68d0880852b91a26b1bf8592",
+                "name": "BD USA"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-21T12:34:38.996Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-03-05",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-03-05T09:20:37.281Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fa908b3a50f116c7312754",
+                "name": "Bakht Rehman",
+                "designation": "Acting Assistant Team Lead",
+                "email": "arana@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4036",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa908b3a50f116c7312754_1761251794321.jpg",
+                "tier": "A"
+              },
+              "department": {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  10,
+                  9,
+                  10,
+                  9,
+                  9,
+                  10,
+                  9,
+                  10,
+                  9,
+                  9
+                ],
+                "remarks": "Handles pressure well and supports teammates.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-21T22:53:47.270Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-05-31",
+                "score": 9.4,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-05-31T00:38:25.436Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "68fb7d423a50f116c7312efa",
+                "name": "Usama Nisar",
+                "designation": "BD Executive",
+                "email": "asaini@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-BD-2039",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fb7d423a50f116c7312efa_1761314046991.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d0880852b91a26b1bf8592",
+                "name": "BD USA"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "Draft: the remaining items follow after the next review.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-26T11:47:32.590Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": "2026-05-29T13:19:50.056Z",
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "691710d4ab317ed24a2b884e",
+                "name": "Muhammad Umer",
+                "designation": "Jr. Finance Executive",
+                "email": "mumer1@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7041",
+                "avatarUrl": null,
+                "tier": "A"
+              },
+              "department": {
+                "id": "68d0885b52b91a26b1bf85a0",
+                "name": "Finance"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  10,
+                  9,
+                  9,
+                  10,
+                  9,
+                  10,
+                  9,
+                  9,
+                  10,
+                  9
+                ],
+                "remarks": "Meets expectations; more initiative on new tasks would help.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-01-31T19:06:08.823Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-02-19",
+                "score": 9.4,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-02-19T10:59:42.269Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "691dd74510c9748b9f8f4fe3",
+                "name": "Usman Maqbool",
+                "designation": "Finance Executive",
+                "email": "umaqbool@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7042",
+                "avatarUrl": null,
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d0885b52b91a26b1bf85a0",
+                "name": "Finance"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8
+                ],
+                "remarks": "Clear improvement since the last review.",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-09T23:12:50.159Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-02-23",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-02-23T16:24:58.685Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "6944253e0df90c932317185a",
+                "name": "Saba Fatima",
+                "designation": "Marketing Communications & Project Executive",
+                "email": "sfatima@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-DM-8129",
+                "avatarUrl": null,
+                "tier": null
+              },
+              "department": {
+                "id": "68d088ab52b91a26b1bf85ae",
+                "name": "Digital Marketing"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-02-26T07:31:43.323Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            },
+            {
+              "employee": {
+                "id": "695bbd2b2a83cd1808111a1e",
+                "name": "Syed Ahmad Abbas Kazmi",
+                "designation": "Lead Recruiter",
+                "email": "ahmad.k@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4160",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_695bbd2b2a83cd1808111a1e_cropped-image_1782131470237.jpg",
+                "tier": "B1"
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  9,
+                  8,
+                  8,
+                  8,
+                  7,
+                  9,
+                  8,
+                  8,
+                  8
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-01-23T10:32:03.400Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-02-11",
+                "score": 8,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-02-11T13:30:39.544Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "69c51df815fae41f9ee932e9",
+                "name": "Shaiza Noor",
+                "designation": "Talent Acquisition Associate",
+                "email": "snoor@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4166",
+                "avatarUrl": null,
+                "tier": "A"
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  9,
+                  9,
+                  10,
+                  9,
+                  10,
+                  9,
+                  9,
+                  10,
+                  9,
+                  10
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-01-24T19:42:17.432Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-02-09",
+                "score": 9.4,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-02-09T11:44:41.773Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "69c51e5715fae41f9ee93300",
+                "name": "Syed Dilawar Abbas",
+                "designation": "Recruitment Executive",
+                "email": "dilawar@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4164",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_69c51e5715fae41f9ee93300_cropped-image_1774528205175.jpg",
+                "tier": "B2"
+              },
+              "department": {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "evaluated",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  7,
+                  7,
+                  6,
+                  7,
+                  6,
+                  7,
+                  7,
+                  6,
+                  7,
+                  6
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-04-06T08:57:52.514Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "HR Department",
+                "assessmentDate": "2026-04-17",
+                "score": 6.6,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": "2026-04-17T08:06:16.566Z",
+                "draftSavedAt": null,
+                "canSubmit": false
+              }
+            },
+            {
+              "employee": {
+                "id": "6adf8536edfff8fbafe7837e",
+                "name": "Mehreen Rizwan",
+                "designation": "Learning & Development Associate",
+                "email": "mehreen@mailinator.com",
+                "role": "member",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "EMP-APAC-H651",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_6adf8536edfff8fbafe7837e_cropped-image_1793046998256.jpg",
+                "tier": null
+              },
+              "department": {
+                "id": "68d0873852b91a26b1bf8576",
+                "name": "Operations"
+              },
+              "assessment": {
+                "type": "hr",
+                "status": "assigned",
+                "items": [
+                  {
+                    "id": "CC1",
+                    "title": "Grounded confidence"
+                  },
+                  {
+                    "id": "CC2",
+                    "title": "Kindness and Respect"
+                  },
+                  {
+                    "id": "CC3",
+                    "title": "Passion & Commitment"
+                  },
+                  {
+                    "id": "CC4",
+                    "title": "Articulate Communication"
+                  },
+                  {
+                    "id": "CC5",
+                    "title": "Dependability"
+                  },
+                  {
+                    "id": "CC6",
+                    "title": "Flexibility and agility"
+                  },
+                  {
+                    "id": "CC7",
+                    "title": "Teamwork"
+                  },
+                  {
+                    "id": "CC8",
+                    "title": "Trustworthiness & Integrity"
+                  },
+                  {
+                    "id": "CC9",
+                    "title": "Punctuality"
+                  },
+                  {
+                    "id": "CC10",
+                    "title": "Policy Adherence"
+                  }
+                ],
+                "includeRemarks": true,
+                "ratings": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "remarks": "",
+                "assignee": {
+                  "id": "68de5e08d4105ceba857cb51",
+                  "name": "HR Department",
+                  "role": "HR",
+                  "email": null
+                },
+                "assignedAt": "2026-05-10T02:17:08.152Z",
+                "publicToken": null,
+                "publicUrl": null,
+                "assessorName": "",
+                "assessmentDate": null,
+                "score": null,
+                "kpiScore": null,
+                "valuesScore": null,
+                "recommendedForPromotion": null,
+                "evaluatedAt": null,
+                "draftSavedAt": null,
+                "canSubmit": true
+              }
+            }
+          ],
+          "pagination": {
+            "total": 48,
+            "page": 1,
+            "limit": 48,
+            "totalPages": 1
+          }
+        },
+        "message": "Operation completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-11-13T19:16:22.287Z"
+      }
+order: 2000

@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Defines 3-9 KPIs; the 7 core values (as worded on HR Form 01) are appended automatically. Goes to the team lead for members, the COO for team leads. The remarks box is always on.
+
+  **Route:** `PUT /pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/team_lead/form`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+
+  | Perspective | Scenario | Expected |
+  | --- | --- | --- |
+  | HR | Define KPIs for a member | 200 form `assigned` |
+  | HR | Fewer than 3 or more than 9 KPIs | 400 |
+url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/team_lead/form"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kpis": [
+        "Collaboration within the team",
+        "Documentation quality",
+        "Ownership of assigned tasks"
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Build Team Lead form (KPIs).resources/examples
+order: 9000

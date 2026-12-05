@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  **DANGER - hard-deletes every leave bank record. Cannot be undone.** Only run against a disposable database.
+
+  **Route:** `DELETE /leavebank/all`
+
+  **Access:** Permission `can_manage_leave_bank`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Super Admin (test DB) | Reset data before a fresh import | 200 `deletedCount` |
+  | Anyone else | No permission | 403 |
+
+  ### Notes
+  - Skip this request when running the whole collection against shared environments.
+url: "{{base_url}}/leavebank/all"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 9000

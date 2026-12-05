@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  Uploads a profile picture (JPEG/PNG/WEBP, max 10 MB) to GCS.
+
+  **Route:** `POST /profiles/profile-picture`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Employee | Change avatar | 200 `profile.profilePicture` |
+  | Employee | Upload a PDF or a file over 10 MB | 4xx unsupported type / too large |
+
+  ### Notes
+  - In Postman, pick a local image for the `file` field.
+url: "{{base_url}}/profiles/profile-picture"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - ""
+      description: "Image: jpeg, png or webp"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 6000

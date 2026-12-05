@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Creates a department; the name is made unique in the pre-request script. Stores `created_department_id`.
+
+  **Route:** `POST /departments/create`
+
+  **Access:** Permission `can_manage_departments`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin / Super Admin | Add a new team | 200/201 `department` |
+  | HR Admin | Name already exists | 409 Conflict |
+  | Member | Tries to create | 403 Forbidden |
+url: "{{base_url}}/departments/create"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{demo_department_name}}",
+      "description": "Owns automated regression suites and release quality gates.",
+      "teamLead": "{{team_lead_user_id}}",
+      "isActive": true
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{access_token}}"
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set('demo_department_name', 'Demo QA Automation ' + Date.now().toString().slice(-6));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("department._id", "department.id"); if (v !== undefined) { pm.environment.set('created_department_id', String(v)); } else { console.warn('Could not capture created_department_id from the response'); } }
+    language: text/javascript
+order: 3000

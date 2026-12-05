@@ -1,0 +1,46 @@
+$kind: http-request
+description: |-
+  Creates the employee user + profile from the candidate and emails the activation code.
+
+  **Route:** `POST /recruitment/onboard/{{candidate_id}}`
+
+  **Access:** Permission `can_manage_candidates`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Candidate joins | 200 `user`, `authUser` |
+  | HR | Candidate not at the right stage | 400 "Cannot onboard candidate at current stage" |
+url: "{{base_url}}/recruitment/onboard/{{candidate_id}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{candidate_email}}",
+      "username": "{{onboard_username}}",
+      "role": "MEMBER",
+      "department": "{{department_id}}",
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "designation": "Senior Software Engineer",
+      "contactNumber": "+923001234567",
+      "dateOfJoining": "2026-12-01",
+      "pmsEnabled": false,
+      "employmentType": "Employee",
+      "engagementType": "Client Facing"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set('onboard_username', 'jane.doe.' + Date.now().toString().slice(-6));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 7000

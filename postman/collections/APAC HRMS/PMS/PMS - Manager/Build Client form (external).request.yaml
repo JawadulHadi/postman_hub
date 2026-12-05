@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/pms/cycles/:year/members/:memberId/assessments/client/form"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  year: ""
+  memberId: ""
+body:
+  type: json
+  content: |-
+    {
+        " kpis": "",
+        "clientName": "",
+        "clientEmail": ""
+    }
+order: 12000

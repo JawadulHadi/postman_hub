@@ -1,0 +1,149 @@
+$kind: http-example
+name: Login - HR
+request:
+  url: "{{base_url}}/auth/login"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "username": "{{hr_username}}",
+        "password": "{{hr_password}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    server: nginx/1.18.0 (Ubuntu)
+    date: Fri, 13 Nov 2026 19:05:22 GMT
+    content-type: application/json; charset=utf-8
+    content-security-policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    cross-origin-opener-policy: same-origin
+    cross-origin-resource-policy: same-origin
+    origin-agent-cluster: ?1
+    referrer-policy: no-referrer
+    strict-transport-security: max-age=31536000; includeSubDomains
+    x-content-type-options: nosniff
+    x-dns-prefetch-control: off
+    x-download-options: noopen
+    x-frame-options: SAMEORIGIN
+    x-permitted-cross-domain-policies: none
+    x-xss-protection: "0"
+    x-ratelimit-limit: "5"
+    x-ratelimit-remaining: "4"
+    x-ratelimit-reset: "60"
+    vary: Origin, Accept-Encoding
+    access-control-allow-credentials: "true"
+    etag: W/"ed3-kW1/zGwznZI8QKT+kmTwpbnDu64"
+    content-encoding: br
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGRlNWUwOGQ0MTA1Y2ViYTg1N2NiNTEiLCJyb2xlIjoiSFIiLCJlbWFpbCI6ImhyLmlzYkBtYWlsaW5hdG9yLmNvbSIsInBlcm1pc3Npb25zIjpbImNhbl9tYW5hZ2VfbXlfcmVxdWVzdCIsImNhbl9tYW5hZ2VfbXlfd2ZoX3JlcXVlc3QiLCJjYW5fbWFuYWdlX2FwYWNfcmVxdWVzdHMiLCJjYW5fbWFuYWdlX2FwYWNfd2ZoX3JlcXVlc3QiLCJjYW5fYXBhY19hcHByb3ZlX3JlcXVlc3QiLCJjYW5fYXBwcm92ZV9hcGFjX3dmaF9yZXF1ZXN0IiwiY2FuX2FwYWNfZGlzYXBwcm92ZV9yZXF1ZXN0IiwiY2FuX2Rpc2FwcHJvdmVfYXBhY193ZmhfcmVxdWVzdCIsImNhbl9hcGFjX2NvbW1lbnRfcmVxdWVzdCIsImNhbl9jb21tZW50X2FwYWNfd2ZoX3JlcXVlc3QiLCJjYW5fbWFuYWdlX3VzZXJzIiwiY2FuX2FkZF91c2VyIiwiY2FuX3VwZGF0ZV91c2VyIiwiY2FuX2RlbGV0ZV91c2VyIiwiY2FuX3ZpZXdfbGVhdmVfYmFuayIsImNhbl9tYW5hZ2VfbGVhdmVfYmFuayIsImNhbl9tYW5hZ2VfY2FuZGlkYXRlcyIsImNhbl92aWV3X2NvbXBhbnlfcmVzb3VyY2UiLCJjYW5fYWRkX2NvbXBhbnlfcmVzb3VyY2UiLCJjYW5fdXBkYXRlX2NvbXBhbnlfcmVzb3VyY2UiLCJjYW5fZGVsZXRlX2NvbXBhbnlfcmVzb3VyY2UiLCJjYW5fbWFuYWdlX2RlcGFydG1lbnRzIiwiY2FuX21hbmFnZV9pdF9yZXF1ZXN0cyIsImNhbl9tYW5hZ2VfbGRfcmVxdWVzdHMiLCJjYW5fbWFuYWdlX3Rhc2tzIiwiY2FuX3ZpZXdfcmVwb3J0cyIsImNhbl9leHBvcnRfcmVwb3J0cyIsImNhbl9tYW5hZ2Vfc3VwcG9ydCIsImNhbl9tYW5hZ2VfdGltZXNoZWV0cyIsImNhbl9tYW5hZ2VfcG1zIl0sImlhdCI6MTc5NDU5NjcyMn0.TMVtNtRGdlQ8zbVB7Ef6LSgf-EXVV2dqCbUxQVYUdjg",
+          "user": {
+            "_id": "68de5e08d4105ceba857cb51",
+            "fullName": "HR Department",
+            "employeeId": "EMP-SYSTEM-002",
+            "email": "hr.isb@mailinator.com",
+            "designation": "HR Operations",
+            "role": "HR",
+            "displayRole": "HR",
+            "status": "Active",
+            "cell": "920000000000",
+            "isVerified": true,
+            "lastActivatedAt": "2025-10-02T11:13:40.631Z",
+            "profile": {
+              "_id": "68de5e08d4105ceba857cb53",
+              "userId": "68de5e08d4105ceba857cb51",
+              "employeeId": "EMP-SYSTEM-002",
+              "designation": "HR Operations",
+              "fullName": "HR Department",
+              "firstName": "HR",
+              "lastName": "Department",
+              "email": "hr.isb@mailinator.com",
+              "role": "HR",
+              "status": "Active",
+              "contactNumber": "920000000000",
+              "profilePicture": {
+                "_id": "6a4d85a8b6208b51995da4dd",
+                "url": "https://storage.googleapis.com/iagility-apac/profile_pic_68de5e08d4105ceba857cb51_cropped-image_1783465384065.jpg",
+                "name": "cropped-image.jpg",
+                "category": "profile_picture",
+                "uploadedAt": "2026-07-07T23:03:04.623Z",
+                "createdAt": "2026-07-07T23:03:04.623Z",
+                "updatedAt": "2026-07-07T23:03:04.623Z"
+              },
+              "pmsEnabled": false,
+              "missionStatement": {
+                "statement": "",
+                "status": ""
+              },
+              "documents": []
+            },
+            "department": {
+              "_id": "68d0895752b91a26b1bf85c3",
+              "name": "HR Operations",
+              "description": "Manages employee relations, recruitment, training, and workplace culture to support a productive environment.",
+              "isActive": true,
+              "teamLead": "68de5e08d4105ceba857cb51",
+              "teamLeadDetail": {
+                "fullName": "HR Department",
+                "firstName": "HR",
+                "lastName": "Department",
+                "username": "hr@isb",
+                "designation": "HR Coordinator",
+                "email": "hr.isb@mailinator.com",
+                "role": "HR",
+                "userId": "68de5e08d4105ceba857cb51"
+              },
+              "createdAt": "2025-09-21T23:25:11.035Z",
+              "updatedAt": "2025-09-21T23:25:11.035Z"
+            },
+            "permissions": [
+              "can_manage_my_request",
+              "can_manage_my_wfh_request",
+              "can_manage_apac_requests",
+              "can_manage_apac_wfh_request",
+              "can_apac_approve_request",
+              "can_approve_apac_wfh_request",
+              "can_apac_disapprove_request",
+              "can_disapprove_apac_wfh_request",
+              "can_apac_comment_request",
+              "can_comment_apac_wfh_request",
+              "can_manage_users",
+              "can_add_user",
+              "can_update_user",
+              "can_delete_user",
+              "can_view_leave_bank",
+              "can_manage_leave_bank",
+              "can_manage_candidates",
+              "can_view_company_resource",
+              "can_add_company_resource",
+              "can_update_company_resource",
+              "can_delete_company_resource",
+              "can_manage_departments",
+              "can_manage_it_requests",
+              "can_manage_ld_requests",
+              "can_manage_tasks",
+              "can_view_reports",
+              "can_export_reports",
+              "can_manage_support",
+              "can_manage_timesheets",
+              "can_manage_pms"
+            ],
+            "loginCount": 398,
+            "createdAt": "2025-10-02T11:12:08.345Z",
+            "updatedAt": "2026-11-13T18:48:51.523Z"
+          }
+        },
+        "message": "🎉 Welcome back! Great to see you again.",
+        "statusCode": 200,
+        "timestamp": "2026-11-13T19:05:22.872Z"
+      }
+order: 2000

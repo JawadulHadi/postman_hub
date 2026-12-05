@@ -1,0 +1,3 @@
+$kind: collection
+description: Timesheet document to XLSX conversion. All routes need `can_manage_timesheets`. Use placeholder data only - real timesheets contain PII.
+order: 11000

@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  One call for the dashboard page: the cycle, the paged departments, the filter options and the dashboard.
+
+  **Route:** `GET /pms/cycles/{{pms_year}}`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Open the PMS dashboard in a single request | 200 `dashboard` present |
+url: "{{base_url}}/pms/cycles/{{pms_year}}?include=dashboard&page=1&limit=10"
+method: GET
+queryParams:
+  - key: include
+    value: dashboard
+    description: Adds the dashboard (without the cycle repeated) to the response
+  - key: page
+    value: "1"
+    description: Page of departments
+  - key: limit
+    value: "10"
+    description: Departments per page (1-100)
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      pm.test('Dashboard included', function () { pm.expect(json.data).to.have.property('dashboard'); });
+    language: text/javascript
+examples: ./.resources/Cycle detail + dashboard (include=dashboard).resources/examples
+order: 5000

@@ -1,0 +1,3 @@
+$kind: collection
+description: Account management. Reads need a JWT; create / get-by-id need `can_manage_users` (+ `can_add_user` for create).
+order: 3000

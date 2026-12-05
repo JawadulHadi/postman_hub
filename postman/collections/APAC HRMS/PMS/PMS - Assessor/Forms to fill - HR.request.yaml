@@ -1,0 +1,57 @@
+$kind: http-request
+description: |-
+  HR PMS page: HR forms sent to an assessor. Filtered and paged on the server, after the caller access rules.
+
+  **Route:** `GET /pms/cycles/{{pms_year}}/forms/hr`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | See all HR forms and their status | 200 `evaluations` + `pagination` |
+  | HR | Only the waiting ones (status=assigned) | 200 |
+
+  ### Notes
+  - `type` is hr, ld or team_lead.
+url: "{{base_url}}/pms/cycles/{{pms_year}}/forms/hr"
+method: GET
+queryParams:
+  - key: search
+    value: ""
+    disabled: true
+    description: Employee name, email or employee id contains this text
+  - key: departmentId
+    value: "{{pms_department_id}}"
+    disabled: true
+    description: The department filter
+  - key: status
+    value: assigned
+    disabled: true
+    description: assigned = waiting on the assessor | evaluated = done
+  - key: assessor
+    value: me
+    disabled: true
+    description: me = only the forms you are the assessor of (your queue)
+  - key: page
+    value: "1"
+    disabled: true
+    description: Page number; send neither page nor limit to get everything
+  - key: limit
+    value: "10"
+    disabled: true
+    description: Items per page (1-100)
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Forms to fill - HR.resources/examples
+order: 2000

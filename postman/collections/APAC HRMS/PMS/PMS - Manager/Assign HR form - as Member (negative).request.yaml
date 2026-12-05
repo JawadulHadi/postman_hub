@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  RBAC check: PMS administration is closed to normal employees.
+
+  **Route:** `POST /pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/hr/assign`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Member | Tries to assign forms | 403 "Missing: can_manage_pms" |
+url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/hr/assign"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_member}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 403', function () { pm.expect(pm.response.code).to.be.oneOf([403]); });
+      pm.test('Error envelope has a message', function () { pm.expect(json).to.have.property('message'); });
+    language: text/javascript
+order: 11000

@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  Returns the cycle with its scheduled and already-sent reminder dates.
+
+  **Route:** `GET /pms/cycles/2026?page=1&limit=1`
+
+  **Access:** HR or `can_manage_pms`.
+
+  Check `data.cycle.reminderDates` (scheduled) and `data.cycle.reminderSentDates` (already sent).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Confirm whether today's reminder already went out | 200, today's date present or absent in `reminderSentDates` |
+url: "{{base_url}}/pms/cycles/{{pms_year}}?page=1&limit=1"
+method: GET
+queryParams:
+  page: "1"
+  limit: "1"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+order: 2000

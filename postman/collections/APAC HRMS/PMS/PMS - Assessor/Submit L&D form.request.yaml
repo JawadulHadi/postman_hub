@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Trainer submits the 5 L&D ratings.
+
+  **Route:** `POST /pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/ld/submit`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Trainer | Rate training attendance and adoption | 200 |
+url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/ld/submit"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ratings": [
+        9,
+        8,
+        9,
+        8,
+        10
+      ],
+      "remarks": "Active participant in every training."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_trainer}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Submit L&D form.resources/examples
+order: 9000

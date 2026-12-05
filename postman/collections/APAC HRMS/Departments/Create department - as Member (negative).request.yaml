@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  RBAC check: members cannot create departments.
+
+  **Route:** `POST /departments/create`
+
+  **Access:** Permission `can_manage_departments`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Member | Attempts to create a department | 403 Forbidden |
+url: "{{base_url}}/departments/create"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Should Not Be Created",
+      "description": "RBAC negative test."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_member}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 403', function () { pm.expect(pm.response.code).to.be.oneOf([403]); });
+      pm.test('Error envelope has a message', function () { pm.expect(json).to.have.property('message'); });
+    language: text/javascript
+order: 5000

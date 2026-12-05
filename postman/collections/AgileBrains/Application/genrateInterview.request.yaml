@@ -1,0 +1,36 @@
+$kind: http-request
+url: localhost:3080/api/genrateInterview
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: Application
+      value: |-
+        {
+                "_id": "6479d5561f3c570014079f46",
+                "status": "Interview Scheduled",
+                "interview": [{
+                    "typeOfInterview": "In Person",
+                    "address": "G-11, Markaz, Islamabad",
+                    "date": "09/06/2023",
+                    "time_zone": "EST",
+                    "start_time": "08:00 PM",
+                    "end_time": "08:30 PM",
+        "directionsName": "Git Hub.jpg",
+                    "InterviewStatus": "Interview Scheduled"
+                }]
+            }
+    - type: file
+      key: directionsFile
+      src:
+        - /C:/Users/Jawad-Ul-Hadi/Downloads/FxeFB3-akAAzppD.jpeg
+    - type: text
+      key: ""
+      value: ""
+      disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0wh6}}"
+order: 8000

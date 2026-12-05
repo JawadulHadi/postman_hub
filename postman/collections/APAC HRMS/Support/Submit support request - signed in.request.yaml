@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Signed-in user raises a request; identity comes from the token (any `email` is ignored). Stores `support_id`.
+
+  **Route:** `POST /support`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Employee | Report a problem with the leave bank | 201 |
+url: "{{base_url}}/support"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "body": "My March casual leave balance looks wrong. Could you review it?"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_member}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("_id", "id"); if (v !== undefined) { pm.environment.set('support_id', String(v)); } else { console.warn('Could not capture support_id from the response'); } }
+    language: text/javascript
+order: 2000

@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  Converts a timesheet into the eight-column specimen workbook, stores it privately in GCS and returns a 60-minute download link. Stores `timesheet_id`.
+
+  **Route:** `POST /timesheets/upload`
+
+  **Access:** Permission `can_manage_timesheets`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Payroll / HR | Convert a vendor PDF timesheet | 201 `downloadUrl`, `rowCount`, `needsReview` |
+  | Payroll / HR | Doubtful reading | 201 with `needsReview: true` and `warnings[]` - check the workbook |
+  | Payroll / HR | File without any rows | 422 NO_ROWS_FOUND |
+  | Payroll / HR | Over 20 MB / wrong type | 413 / 415 |
+  | Payroll / HR | Same file again | 201, previous record replaced (`replaced: true`) |
+
+  ### Notes
+  - Timeout 120 s. Records and workbooks are deleted after 30 days.
+url: "{{base_url}}/timesheets/upload"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - ""
+      description: PDF, DOCX, XLSX (first sheet), XLS, PNG or JPG, max 20 MB
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("id"); if (v !== undefined) { pm.environment.set('timesheet_id', String(v)); } else { console.warn('Could not capture timesheet_id from the response'); } }
+    language: text/javascript
+order: 1000

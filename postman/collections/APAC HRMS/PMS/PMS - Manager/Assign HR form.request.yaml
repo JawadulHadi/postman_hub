@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  Sends the fixed HR form (CC1-CC10) to an HR user.
+
+  **Route:** `POST /pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/hr/assign`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Assign to a specific HR assessor | 200 assessment `assigned` |
+  | HR | Omit `assessorId` | First active HR user is picked |
+  | HR | Assessor lacks role HR | 400 |
+url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/hr/assign"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "assessorId": "{{hr_user_id}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Assign HR form.resources/examples
+order: 7000

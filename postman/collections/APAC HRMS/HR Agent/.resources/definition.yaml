@@ -1,0 +1,3 @@
+$kind: collection
+description: AI policy assistant. Asking / rating needs `can_view_company_resource`; managing sources needs `can_update_company_resource`.
+order: 7000

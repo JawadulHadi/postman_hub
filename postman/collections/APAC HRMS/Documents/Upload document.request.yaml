@@ -1,0 +1,50 @@
+$kind: http-request
+description: |-
+  Uploads a policy or contract (PDF, DOCX, JPEG, PNG; Contract / Non-Public must be PDF or DOCX). Stores `document_id`.
+
+  **Route:** `POST /documents/upload`
+
+  **Access:** Permission `can_update_company_resource`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin | Publish a new leave policy | 200/201 `document` |
+  | HR Admin | Non-Public category with an image | 4xx type not allowed for restricted documents |
+  | Member | Tries to upload | 403 |
+
+  ### Notes
+  - Categories: Public, Non-Public, Contract, Other.
+  - Pick a local PDF in `file`.
+url: "{{base_url}}/documents/upload"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - ""
+      description: PDF / DOCX / image
+    - type: text
+      key: title
+      value: Leave Policy 2026
+      description: Title (1-255 chars)
+    - type: text
+      key: category
+      value: Public
+      description: Public | Non-Public | Contract | Other
+    - type: text
+      key: isPublic
+      value: "true"
+      description: Public flag
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("document._id", "document.id"); if (v !== undefined) { pm.environment.set('document_id', String(v)); } else { console.warn('Could not capture document_id from the response'); } }
+    language: text/javascript
+order: 2000

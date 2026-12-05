@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: localhost:3080/api/ApprovedDisapproveJOb
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: "*/*"
+    Origin: https://www.agilebrains.com
+  body:
+    type: text
+    content: "{\r
+
+      \    \"job\": {\r
+
+      \        \"_id\": \"654c793f257fa431f42e2ef7\",\r
+
+      \        \"ApprovelStatus\": \"Active\",\r
+
+      \        \"status\": \"Open\",\r
+
+      \        \"ApprovedAt\": \"2022-10-04 T18:10:0.249Z\"\r
+
+      \    }\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

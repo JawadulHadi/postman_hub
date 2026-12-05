@@ -1,0 +1,3 @@
+$kind: collection
+description: "Run last: a closed cycle is read-only."
+order: 4000

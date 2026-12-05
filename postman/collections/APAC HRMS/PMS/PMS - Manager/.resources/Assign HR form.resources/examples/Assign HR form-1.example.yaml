@@ -1,0 +1,129 @@
+$kind: http-example
+name: Assign HR form
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/hr/assign"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "assessorId": "{{hr_user_id}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Server: nginx/1.18.0 (Ubuntu)
+    Date: Thu, 03 Dec 2026 00:10:18 GMT
+    Content-Type: application/json; charset=utf-8
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "120"
+    X-RateLimit-Remaining: "119"
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    ETag: W/"4a5-PoxsmI7kGGdvGrb8Pgb0v1w18Ts"
+    Content-Encoding: br
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "type": "hr",
+          "status": "assigned",
+          "items": [
+            {
+              "id": "CC1",
+              "title": "Grounded confidence"
+            },
+            {
+              "id": "CC2",
+              "title": "Kindness and Respect"
+            },
+            {
+              "id": "CC3",
+              "title": "Passion & Commitment"
+            },
+            {
+              "id": "CC4",
+              "title": "Articulate Communication"
+            },
+            {
+              "id": "CC5",
+              "title": "Dependability"
+            },
+            {
+              "id": "CC6",
+              "title": "Flexibility and agility"
+            },
+            {
+              "id": "CC7",
+              "title": "Teamwork"
+            },
+            {
+              "id": "CC8",
+              "title": "Trustworthiness & Integrity"
+            },
+            {
+              "id": "CC9",
+              "title": "Punctuality"
+            },
+            {
+              "id": "CC10",
+              "title": "Policy Adherence"
+            }
+          ],
+          "includeRemarks": false,
+          "ratings": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "remarks": "",
+          "assignee": {
+            "id": "68de5e08d4105ceba857cb51",
+            "name": "HR Employee Experience",
+            "role": "Employee Experience",
+            "email": "hr.isb@mailinator.com",
+            "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68de5e08d4105ceba857cb51_cropped-image_1796072946429.jpg"
+          },
+          "assignedAt": "2026-12-03T00:10:18.426Z",
+          "publicToken": null,
+          "publicUrl": null,
+          "assessorName": "",
+          "assessmentDate": null,
+          "score": null,
+          "kpiScore": null,
+          "valuesScore": null,
+          "recommendedForPromotion": null,
+          "evaluatedAt": null,
+          "draftSavedAt": null
+        },
+        "message": "Assessment assigned successfully.",
+        "statusCode": 200,
+        "timestamp": "2026-12-03T00:10:18.712Z"
+      }
+order: 2000

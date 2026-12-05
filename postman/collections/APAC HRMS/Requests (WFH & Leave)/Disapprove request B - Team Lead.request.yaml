@@ -1,0 +1,37 @@
+$kind: http-request
+description: |-
+  Team Lead rejects a request with a reason.
+
+  **Route:** `PUT /requests/{{request_id_2}}/action`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Team Lead | Deadline week - decline the leave | 200 "Disapproved successfully", status DISAPPROVED |
+  | Member | Sees the reason in remarks | Visible in request detail |
+url: "{{base_url}}/requests/{{request_id_2}}/action"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "action": "DISAPPROVED",
+      "remarks": "Release freeze that day - please pick another date."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_team_lead}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 12000

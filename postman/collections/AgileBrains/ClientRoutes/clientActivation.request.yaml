@@ -1,0 +1,11 @@
+$kind: http-request
+url: https://devserver.iagility.com/user/clientActivation
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "activationCode": "558059",
+        "_id": "63d73a3e39b716003146312e"
+    }
+order: 12000

@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  History scoped by role.
+
+  **Route:** `GET /hr-agent/answers`
+
+  **Access:** Permission `can_view_company_resource`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Employee | Own questions only | 200 |
+  | Team Lead | Own team | 200 |
+  | HR / COO / Admin | Find unanswered topics (`outcome=not_covered`) to improve the policies | 200 all employees |
+url: "{{base_url}}/hr-agent/answers?page=1&limit=20"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+    description: Page (default 1)
+  - key: limit
+    value: "20"
+    description: Items per page (default 20, max 100)
+  - key: outcome
+    value: answered
+    disabled: true
+    description: answered | partial | not_covered | out_of_scope | clarify
+  - key: feedback
+    value: helpful
+    disabled: true
+    description: helpful | not_helpful
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 3000

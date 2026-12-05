@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Employee submits their "About me / mission statement" for review.
+
+  **Route:** `POST /profiles/mission-statement`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Member | Write the statement (10-2000 chars) | 200, status PENDING |
+  | Member | Content shorter than 10 characters | 400 |
+url: "{{base_url}}/profiles/mission-statement"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "content": "I help the APAC team ship reliable HR software by writing clear, well-tested backend services and sharing what I learn."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_member}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 2000

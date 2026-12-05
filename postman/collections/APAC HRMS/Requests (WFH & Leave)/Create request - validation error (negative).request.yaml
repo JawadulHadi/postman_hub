@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  Negative test: empty dates and invalid type are rejected.
+
+  **Route:** `POST /requests`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Member | Submits the form incomplete | 400 listing `requestType` and `requestedDates` errors |
+url: "{{base_url}}/requests"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "requestType": "VACATION",
+      "requestedDates": []
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_member}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 400', function () { pm.expect(pm.response.code).to.be.oneOf([400]); });
+      pm.test('Error envelope has a message', function () { pm.expect(json).to.have.property('message'); });
+    language: text/javascript
+order: 4000

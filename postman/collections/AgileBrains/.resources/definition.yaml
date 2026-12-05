@@ -1,0 +1,41 @@
+$kind: collection
+description: |-
+  The AgileBrains collection covers the full backend API surface of the AgileBrains/iAgility consulting platform. It contains 213 requests organized across 14 folders:
+
+  - **Technical Skill Route** — CRUD operations for managing technical skills (create, list, search by name, find one).
+  - **Business Skill Route** — Endpoints for managing business/soft skills associated with consultants.
+  - **ClientRoutes** — 31 endpoints covering client management: listing clients, assigned client lists, client time zones, comments, meetings, and dashboard routing.
+  - **JobRoutes** — 20 endpoints for job posting lifecycle: create, update, delete, search, and status management for job listings.
+  - **User microRoutes** — Core user account operations including registration, login, profile updates, and account management.
+  - **Consultant MicroRoutes** — The largest folder (66 requests) covering the full consultant profile lifecycle: onboarding, profile management, availability, submissions, and dashboard flows. Includes a nested **ALL Consultant Filter** sub-folder for advanced filtering.
+  - **OrConsultant** — Routes for organization-level consultant management and assignment workflows.
+  - **Application** — 33 endpoints managing the job application lifecycle: submission, status updates, interview scheduling, offer generation, and hiring decisions.
+  - **COTS Routes** — Commercial Off-The-Shelf integration routes.
+  - **adminRoutes** — Administrative operations including user management, platform configuration, and oversight tools.
+  - **PublicProjects** — Endpoints for managing and displaying public-facing project listings.
+  - **talentSearch** — Talent discovery and search functionality.
+  - **FCM** — Firebase Cloud Messaging endpoints for push notification delivery.
+  - **Contact Us Form** — Public contact form submission endpoint.
+
+  Requests target both local development servers (via `{{Server 1}}` variable) and the live `devserver.iagility.com` endpoint.
+variables:
+  Server 1: http://35.190.41.205
+  Server 2: localhost:3080/api
+  id: ""
+  ids: ""
+  email: ""
+  emails: ""
+  auth_secret_05o4: ""
+  auth_secret_0g4b: ""
+  auth_secret_15a9: ""
+  auth_secret_1cwv: ""
+  json_web_token_165y: ""
+  json_web_token_0v9d: ""
+  json_web_token_06b4: ""
+  json_web_token_19za: ""
+auth:
+  - id: 8fb3b687-ac90-4638-8c5c-97e72e644361
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: <<token>>

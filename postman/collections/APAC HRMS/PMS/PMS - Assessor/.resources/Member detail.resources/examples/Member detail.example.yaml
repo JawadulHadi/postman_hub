@@ -1,0 +1,318 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "9"
+    Date: Thu, 12 Nov 2026 22:16:16 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"f5f-gOE6xpvFQkaZ1nXnisHmeuXsuWM"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "cycle": {
+            "year": 2026,
+            "title": "2026 APAC Performance",
+            "status": "active",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31",
+            "departmentsCount": 11,
+            "employeesCount": 52,
+            "serviceCount": 5,
+            "nonServiceCount": 47,
+            "assessmentsTotal": 161,
+            "assessmentsEvaluated": 0,
+            "assessmentsPending": 55,
+            "completion": 0,
+            "averageScore": null,
+            "employeesEvaluated": 0,
+            "employeesInProgress": 0,
+            "employeesNotStarted": 52,
+            "employeeCompletion": 0
+          },
+          "department": {
+            "id": "68d0873852b91a26b1bf8576",
+            "name": "Operations"
+          },
+          "teamLeadName": "Muhammad Usman",
+          "employee": {
+            "id": "68fa40753a50f116c7311622",
+            "name": "Hina Shoukat",
+            "designation": "Acting Lead HR Admin",
+            "email": "hanna@mailinator.com",
+            "role": "member",
+            "isServiceUser": false,
+            "clientName": null,
+            "employeeId": "MAS-CAN-4082",
+            "avatarUrl": null,
+            "tier": null
+          },
+          "assessments": [
+            {
+              "type": "hr",
+              "status": "submitted",
+              "items": [
+                {
+                  "id": "CC1",
+                  "title": "Grounded confidence"
+                },
+                {
+                  "id": "CC2",
+                  "title": "Kindness and Respect"
+                },
+                {
+                  "id": "CC3",
+                  "title": "Passion & Commitment"
+                },
+                {
+                  "id": "CC4",
+                  "title": "Articulate Communication"
+                },
+                {
+                  "id": "CC5",
+                  "title": "Dependability"
+                },
+                {
+                  "id": "CC6",
+                  "title": "Flexibility and agility"
+                },
+                {
+                  "id": "CC7",
+                  "title": "Teamwork"
+                },
+                {
+                  "id": "CC8",
+                  "title": "Trustworthiness & Integrity"
+                },
+                {
+                  "id": "CC9",
+                  "title": "Punctuality"
+                },
+                {
+                  "id": "CC10",
+                  "title": "Policy Adherence"
+                }
+              ],
+              "includeRemarks": true,
+              "ratings": [
+                6,
+                9,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                8,
+                6
+              ],
+              "remarks": "Meets expectations; more initiative on new tasks would help.",
+              "assignee": {
+                "id": "68de5e08d4105ceba857cb51",
+                "name": "HR Department",
+                "role": "HR",
+                "email": null
+              },
+              "assignedAt": "2026-02-16T14:22:39.208Z",
+              "publicToken": null,
+              "publicUrl": null,
+              "assessorName": "HR Department",
+              "assessmentDate": "2026-02-25",
+              "score": 7.1,
+              "kpiScore": null,
+              "valuesScore": null,
+              "recommendedForPromotion": null,
+              "evaluatedAt": null,
+              "draftSavedAt": null,
+              "canSubmit": false
+            },
+            {
+              "type": "ld",
+              "status": "not_set_up",
+              "items": [
+                {
+                  "id": "LnD1",
+                  "title": "Learning Credit Completion & Training Attendance Track"
+                },
+                {
+                  "id": "LnD2",
+                  "title": "Punctuality for Training"
+                },
+                {
+                  "id": "LnD3",
+                  "title": "Training Program Participation"
+                },
+                {
+                  "id": "LnD4",
+                  "title": "Learning Adoption"
+                },
+                {
+                  "id": "LnD5",
+                  "title": "Behavior in Training"
+                }
+              ],
+              "includeRemarks": true,
+              "ratings": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "remarks": "",
+              "assignee": null,
+              "assignedAt": null,
+              "publicToken": null,
+              "publicUrl": null,
+              "assessorName": "",
+              "assessmentDate": null,
+              "score": null,
+              "kpiScore": null,
+              "valuesScore": null,
+              "recommendedForPromotion": null,
+              "evaluatedAt": null,
+              "draftSavedAt": null,
+              "canSubmit": false,
+              "suggestedAssignee": {
+                "id": "6933726253351f240239cb90",
+                "name": "L&D - Operations",
+                "role": "L&D",
+                "email": "learning.development@mailinator.com"
+              }
+            },
+            {
+              "type": "team_lead",
+              "status": "submitted",
+              "items": [
+                {
+                  "id": "V1",
+                  "title": "Communication"
+                },
+                {
+                  "id": "V2",
+                  "title": "Collaboration with the team"
+                },
+                {
+                  "id": "V3",
+                  "title": "Problem solving"
+                },
+                {
+                  "id": "V4",
+                  "title": "Technical depth"
+                },
+                {
+                  "id": "V5",
+                  "title": "Reliability"
+                },
+                {
+                  "id": "V6",
+                  "title": "Mentoring and knowledge sharing"
+                },
+                {
+                  "id": "CV1",
+                  "title": "Take ownership",
+                  "group": "core_value"
+                },
+                {
+                  "id": "CV2",
+                  "title": "Commit to customer success",
+                  "group": "core_value"
+                },
+                {
+                  "id": "CV3",
+                  "title": "Embrace unconventional solutions",
+                  "group": "core_value"
+                },
+                {
+                  "id": "CV4",
+                  "title": "Strive for greatness",
+                  "group": "core_value"
+                },
+                {
+                  "id": "CV5",
+                  "title": "Build trust",
+                  "group": "core_value"
+                },
+                {
+                  "id": "CV6",
+                  "title": "Win together",
+                  "group": "core_value"
+                },
+                {
+                  "id": "CV7",
+                  "title": "Keep it simple",
+                  "group": "core_value"
+                }
+              ],
+              "includeRemarks": true,
+              "ratings": [
+                9,
+                6,
+                8,
+                8,
+                8,
+                7,
+                8,
+                7,
+                7,
+                6,
+                8,
+                7,
+                9
+              ],
+              "remarks": "Consistently delivers good work and keeps the team informed.",
+              "assignee": {
+                "id": "68fa5f5b3a50f116c7311ce8",
+                "name": "Muhammad Usman",
+                "role": "Team Lead",
+                "email": null
+              },
+              "assignedAt": "2026-05-11T08:09:07.017Z",
+              "publicToken": null,
+              "publicUrl": null,
+              "assessorName": "Muhammad Usman",
+              "assessmentDate": "2026-05-13",
+              "score": 7.54,
+              "kpiScore": null,
+              "valuesScore": null,
+              "recommendedForPromotion": null,
+              "evaluatedAt": null,
+              "draftSavedAt": null,
+              "canSubmit": false
+            }
+          ],
+          "overallScore": null,
+          "tier": null,
+          "promotionEligible": false
+        },
+        "message": "Operation completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-11-12T22:16:21.629Z"
+      }
+order: 1000

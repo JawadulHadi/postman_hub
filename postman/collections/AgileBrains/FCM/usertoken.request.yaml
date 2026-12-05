@@ -1,0 +1,14 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/usertoken
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "fcmtoken":"cfJFQ9a1-wLd95XEY1NmX1:APA91bHIHZUew48VyAR_5Hy-JLNOkJFpfgRNZ19k29kdmaJx2PcMotucRmqVy8XmI-NNud9wl84V7EkGH2in54qEgyjshmsP5aAnKjQCgzSXZc827yWKbsFs7DcUX6w7nopL4cA9v-yK"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ec9}}"
+order: 5000

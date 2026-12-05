@@ -1,0 +1,20 @@
+$kind: http-example
+request:
+  url: "{{Server 1}}/api/updateProfilePicConsultant"
+  method: POST
+  headers:
+    Content-Type: multipart/form-data
+    Accept: "*/*"
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: profile_picture
+        src: []
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

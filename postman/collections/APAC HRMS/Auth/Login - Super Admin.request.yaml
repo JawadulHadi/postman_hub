@@ -1,0 +1,48 @@
+$kind: http-request
+description: |-
+  Signs in as the **Super Admin** demo account and stores the JWT in `token_sa` **and** `access_token` (the active session used by every request that has no explicit persona). Also stores `sa_user_id`, `user_id`, `active_role`.
+
+  **Route:** `POST /auth/login`
+
+  **Access:** Public. Rate limit: 5 requests / minute on the auth routes.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Super Admin | Signs in with username or email + password | 200, `data.access_token` + `data.user` (role, permissions, profile) |
+  | Any role | Run this before the requests that act as this persona | Token stored for later requests |
+
+  ### Notes
+  - Set `sa_username` / `sa_password` in the environment first (placeholders ship in the file).
+  - Throttle: 5 logins per minute. In the Collection Runner use a delay of at least 15000 ms between iterations.
+url: "{{base_url}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "{{sa_username}}",
+      "password": "{{sa_password}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      const d = json.data || {};
+      pm.test('Access token returned', function () { pm.expect(d.access_token).to.be.a('string').and.not.empty; });
+      pm.test('User payload returned', function () { pm.expect(d.user).to.have.property('_id'); pm.expect(d.user).to.have.property('role'); });
+      pm.environment.set('access_token', d.access_token);
+      pm.environment.set('token_sa', d.access_token);
+      pm.environment.set('sa_user_id', d.user && d.user._id);
+      pm.environment.set('user_id', d.user && d.user._id);
+      pm.environment.set('active_role', d.user && d.user.role);
+    language: text/javascript
+examples: ./.resources/Login - Super Admin.resources/examples
+order: 1000

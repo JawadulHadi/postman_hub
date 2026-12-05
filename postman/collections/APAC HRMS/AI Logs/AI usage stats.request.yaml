@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Token counts, cost estimate and latency per feature (HR agent, timesheet OCR...).
+
+  **Route:** `GET /ai-logs/stats`
+
+  **Access:** Permission `can_view_reports`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Super Admin / COO | Monthly AI cost review | 200 stats |
+  | Member | No report permission | 403 |
+url: "{{base_url}}/ai-logs/stats?days=30"
+method: GET
+queryParams:
+  - key: days
+    value: "30"
+    description: Rolling window in days (1-365, default 30)
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 1000

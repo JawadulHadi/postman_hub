@@ -1,0 +1,3 @@
+$kind: collection
+description: Department directory. Reads need a JWT; create / update need `can_manage_departments`.
+order: 5000

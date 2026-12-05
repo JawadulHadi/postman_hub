@@ -1,0 +1,147 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/team_lead/submit"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ratings": [
+          9,
+          8,
+          9,
+          8,
+          9,
+          10,
+          9,
+          8,
+          9,
+          9
+        ],
+        "remarks": "Strong ownership and collaboration.",
+        "recommendedForPromotion": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "9"
+    Date: Fri, 13 Nov 2026 19:34:17 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"4fb-Okka7DfJodkkWIhHYKeQL/zkKlw"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "type": "team_lead",
+          "status": "evaluated",
+          "items": [
+            {
+              "id": "V1",
+              "title": "Collaboration within the team"
+            },
+            {
+              "id": "V2",
+              "title": "Documentation quality"
+            },
+            {
+              "id": "V3",
+              "title": "Ownership of assigned tasks"
+            },
+            {
+              "id": "CV1",
+              "title": "Take ownership to completion.",
+              "group": "core_value"
+            },
+            {
+              "id": "CV2",
+              "title": "Commit to customer success",
+              "group": "core_value"
+            },
+            {
+              "id": "CV3",
+              "title": "Embrace the unconventional",
+              "group": "core_value"
+            },
+            {
+              "id": "CV4",
+              "title": "Strive for greatness",
+              "group": "core_value"
+            },
+            {
+              "id": "CV5",
+              "title": "Build trust",
+              "group": "core_value"
+            },
+            {
+              "id": "CV6",
+              "title": "Win together",
+              "group": "core_value"
+            },
+            {
+              "id": "CV7",
+              "title": "Keep it simple",
+              "group": "core_value"
+            }
+          ],
+          "includeRemarks": true,
+          "ratings": [
+            9,
+            8,
+            9,
+            8,
+            9,
+            10,
+            9,
+            8,
+            9,
+            9
+          ],
+          "remarks": "Strong ownership and collaboration.",
+          "assignee": {
+            "id": "68fa5f5b3a50f116c7311ce8",
+            "name": "Muhammad Usman",
+            "role": "Team Lead",
+            "email": "musman@mailinator.com"
+          },
+          "assignedAt": "2026-11-13T19:14:57.521Z",
+          "publicToken": null,
+          "publicUrl": null,
+          "assessorName": "Muhammad Usman",
+          "assessmentDate": "2026-11-13",
+          "score": 8.76,
+          "kpiScore": 8.67,
+          "valuesScore": 8.86,
+          "recommendedForPromotion": true,
+          "evaluatedAt": "2026-11-13T19:34:19.702Z",
+          "draftSavedAt": null
+        },
+        "message": "Team Lead Assessment evaluated.",
+        "statusCode": 200,
+        "timestamp": "2026-11-13T19:34:20.030Z"
+      }
+order: 1000

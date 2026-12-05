@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Brings a soft-deleted document back.
+
+  **Route:** `PUT /documents/admin/restore/{{document_id}}`
+
+  **Access:** Permission `can_update_company_resource`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin | A policy was deleted by mistake | 200, visible again |
+url: "{{base_url}}/documents/admin/restore/{{document_id}}"
+method: PUT
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 8000

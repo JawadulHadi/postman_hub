@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Loads the form the client sees from the emailed link.
+
+  **Route:** `GET /pms-public/feedback/{{pms_client_token}}`
+
+  **Access:** Public token (4-64 chars: letters, digits, _ and -). 30 / minute.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Client | Open the emailed link | 200 form with KPIs |
+  | Client | Invalid or used token | 404 |
+url: "{{base_url}}/pms-public/feedback/{{pms_client_token}}"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Open client feedback form.resources/examples
+order: 1000

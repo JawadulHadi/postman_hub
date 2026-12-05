@@ -1,0 +1,49 @@
+$kind: http-request
+description: |-
+  Saves partial ratings (null = not rated yet).
+
+  **Route:** `PUT /pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/hr/draft`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR assessor | Stop halfway and continue later | 200 "Draft saved." |
+  | HR assessor | Rating outside 1-10 | 400 |
+url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/hr/draft"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "ratings": [
+            8,
+            7,
+            null,
+            9,
+            8,
+            7,
+            8,
+            null,
+            9,
+            10
+        ],
+        "remarks": "In progress - still collecting feedback."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Save HR draft.resources/examples
+order: 7000

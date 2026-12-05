@@ -1,0 +1,8 @@
+$kind: collection
+description: |-
+  Manage the email reminders sent to assessors for a PMS cycle.
+
+  **Run order:** Login (HR) -> Set reminder dates -> Check reminder dates and sent dates -> Send reminders now.
+
+  **Access:** HR or `can_manage_pms`. Requests use `{{token_hr}}`, which is saved automatically by Login (HR).
+order: 5000

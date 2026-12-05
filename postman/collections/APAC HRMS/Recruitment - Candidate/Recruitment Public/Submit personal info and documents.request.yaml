@@ -1,0 +1,74 @@
+$kind: http-request
+description: |-
+  Candidate submits personal information (JSON string in `personalInfo`) and/or documents (max 5 MB each).
+
+  **Route:** `POST /recruitment-public/personal/{{candidate_personal_token}}`
+
+  **Access:** Public (single-use token).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Candidate | Submit personal details only | 200 "Personal Information and Documents Submitted Successfully" |
+  | Candidate | Also attach CNIC, photo, resume, certificates | 200 (enable the file fields) |
+  | Candidate | Sends neither info nor files | Error "At least personal information or documents must be provided" |
+
+  ### Notes
+  - File fields are disabled by default - tick them and pick files to test uploads: cnic (max 2), photograph (1), resume (1), educationalDocs (5), experienceLetter (2), salarySlip (3).
+  - Timeout 180 s.
+url: "{{base_url}}/recruitment-public/personal/{{candidate_personal_token}}"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: personalInfo
+      value: '{"gender":"Female","maritalStatus":"Single","mobile":"+923001234567","telephone":"+922111222333","address":"12 Demo Street, Karachi, Pakistan","nationality":"Pakistani","dateOfBirth":"1996-04-12","bloodGroup":"O+","fatherName":"John Doe","motherName":"Mary Doe","emergencyContact":{"name":"John Doe","relationship":"Father","telephone":"+922111222333","address":"12 Demo Street, Karachi","mobile":"+923009876543"},"nextOfKin":{"name":"Mary Doe","relationship":"Mother","mobile":"+923001112233","sameAsEmergency":"No"},"totalExperience":{"years":"4","months":"6"},"education":[{"degree":"BS Computer Science","institution":"Demo University","year":"2018"}],"employmentHistory":[{"companyName":"Example Tech Ltd","designation":"Software Engineer","duration":"2018-2022","reasonForLeaving":"Career growth"}]}'
+      description: JSON string (PersonalInfoDto)
+    - type: file
+      key: cnic
+      src:
+        - ""
+      description: CNIC (PDF/JPG/PNG, max 2)
+      disabled: true
+    - type: file
+      key: photograph
+      src:
+        - ""
+      description: Photograph (JPG/PNG)
+      disabled: true
+    - type: file
+      key: resume
+      src:
+        - ""
+      description: Resume (PDF/DOCX)
+      disabled: true
+    - type: file
+      key: educationalDocs
+      src:
+        - ""
+      description: Certificates (max 5)
+      disabled: true
+    - type: file
+      key: experienceLetter
+      src:
+        - ""
+      description: Experience letters (max 2)
+      disabled: true
+    - type: file
+      key: salarySlip
+      src:
+        - ""
+      description: Salary slips (max 3)
+      disabled: true
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 3000

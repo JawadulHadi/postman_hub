@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Imports a leave-bank XLSX / XLS (max 10 MB) and returns created / updated counts and per-employee status.
+
+  **Route:** `POST /leavebank/upload`
+
+  **Access:** Permission `can_manage_leave_bank`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin | Monthly import from payroll | 200/201 with `createdCount`, `updatedCount`, `processedUser[]` |
+  | HR Admin | Wrong file type (e.g. PDF) | 4xx invalid type |
+  | Member | Tries to upload | 403 |
+
+  ### Notes
+  - Pick a local `.xlsx` in the `file` field. Timeout 120 s.
+url: "{{base_url}}/leavebank/upload?month={{leave_month}}"
+method: POST
+queryParams:
+  - key: month
+    value: "{{leave_month}}"
+    description: Optional month for the response data
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - ""
+      description: XLSX or XLS leave bank workbook
+    - type: text
+      key: month
+      value: "{{leave_month}}"
+      description: Month being processed
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,48 @@
+$kind: http-request
+description: |-
+  Builds the client feedback form and emails the public link. Stores `pms_client_token` and the KPI count.
+
+  **Route:** `PUT /pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/client/form`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Client-facing employee needs customer feedback | 200 `publicToken`, `publicUrl` |
+  | HR | Internal employee | 400 service-only form |
+
+  ### Notes
+  - `clientEmail` is required the first time; omit it on later KPI edits to keep the saved address.
+  - `includeRemarks` is still accepted but ignored: the client must always write remarks.
+url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/client/form"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kpis": [
+        "Collaboration within the team",
+        "Documentation quality",
+        "Ownership of assigned tasks"
+      ],
+      "clientName": "Northwind Traders",
+      "clientEmail": "mumer@apac.microagility.com"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      { const v = pick("publicToken"); if (v !== undefined) { pm.environment.set('pms_client_token', String(v)); } else { console.warn('Could not capture pms_client_token from the response'); } }
+    language: text/javascript
+examples: ./.resources/Build Client form and public link.resources/examples
+order: 10000

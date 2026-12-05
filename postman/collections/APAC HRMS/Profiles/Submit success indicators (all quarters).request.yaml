@@ -1,0 +1,66 @@
+$kind: http-request
+description: |-
+  Adds / updates / removes the quarterly success indicators of an employee in one call.
+
+  **Route:** `POST /profiles/indicators/{{member_user_id}}`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Member | Define goals for Q1 and activate the quarter | 200 `IQuarter[]` |
+  | Team Lead / HR | Review progress and mark indicators MET / UNMET | 200 |
+  | Anyone | Quarter outside 1-4 | 400 |
+
+  ### Notes
+  - indicator `status`: IN_PROGRESS, PARTIALLY_MET, UNMET, MET, AWAITING.
+url: "{{base_url}}/profiles/indicators/{{member_user_id}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "successIndicators": [
+        {
+          "quarter": 1,
+          "isActive": true,
+          "year": 2026,
+          "indicators": [
+            {
+              "key": 1,
+              "id": 1,
+              "content": "Ship the leave-bank export endpoint",
+              "status": "IN_PROGRESS",
+              "isMoved": false,
+              "isTransferred": false
+            },
+            {
+              "key": 1,
+              "id": 2,
+              "content": "Reach 80% unit-test coverage on the request module",
+              "status": "AWAITING",
+              "isMoved": false,
+              "isTransferred": false
+            }
+          ]
+        },
+        {
+          "quarter": 2,
+          "isActive": false,
+          "year": 2026,
+          "indicators": []
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 4000

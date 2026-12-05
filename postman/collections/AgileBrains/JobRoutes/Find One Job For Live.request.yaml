@@ -1,0 +1,13 @@
+$kind: http-request
+url: https://server.agilebrains.com/user/findOneJobForLive
+method: POST
+headers:
+  Origin: https://www.agilebrains.com
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": \"65686fd8b089d700135f2d55\"\r
+
+    }"
+order: 13000

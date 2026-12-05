@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  All requests of the signed-in user. Add `page` / `limit` to paginate.
+
+  **Route:** `GET /requests/my/request`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Member | Check status of my leave | 200 `Found N request(s)` |
+url: "{{base_url}}/requests/my/request"
+method: GET
+queryParams:
+  - key: page
+    value: "1"
+    disabled: true
+    description: Page number
+  - key: limit
+    value: "10"
+    disabled: true
+    description: Items per page
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_member}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 6000

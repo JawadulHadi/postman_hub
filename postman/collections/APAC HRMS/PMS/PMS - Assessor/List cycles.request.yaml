@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Cycles newest first; assessors get no average score.
+
+  **Route:** `GET /pms/cycles`
+
+  **Access:** Any signed-in user.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR / manager | Headline numbers per cycle | 200 with averages |
+  | Team Lead | Find the open cycle | 200 without averages |
+url: "{{base_url}}/pms/cycles"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_team_lead}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/List cycles.resources/examples
+order: 1000

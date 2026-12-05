@@ -1,0 +1,138 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}"
+  method: GET
+  queryParams:
+    - key: departmentId
+      value: "{{pms_department_id}}"
+      disabled: true
+      description: "The department filter: only this department"
+    - key: search
+      value: shahzaib
+      disabled: true
+      description: Department or team lead name contains this text
+    - key: page
+      value: "1"
+      disabled: true
+      description: Page number; send neither page nor limit to get everything
+    - key: limit
+      value: "10"
+      disabled: true
+      description: Items per page (1-100)
+    - key: include
+      value: dashboard
+      disabled: true
+      description: Also return the dashboard in the same response
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "8"
+    Date: Thu, 12 Nov 2026 21:57:00 GMT
+    X-RateLimit-Reset: "3"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"4d1-SawL3xULlzDze2POrVi7YU5Dj6U"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "cycle": {
+            "year": 2026,
+            "title": "2026 APAC Performance",
+            "status": "active",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31",
+            "departmentsCount": 11,
+            "employeesCount": 51,
+            "serviceCount": 4,
+            "nonServiceCount": 47,
+            "assessmentsTotal": 157,
+            "assessmentsEvaluated": 0,
+            "assessmentsPending": 52,
+            "completion": 0,
+            "averageScore": null,
+            "employeesEvaluated": 0,
+            "employeesInProgress": 0,
+            "employeesNotStarted": 51,
+            "employeeCompletion": 0
+          },
+          "departments": [],
+          "departmentOptions": [
+            {
+              "id": "68efb5f4156089c620b75d35",
+              "name": "Admin"
+            },
+            {
+              "id": "68d087eb52b91a26b1bf858b",
+              "name": "BD Canada"
+            },
+            {
+              "id": "68d0880852b91a26b1bf8592",
+              "name": "BD USA"
+            },
+            {
+              "id": "68d088ab52b91a26b1bf85ae",
+              "name": "Digital Marketing"
+            },
+            {
+              "id": "68d0885b52b91a26b1bf85a0",
+              "name": "Finance"
+            },
+            {
+              "id": "68d087dd52b91a26b1bf8584",
+              "name": "Global Recruitment"
+            },
+            {
+              "id": "68efb7c3156089c620b75d56",
+              "name": "Graphic Designing"
+            },
+            {
+              "id": "68d0883552b91a26b1bf8599",
+              "name": "IT"
+            },
+            {
+              "id": "68d087a152b91a26b1bf857d",
+              "name": "JobsInGTA"
+            },
+            {
+              "id": "68d0873852b91a26b1bf8576",
+              "name": "Operations"
+            },
+            {
+              "id": "68d0892452b91a26b1bf85bc",
+              "name": "Solutions Delivery Team"
+            }
+          ],
+          "pagination": {
+            "total": 0,
+            "page": 1,
+            "limit": 0,
+            "totalPages": 1
+          }
+        },
+        "message": "Operation completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-11-12T21:57:03.986Z"
+      }
+order: 1000

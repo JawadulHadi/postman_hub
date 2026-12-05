@@ -1,0 +1,57 @@
+$kind: http-request
+description: |-
+  Candidate answers commitment, salary and notice-period questions.
+
+  **Route:** `POST /recruitment-public/clarification/{{candidate_token}}`
+
+  **Access:** Public (single-use token).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Candidate | Fills and submits once | 200 "Clarification Form Submitted Successfully" |
+  | Candidate | Submits twice (token used) | 400/404 token already used |
+  | Candidate | CNIC not in 12345-1234567-1 format | 400 |
+url: "{{base_url}}/recruitment-public/clarification/{{candidate_token}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "cnicNo": "42101-1234567-1",
+      "longTermCommitment": "I am looking for a long-term role where I can grow into a technical lead.",
+      "oneYearCommitment": "Yes, I can commit to at least one year.",
+      "referenceCheckAllowed": "Yes, references may be contacted.",
+      "currentOrganization": {
+        "name": "Example Tech Ltd",
+        "pointOfContact": "John Smith",
+        "contactCell": "+923001234567",
+        "businessEmail": "hr@example-tech.mailinator.com"
+      },
+      "currentGrossSalary": "350000",
+      "monthlyCommissions": "0",
+      "perksAndBenefits": "Provident fund, medical allowance",
+      "healthInsurance": "Self and family",
+      "lifeInsurance": "Yes",
+      "eobi": "Yes",
+      "increments": "Annual 10%",
+      "expectedGrossSalary": "450000",
+      "noticePeriod": 30,
+      "officeTimingComfort": "Comfortable with 9 AM to 6 PM, including occasional late calls.",
+      "signature": "Jane Doe"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 2000

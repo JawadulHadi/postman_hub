@@ -1,0 +1,65 @@
+$kind: http-request
+description: |-
+  Leave records with holiday data and analytics. Enable the disabled query params to filter.
+
+  **Route:** `GET /leavebank`
+
+  **Access:** Any signed-in user; data is scoped by role.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin / Super Admin / COO | See every employee balance and analytics | 200 `records`, `analytics` |
+  | Team Lead / Reporting Line | See own team plus own record | 200 |
+  | Member | See only own balance | 200 `myRecords` |
+url: "{{base_url}}/leavebank?year={{leave_year}}"
+method: GET
+queryParams:
+  - key: year
+    value: "{{leave_year}}"
+    description: Filter by year
+  - key: month
+    value: january
+    disabled: true
+    description: Return only this month
+  - key: monthField
+    value: casualLeave
+    disabled: true
+    description: workingDays, shortHours, casualLeave, sickLeave, absent, extraHours, netHoursWorked
+  - key: monthMinValue
+    value: "0"
+    disabled: true
+    description: Minimum value of monthField
+  - key: department
+    value: Solutions Delivery Team
+    disabled: true
+    description: Department name
+  - key: role
+    value: TEAM_LEAD
+    disabled: true
+    description: Role filter
+  - key: employeeId
+    value: "{{employee_id}}"
+    disabled: true
+    description: Employee id
+  - key: email
+    value: member.user@mailinator.com
+    disabled: true
+    description: Email filter
+  - key: hasRemainingLeaves
+    value: "true"
+    disabled: true
+    description: true / false
+  - key: sort
+    value: -year
+    disabled: true
+    description: Prefix with - for descending
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 1000

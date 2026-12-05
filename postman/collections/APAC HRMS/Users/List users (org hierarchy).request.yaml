@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Returns users grouped by organisational hierarchy, filtered by the caller role.
+
+  **Route:** `GET /user/all`
+
+  **Access:** Any signed-in user; the view depends on the role.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR / Admin | See every employee with department and role | 200, full hierarchy |
+  | Team Lead | See own team | 200, reduced list |
+  | Member | See colleagues allowed for the role | 200, restricted view |
+url: "{{base_url}}/user/all"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/List users (org hierarchy).resources/examples
+order: 1000

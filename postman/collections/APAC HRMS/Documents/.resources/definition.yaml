@@ -1,0 +1,3 @@
+$kind: collection
+description: Company resources stored in GCS. View needs `can_view_company_resource`; upload / update / delete / restore need `can_update_company_resource`.
+order: 6000

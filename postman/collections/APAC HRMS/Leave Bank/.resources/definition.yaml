@@ -1,0 +1,3 @@
+$kind: collection
+description: Leave balances imported from Excel. Reading is role-scoped; upload / email / delete need `can_manage_leave_bank`.
+order: 9000

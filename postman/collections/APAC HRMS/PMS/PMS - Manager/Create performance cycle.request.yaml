@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  Opens the yearly cycle (dates default to Jan 1 - Dec 31).
+
+  **Route:** `POST /pms/cycles`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR | Start the 2026 review year | 201 cycle summary |
+  | HR | Cycle for the year already exists | 409/400 |
+  | Member | Tries to open a cycle | 403 |
+url: "{{base_url}}/pms/cycles"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "year": {{pms_year}},
+        "startDate": "{{startDate}}",
+        "endDate": "{{endData}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Create performance cycle.resources/examples
+order: 1000

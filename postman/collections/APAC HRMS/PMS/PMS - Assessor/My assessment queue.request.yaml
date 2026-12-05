@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  The signed-in user queue: assigned forms they are the assessor of (drafts included), across every open cycle and every form type. An evaluated form leaves the queue. Same rows as `forms/:type?assessor=me`.
+
+  **Route:** `GET /pms/my-assessments`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+
+  | Perspective | Scenario | Expected |
+  | --- | --- | --- |
+  | Team Lead / Trainer / HR / COO | See what to fill next | 200 `PmsMyAssessment[]` |
+url: "{{base_url}}/pms/my-assessments?year={{pms_year}}"
+method: GET
+queryParams:
+  - key: year
+    value: "{{pms_year}}"
+    description: Defaults to every active cycle
+  - key: status
+    value: assigned
+    disabled: true
+    description: Only assigned is allowed
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_team_lead}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 14000

@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  Closes the discrepancy without sending an email (`sendEmail: false`).
+
+  **Route:** `POST /leavebank/emails/{{employee_id}}`
+
+  **Access:** Permission `can_manage_leave_bank`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin | Discrepancy was a false alarm | 200/201, no email |
+url: "{{base_url}}/leavebank/emails/{{employee_id}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "sendEmail": false,
+      "month": "{{leave_month}}",
+      "year": {{leave_year}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 7000

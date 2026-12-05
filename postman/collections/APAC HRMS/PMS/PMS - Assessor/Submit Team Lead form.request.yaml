@@ -1,0 +1,56 @@
+$kind: http-request
+description: |-
+  Team lead evaluates: 3 KPI ratings followed by the 7 core-value ratings, remarks and the Yes / No "Recommended for Promotion" (HR Form 01).
+
+  **Route:** `POST /pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/team_lead/submit`
+
+  **Access:** Any signed-in user (Bearer JWT).
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Team Lead | Evaluate a team member | 200, `score` = mean of `kpiScore` and `valuesScore` |
+  | COO | Evaluate a team lead (same route, COO token) | 200 |
+  | Team Lead | Rating count differs from the form length | 400 |
+
+  ### Notes
+  - The ratings count must equal the number of KPIs built plus 7 core values (10 with 3 KPIs).
+  - Form 01 scoring: KPI score = mean of the KPI ratings, Values score = mean of the 7 values, TL score = mean of those two (half each).
+  - Remarks and `recommendedForPromotion` are required on this form.
+url: "{{base_url}}/pms/cycles/{{pms_year}}/members/{{member_user_id}}/assessments/team_lead/submit"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ratings": [
+        9,
+        8,
+        9,
+        8,
+        9,
+        10,
+        9,
+        8,
+        9,
+        9
+      ],
+      "remarks": "Strong ownership and collaboration.",
+      "recommendedForPromotion": true
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_team_lead}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+examples: ./.resources/Submit Team Lead form.resources/examples
+order: 11000

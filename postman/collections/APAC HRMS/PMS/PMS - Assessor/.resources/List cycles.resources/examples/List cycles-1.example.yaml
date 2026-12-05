@@ -1,0 +1,84 @@
+$kind: http-example
+name: List cycles
+request:
+  url: "{{base_url}}/pms/cycles"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "9"
+    Date: Fri, 13 Nov 2026 19:12:33 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "925"
+    ETag: W/"39d-yKiD0ge7XYGBhTUhBd/aw+VjWfA"
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": [
+          {
+            "year": 2026,
+            "title": "2026 APAC Performance",
+            "status": "active",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31",
+            "departmentsCount": 11,
+            "employeesCount": 52,
+            "serviceCount": 5,
+            "nonServiceCount": 47,
+            "assessmentsTotal": 161,
+            "assessmentsEvaluated": 100,
+            "assessmentsPending": 46,
+            "completion": 62,
+            "averageScore": null,
+            "employeesEvaluated": 27,
+            "employeesInProgress": 10,
+            "employeesNotStarted": 15,
+            "employeeCompletion": 52
+          },
+          {
+            "year": 2025,
+            "title": "2025 APAC Performance",
+            "status": "active",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31",
+            "departmentsCount": 11,
+            "employeesCount": 52,
+            "serviceCount": 5,
+            "nonServiceCount": 47,
+            "assessmentsTotal": 161,
+            "assessmentsEvaluated": 99,
+            "assessmentsPending": 46,
+            "completion": 61,
+            "averageScore": null,
+            "employeesEvaluated": 27,
+            "employeesInProgress": 10,
+            "employeesNotStarted": 15,
+            "employeeCompletion": 52
+          }
+        ],
+        "message": "Operation completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-11-13T19:12:37.396Z"
+      }
+order: 2000

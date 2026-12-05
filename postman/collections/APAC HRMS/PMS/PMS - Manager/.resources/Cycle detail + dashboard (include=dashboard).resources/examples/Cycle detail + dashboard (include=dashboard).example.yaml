@@ -1,0 +1,838 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}?include=dashboard&page=1&limit=10"
+  method: GET
+  queryParams:
+    - key: include
+      value: dashboard
+      description: Adds the dashboard (without the cycle repeated) to the response
+    - key: page
+      value: "1"
+      description: Page of departments
+    - key: limit
+      value: "10"
+      description: Departments per page (1-100)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "8"
+    Date: Thu, 12 Nov 2026 21:57:24 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"3c9f-zd17FkXyBBcy1+HNtHGjBOjPVjM"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "cycle": {
+            "year": 2026,
+            "title": "2026 APAC Performance",
+            "status": "active",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31",
+            "departmentsCount": 11,
+            "employeesCount": 51,
+            "serviceCount": 4,
+            "nonServiceCount": 47,
+            "assessmentsTotal": 157,
+            "assessmentsEvaluated": 0,
+            "assessmentsPending": 52,
+            "completion": 0,
+            "averageScore": null,
+            "employeesEvaluated": 0,
+            "employeesInProgress": 0,
+            "employeesNotStarted": 51,
+            "employeeCompletion": 0
+          },
+          "departments": [
+            {
+              "id": "68efb5f4156089c620b75d35",
+              "name": "Admin",
+              "teamLead": {
+                "id": "68fa57903a50f116c7311a4f",
+                "name": "Iftikhar Zulfiqar",
+                "designation": "Lead Admin",
+                "email": "izulfiqar@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7038",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa57903a50f116c7311a4f_1761238260906.jpg",
+                "tier": null
+              },
+              "employeesCount": 2,
+              "serviceCount": 0,
+              "nonServiceCount": 2,
+              "assessmentsTotal": 6,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 1,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 2,
+              "employeeCompletion": 0
+            },
+            {
+              "id": "68d087eb52b91a26b1bf858b",
+              "name": "BD Canada",
+              "teamLead": {
+                "id": "68fa4a9b3a50f116c7311796",
+                "name": "Samrullah Nazir",
+                "designation": "Team Lead - Business Development",
+                "email": "ron@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": true,
+                "clientName": "Demo Client",
+                "employeeId": "MAS-CAN-4061",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa4a9b3a50f116c7311796_1762355442220.jpg",
+                "tier": null
+              },
+              "employeesCount": 13,
+              "serviceCount": 2,
+              "nonServiceCount": 11,
+              "assessmentsTotal": 41,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 15,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 13,
+              "employeeCompletion": 0
+            },
+            {
+              "id": "68d0880852b91a26b1bf8592",
+              "name": "BD USA",
+              "teamLead": {
+                "id": "68fa6e2e3a50f116c731221a",
+                "name": "Ali Abbas",
+                "designation": "Team Lead - Business Development",
+                "email": "",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": null,
+                "avatarUrl": null,
+                "tier": null
+              },
+              "employeesCount": 2,
+              "serviceCount": 0,
+              "nonServiceCount": 2,
+              "assessmentsTotal": 6,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 0,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 2,
+              "employeeCompletion": 0
+            },
+            {
+              "id": "68d088ab52b91a26b1bf85ae",
+              "name": "Digital Marketing",
+              "teamLead": {
+                "id": "68fa5e4f3a50f116c7311c39",
+                "name": "Taqi Raza",
+                "designation": "Senior Digital Marketer",
+                "email": "traza@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5070",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa5e4f3a50f116c7311c39_cropped-image_1768837499866.jpg",
+                "tier": null
+              },
+              "employeesCount": 3,
+              "serviceCount": 0,
+              "nonServiceCount": 3,
+              "assessmentsTotal": 9,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 4,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 3,
+              "employeeCompletion": 0
+            },
+            {
+              "id": "68d0885b52b91a26b1bf85a0",
+              "name": "Finance",
+              "teamLead": {
+                "id": "68fa39423a50f116c73114e6",
+                "name": "Nasir Ahmer",
+                "designation": "Assistant Team Lead Finance",
+                "email": "nahmer@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-ADM-7017",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa39423a50f116c73114e6_1761233532014.jpg",
+                "tier": null
+              },
+              "employeesCount": 6,
+              "serviceCount": 0,
+              "nonServiceCount": 6,
+              "assessmentsTotal": 18,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 7,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 6,
+              "employeeCompletion": 0
+            },
+            {
+              "id": "68d087dd52b91a26b1bf8584",
+              "name": "Global Recruitment",
+              "teamLead": {
+                "id": "68fa3ff83a50f116c73115fe",
+                "name": "Shahzeb Khan",
+                "designation": "Senior Team Lead - Recruitment",
+                "email": "skhan1@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-CAN-4002",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa3ff83a50f116c73115fe_cropped-image_1783953004622.jpg",
+                "tier": null
+              },
+              "employeesCount": 12,
+              "serviceCount": 0,
+              "nonServiceCount": 12,
+              "assessmentsTotal": 36,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 9,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 12,
+              "employeeCompletion": 0
+            },
+            {
+              "id": "68efb7c3156089c620b75d56",
+              "name": "Graphic Designing",
+              "teamLead": {
+                "id": "68fa5d793a50f116c7311bcd",
+                "name": "Muzaffar Tahir",
+                "designation": "Lead Designer",
+                "email": "mtahir@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5016",
+                "avatarUrl": "https://storage.googleapis.com/iagility-apac/document_68d5280ea98d09600d6e4ef5_1561194362604_1766590214967.jpeg",
+                "tier": null
+              },
+              "employeesCount": 2,
+              "serviceCount": 0,
+              "nonServiceCount": 2,
+              "assessmentsTotal": 6,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 1,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 2,
+              "employeeCompletion": 0
+            },
+            {
+              "id": "68d0883552b91a26b1bf8599",
+              "name": "IT",
+              "teamLead": {
+                "id": "695bc9ba2a83cd1808111c1e",
+                "name": "Rohail Ishtiaq",
+                "designation": "Lead IT Infrastructure",
+                "email": "",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": null,
+                "avatarUrl": null,
+                "tier": null
+              },
+              "employeesCount": 1,
+              "serviceCount": 0,
+              "nonServiceCount": 1,
+              "assessmentsTotal": 3,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 1,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 1,
+              "employeeCompletion": 0
+            },
+            {
+              "id": "68d087a152b91a26b1bf857d",
+              "name": "JobsInGTA",
+              "teamLead": {
+                "id": "68fa33333a50f116c73112c2",
+                "name": "Farin Baiq",
+                "designation": "Technical Product Lead",
+                "email": "fareen@mailinator.com",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": "MAS-MIS-5047",
+                "avatarUrl": null,
+                "tier": null
+              },
+              "employeesCount": 5,
+              "serviceCount": 1,
+              "nonServiceCount": 4,
+              "assessmentsTotal": 16,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 6,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 5,
+              "employeeCompletion": 0
+            },
+            {
+              "id": "68d0873852b91a26b1bf8576",
+              "name": "Operations",
+              "teamLead": {
+                "id": "68fa5f5b3a50f116c7311ce8",
+                "name": "Muhammad Usman",
+                "designation": "Chief Operating Officer",
+                "email": "",
+                "role": "team_lead",
+                "isServiceUser": false,
+                "clientName": null,
+                "employeeId": null,
+                "avatarUrl": null,
+                "tier": null
+              },
+              "employeesCount": 4,
+              "serviceCount": 0,
+              "nonServiceCount": 4,
+              "assessmentsTotal": 12,
+              "assessmentsEvaluated": 0,
+              "assessmentsPending": 7,
+              "completion": 0,
+              "averageScore": null,
+              "employeesEvaluated": 0,
+              "employeesInProgress": 0,
+              "employeesNotStarted": 4,
+              "employeeCompletion": 0
+            }
+          ],
+          "departmentOptions": [
+            {
+              "id": "68efb5f4156089c620b75d35",
+              "name": "Admin"
+            },
+            {
+              "id": "68d087eb52b91a26b1bf858b",
+              "name": "BD Canada"
+            },
+            {
+              "id": "68d0880852b91a26b1bf8592",
+              "name": "BD USA"
+            },
+            {
+              "id": "68d088ab52b91a26b1bf85ae",
+              "name": "Digital Marketing"
+            },
+            {
+              "id": "68d0885b52b91a26b1bf85a0",
+              "name": "Finance"
+            },
+            {
+              "id": "68d087dd52b91a26b1bf8584",
+              "name": "Global Recruitment"
+            },
+            {
+              "id": "68efb7c3156089c620b75d56",
+              "name": "Graphic Designing"
+            },
+            {
+              "id": "68d0883552b91a26b1bf8599",
+              "name": "IT"
+            },
+            {
+              "id": "68d087a152b91a26b1bf857d",
+              "name": "JobsInGTA"
+            },
+            {
+              "id": "68d0873852b91a26b1bf8576",
+              "name": "Operations"
+            },
+            {
+              "id": "68d0892452b91a26b1bf85bc",
+              "name": "Solutions Delivery Team"
+            }
+          ],
+          "pagination": {
+            "total": 11,
+            "page": 1,
+            "limit": 10,
+            "totalPages": 2
+          },
+          "dashboard": {
+            "previousCycle": null,
+            "pendingAssessments": 157,
+            "departments": [
+              {
+                "id": "68efb5f4156089c620b75d35",
+                "name": "Admin",
+                "teamLead": {
+                  "id": "68fa57903a50f116c7311a4f",
+                  "name": "Iftikhar Zulfiqar",
+                  "designation": "Lead Admin",
+                  "email": "izulfiqar@mailinator.com",
+                  "role": "team_lead",
+                  "isServiceUser": false,
+                  "clientName": null,
+                  "employeeId": "MAS-ADM-7038",
+                  "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa57903a50f116c7311a4f_1761238260906.jpg",
+                  "tier": null
+                },
+                "employeesCount": 2,
+                "serviceCount": 0,
+                "nonServiceCount": 2,
+                "assessmentsTotal": 6,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 1,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 2,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68d087eb52b91a26b1bf858b",
+                "name": "BD Canada",
+                "teamLead": {
+                  "id": "68fa4a9b3a50f116c7311796",
+                  "name": "Samrullah Nazir",
+                  "designation": "Team Lead - Business Development",
+                  "email": "ron@mailinator.com",
+                  "role": "team_lead",
+                  "isServiceUser": true,
+                  "clientName": "Demo Client",
+                  "employeeId": "MAS-CAN-4061",
+                  "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa4a9b3a50f116c7311796_1762355442220.jpg",
+                  "tier": null
+                },
+                "employeesCount": 13,
+                "serviceCount": 2,
+                "nonServiceCount": 11,
+                "assessmentsTotal": 41,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 15,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 13,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68d0880852b91a26b1bf8592",
+                "name": "BD USA",
+                "teamLead": {
+                  "id": "68fa6e2e3a50f116c731221a",
+                  "name": "Ali Abbas",
+                  "designation": "Team Lead - Business Development",
+                  "email": "",
+                  "role": "team_lead",
+                  "isServiceUser": false,
+                  "clientName": null,
+                  "employeeId": null,
+                  "avatarUrl": null,
+                  "tier": null
+                },
+                "employeesCount": 2,
+                "serviceCount": 0,
+                "nonServiceCount": 2,
+                "assessmentsTotal": 6,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 0,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 2,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68d088ab52b91a26b1bf85ae",
+                "name": "Digital Marketing",
+                "teamLead": {
+                  "id": "68fa5e4f3a50f116c7311c39",
+                  "name": "Taqi Raza",
+                  "designation": "Senior Digital Marketer",
+                  "email": "traza@mailinator.com",
+                  "role": "team_lead",
+                  "isServiceUser": false,
+                  "clientName": null,
+                  "employeeId": "MAS-MIS-5070",
+                  "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa5e4f3a50f116c7311c39_cropped-image_1768837499866.jpg",
+                  "tier": null
+                },
+                "employeesCount": 3,
+                "serviceCount": 0,
+                "nonServiceCount": 3,
+                "assessmentsTotal": 9,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 4,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 3,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68d0885b52b91a26b1bf85a0",
+                "name": "Finance",
+                "teamLead": {
+                  "id": "68fa39423a50f116c73114e6",
+                  "name": "Nasir Ahmer",
+                  "designation": "Assistant Team Lead Finance",
+                  "email": "nahmer@mailinator.com",
+                  "role": "team_lead",
+                  "isServiceUser": false,
+                  "clientName": null,
+                  "employeeId": "MAS-ADM-7017",
+                  "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa39423a50f116c73114e6_1761233532014.jpg",
+                  "tier": null
+                },
+                "employeesCount": 6,
+                "serviceCount": 0,
+                "nonServiceCount": 6,
+                "assessmentsTotal": 18,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 7,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 6,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68d087dd52b91a26b1bf8584",
+                "name": "Global Recruitment",
+                "teamLead": {
+                  "id": "68fa3ff83a50f116c73115fe",
+                  "name": "Shahzeb Khan",
+                  "designation": "Senior Team Lead - Recruitment",
+                  "email": "skhan1@mailinator.com",
+                  "role": "team_lead",
+                  "isServiceUser": false,
+                  "clientName": null,
+                  "employeeId": "MAS-CAN-4002",
+                  "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa3ff83a50f116c73115fe_cropped-image_1783953004622.jpg",
+                  "tier": null
+                },
+                "employeesCount": 12,
+                "serviceCount": 0,
+                "nonServiceCount": 12,
+                "assessmentsTotal": 36,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 9,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 12,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68efb7c3156089c620b75d56",
+                "name": "Graphic Designing",
+                "teamLead": {
+                  "id": "68fa5d793a50f116c7311bcd",
+                  "name": "Muzaffar Tahir",
+                  "designation": "Lead Designer",
+                  "email": "mtahir@mailinator.com",
+                  "role": "team_lead",
+                  "isServiceUser": false,
+                  "clientName": null,
+                  "employeeId": "MAS-MIS-5016",
+                  "avatarUrl": "https://storage.googleapis.com/iagility-apac/document_68d5280ea98d09600d6e4ef5_1561194362604_1766590214967.jpeg",
+                  "tier": null
+                },
+                "employeesCount": 2,
+                "serviceCount": 0,
+                "nonServiceCount": 2,
+                "assessmentsTotal": 6,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 1,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 2,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68d0883552b91a26b1bf8599",
+                "name": "IT",
+                "teamLead": {
+                  "id": "695bc9ba2a83cd1808111c1e",
+                  "name": "Rohail Ishtiaq",
+                  "designation": "Lead IT Infrastructure",
+                  "email": "",
+                  "role": "team_lead",
+                  "isServiceUser": false,
+                  "clientName": null,
+                  "employeeId": null,
+                  "avatarUrl": null,
+                  "tier": null
+                },
+                "employeesCount": 1,
+                "serviceCount": 0,
+                "nonServiceCount": 1,
+                "assessmentsTotal": 3,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 1,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 1,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68d087a152b91a26b1bf857d",
+                "name": "JobsInGTA",
+                "teamLead": {
+                  "id": "68fa33333a50f116c73112c2",
+                  "name": "Farin Baiq",
+                  "designation": "Technical Product Lead",
+                  "email": "fareen@mailinator.com",
+                  "role": "team_lead",
+                  "isServiceUser": false,
+                  "clientName": null,
+                  "employeeId": "MAS-MIS-5047",
+                  "avatarUrl": null,
+                  "tier": null
+                },
+                "employeesCount": 5,
+                "serviceCount": 1,
+                "nonServiceCount": 4,
+                "assessmentsTotal": 16,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 6,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 5,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68d0873852b91a26b1bf8576",
+                "name": "Operations",
+                "teamLead": {
+                  "id": "68fa5f5b3a50f116c7311ce8",
+                  "name": "Muhammad Usman",
+                  "designation": "Chief Operating Officer",
+                  "email": "",
+                  "role": "team_lead",
+                  "isServiceUser": false,
+                  "clientName": null,
+                  "employeeId": null,
+                  "avatarUrl": null,
+                  "tier": null
+                },
+                "employeesCount": 4,
+                "serviceCount": 0,
+                "nonServiceCount": 4,
+                "assessmentsTotal": 12,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 7,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 4,
+                "employeeCompletion": 0
+              },
+              {
+                "id": "68d0892452b91a26b1bf85bc",
+                "name": "Solutions Delivery Team",
+                "teamLead": {
+                  "id": "68fa60d93a50f116c7311d5e",
+                  "name": "Muhammad Umer Awan",
+                  "designation": "Lead Product Owner",
+                  "email": "mumer@mailinator.com",
+                  "role": "team_lead",
+                  "isServiceUser": true,
+                  "clientName": "Umair Saeed",
+                  "employeeId": "MAS-REC-3004",
+                  "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa60d93a50f116c7311d5e_1761239935545.jpg",
+                  "tier": null
+                },
+                "employeesCount": 1,
+                "serviceCount": 1,
+                "nonServiceCount": 0,
+                "assessmentsTotal": 4,
+                "assessmentsEvaluated": 0,
+                "assessmentsPending": 1,
+                "completion": 0,
+                "averageScore": null,
+                "employeesEvaluated": 0,
+                "employeesInProgress": 0,
+                "employeesNotStarted": 1,
+                "employeeCompletion": 0
+              }
+            ],
+            "assessmentBreakdown": [
+              {
+                "type": "hr",
+                "evaluated": 0,
+                "assigned": 16,
+                "notSetUp": 8,
+                "averageScore": null,
+                "previousAverageScore": null
+              },
+              {
+                "type": "ld",
+                "evaluated": 0,
+                "assigned": 16,
+                "notSetUp": 6,
+                "averageScore": null,
+                "previousAverageScore": null
+              },
+              {
+                "type": "team_lead",
+                "evaluated": 0,
+                "assigned": 18,
+                "notSetUp": 5,
+                "averageScore": null,
+                "previousAverageScore": null
+              },
+              {
+                "type": "client",
+                "evaluated": 0,
+                "assigned": 2,
+                "notSetUp": 1,
+                "averageScore": null,
+                "previousAverageScore": null
+              }
+            ],
+            "scoreDistribution": [
+              {
+                "label": "Below 5",
+                "min": 0,
+                "max": 5,
+                "count": 0
+              },
+              {
+                "label": "5–6",
+                "min": 5,
+                "max": 6,
+                "count": 0
+              },
+              {
+                "label": "6–7",
+                "min": 6,
+                "max": 7,
+                "count": 0
+              },
+              {
+                "label": "7–8",
+                "min": 7,
+                "max": 8,
+                "count": 0
+              },
+              {
+                "label": "8–9",
+                "min": 8,
+                "max": 9,
+                "count": 0
+              },
+              {
+                "label": "9–10",
+                "min": 9,
+                "max": 10.01,
+                "count": 0
+              }
+            ],
+            "tierDistribution": [
+              {
+                "tier": "A",
+                "label": "A",
+                "min": 8.5,
+                "max": null,
+                "count": 0
+              },
+              {
+                "tier": "B1",
+                "label": "B1",
+                "min": 7.5,
+                "max": 8.5,
+                "count": 0
+              },
+              {
+                "tier": "B2",
+                "label": "B2",
+                "min": 6,
+                "max": 7.5,
+                "count": 0
+              },
+              {
+                "tier": "C",
+                "label": "C",
+                "min": 0,
+                "max": 6,
+                "count": 0
+              }
+            ],
+            "unscoredEmployees": 51,
+            "topPerformers": [],
+            "serviceMix": {
+              "service": {
+                "count": 4,
+                "averageScore": null,
+                "completion": 0
+              },
+              "nonService": {
+                "count": 47,
+                "averageScore": null,
+                "completion": 0
+              }
+            }
+          }
+        },
+        "message": "Operation completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-11-12T21:57:27.877Z"
+      }
+order: 1000

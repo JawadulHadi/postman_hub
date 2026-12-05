@@ -1,0 +1,29 @@
+$kind: http-request
+url: https://devserver.iagility.com/api/SaveHiring
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"hiring\": [\r
+
+    \        {\r
+
+    \        \"CleintID\": \"641c35af3d13b00048d6c6c7\",\r
+
+    \        \"ConsaltantID\": \"641c36001ec7fa001570e396\",\r
+
+    \        \"HiringDate\": \"2023-03-29T09:14:03.712+00:00\",\r
+
+    \        \"createdby\": \"641c35af3d13b00048d6c6c7\" \r
+
+    \    }\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_19za}}"
+order: 30000

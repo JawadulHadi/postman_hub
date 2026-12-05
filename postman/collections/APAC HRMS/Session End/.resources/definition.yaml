@@ -1,0 +1,3 @@
+$kind: collection
+description: Logout is kept last because it invalidates the session.
+order: 15000

@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  First-time activation: validates the emailed activation code, sets the password and returns a token.
+
+  **Route:** `POST /auth/activate`
+
+  **Access:** Public.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | New hire | Opens the activation email, chooses a password | 200 with `user` + `access_token` |
+  | New hire | Wrong or expired code | 400 Bad Request |
+
+  ### Notes
+  - Run **02 Users > Create user** first, then copy the code from the activation email into `activation_code`.
+  - On success the token is stored in `token_new_user` (used by Change password).
+url: "{{base_url}}/auth/activate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "id": "{{new_user_id}}",
+      "code": "{{activation_code}}",
+      "password": "{{new_user_password}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200 or 201', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      const t = pick('access_token'); if (t) { pm.environment.set('token_new_user', t); }
+    language: text/javascript
+order: 13000

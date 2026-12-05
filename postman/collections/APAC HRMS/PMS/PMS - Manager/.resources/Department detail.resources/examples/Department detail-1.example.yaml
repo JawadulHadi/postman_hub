@@ -1,0 +1,162 @@
+$kind: http-example
+name: Department detail
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/departments/{{pms_department_id}}"
+  method: GET
+  queryParams:
+    - key: search
+      value: ""
+      disabled: true
+      description: Name, email or employee id contains this text
+    - key: tier
+      value: A
+      disabled: true
+      description: A | B1 | B2 | C
+    - key: progress
+      value: in_progress
+      disabled: true
+      description: evaluated | in_progress | not_started
+    - key: page
+      value: "1"
+      disabled: true
+      description: Page number
+    - key: limit
+      value: "10"
+      disabled: true
+      description: Members per page (1-100)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Server: nginx/1.18.0 (Ubuntu)
+    Date: Mon, 16 Nov 2026 00:55:30 GMT
+    Content-Type: application/json; charset=utf-8
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "9"
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    ETag: W/"7b3-0JZS6/eaOW0psXc1S9W/ER/IyAA"
+    Content-Encoding: br
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "cycle": {
+            "year": 2026,
+            "title": "2026 APAC Performance",
+            "status": "active",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31",
+            "departmentsCount": 11,
+            "employeesCount": 52,
+            "serviceCount": 6,
+            "nonServiceCount": 46,
+            "assessmentsTotal": 162,
+            "assessmentsEvaluated": 8,
+            "assessmentsPending": 3,
+            "completion": 5,
+            "averageScore": 7.15,
+            "employeesEvaluated": 1,
+            "employeesInProgress": 2,
+            "employeesNotStarted": 49,
+            "employeeCompletion": 2
+          },
+          "department": {
+            "id": "68d0892452b91a26b1bf85bc",
+            "name": "Solutions Delivery Team",
+            "teamLead": {
+              "id": "68fa60d93a50f116c7311d5e",
+              "name": "Muhammad Umer Awan",
+              "designation": "Lead Product Owner",
+              "email": "mumer@mailinator.com",
+              "role": "team_lead",
+              "isServiceUser": true,
+              "clientName": null,
+              "employeeId": "MAS-REC-3004",
+              "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa60d93a50f116c7311d5e_1761239935545.jpg",
+              "tier": null
+            },
+            "employeesCount": 1,
+            "serviceCount": 1,
+            "nonServiceCount": 0,
+            "assessmentsTotal": 4,
+            "assessmentsEvaluated": 0,
+            "assessmentsPending": 0,
+            "completion": 0,
+            "averageScore": null,
+            "employeesEvaluated": 0,
+            "employeesInProgress": 0,
+            "employeesNotStarted": 1,
+            "employeeCompletion": 0
+          },
+          "members": [
+            {
+              "id": "68fa60d93a50f116c7311d5e",
+              "name": "Muhammad Umer Awan",
+              "designation": "Lead Product Owner",
+              "email": "mumer@mailinator.com",
+              "role": "team_lead",
+              "isServiceUser": true,
+              "clientName": null,
+              "employeeId": "MAS-REC-3004",
+              "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa60d93a50f116c7311d5e_1761239935545.jpg",
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "not_set_up",
+                  "score": null,
+                  "assigneeName": null
+                },
+                {
+                  "type": "ld",
+                  "status": "not_set_up",
+                  "score": null,
+                  "assigneeName": null
+                },
+                {
+                  "type": "team_lead",
+                  "status": "not_set_up",
+                  "score": null,
+                  "assigneeName": null
+                },
+                {
+                  "type": "client",
+                  "status": "not_set_up",
+                  "score": null,
+                  "assigneeName": null
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            }
+          ],
+          "pagination": {
+            "total": 1,
+            "page": 1,
+            "limit": 1,
+            "totalPages": 1
+          }
+        },
+        "message": "Operation completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-11-16T00:55:30.968Z"
+      }
+order: 2000

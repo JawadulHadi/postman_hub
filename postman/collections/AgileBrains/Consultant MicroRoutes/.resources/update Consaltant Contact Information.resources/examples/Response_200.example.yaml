@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{Server 1}}/api/updateConsultantContactInfo"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: "*/*"
+  body:
+    type: text
+    content: "{\r
+
+      \  \"contactInfo\": {\r
+
+      \    \"Email\": \"jerrycom@gmail.com\",\r
+
+      \    \"Contact_Information\": {\r
+
+      \      \"cell\": \"0309552050\",\r
+
+      \      \"Adress\": \"Dunai mein nahi rehta\",\r
+
+      \      \"LinkedIn_URL\": \"http://link url\",\r
+
+      \      \"Facebook_URL\": \"http://link url\",\r
+
+      \      \"Twitter_UR\": \"http://link url\"\r
+
+      \    }\r
+
+      \  }\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

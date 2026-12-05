@@ -1,0 +1,43 @@
+$kind: http-request
+url: localhost:3080/api/projectCallDashboardaftersignup
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"meettings\": {\r
+
+    \         \"jobId\" : \"64c8a2c38847f622d08e6533\",\r
+
+    \        \"meeting_date\": {\r
+
+    \            \"day\": 5,\r
+
+    \            \"month\": 8,\r
+
+    \            \"year\": 2023\r
+
+    \        },\r
+
+    \        \"slot_time\": {\r
+
+    \            \"startTime\": 3,\r
+
+    \            \"endTime\": 4\r
+
+    \        },\r
+
+    \        \"email\": \"jawadbukhari50@gmail.com\",\r
+
+    \        \"status\": \"open\",\r
+
+    \        \"created_at\": \"1/08/2023\"\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0fr1}}"
+order: 24000

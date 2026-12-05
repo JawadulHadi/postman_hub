@@ -1,0 +1,3 @@
+$kind: collection
+description: Help desk. Submitting works with or without a session; listing / status changes need `can_manage_support`.
+order: 13000

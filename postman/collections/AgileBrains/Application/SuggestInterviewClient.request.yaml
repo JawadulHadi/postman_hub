@@ -1,0 +1,39 @@
+$kind: http-request
+url: localhost:3080/api/SuggestInterviewClient
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Application\": {\r
+
+    \        \"_id\": \"63ec90d3c91bf300144fa5c9\",\r
+
+    \        \"status\": \"Interview Requested\",\r
+
+    \        \"interviews\": {\r
+
+    \            \"_id\": \"63ec9aa6c91bf300144fb051\",\r
+
+    \            \"typeOfInterview\": \"Telephonic\",\r
+
+    \            \"date\": \"25/02/2023\",\r
+
+    \            \"time_zone\": \"EST\",\r
+
+    \            \"start_time\": \"08:00 PM\",\r
+
+    \            \"end_time\": \"30 minutes\",\r
+
+    \            \"InterviewStatus\": \"Interview Requested\"\r
+
+    \        }\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1c6c}}"
+order: 7000

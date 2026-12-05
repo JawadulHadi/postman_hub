@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  KPIs, charts and top performers for the cycle: per-form breakdown, score distribution, tier distribution (employees by tier A / B1 / B2 / C), each department evaluation progress by employees, service mix, previous cycle.
+
+  **Route:** `GET /pms/cycles/{{pms_year}}/dashboard`
+
+  **Access:** HR or `can_manage_pms`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR / COO leadership | Check completion and tier distribution | 200 flat dashboard object |
+  | Member | Open the dashboard | 403 Missing: can_manage_pms |
+url: "{{base_url}}/pms/cycles/{{pms_year}}/dashboard"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_hr}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+      pm.test('Tier distribution has the four tiers', function () { pm.expect(pick('tierDistribution').map(function (t) { return t.tier; })).to.eql(['A', 'B1', 'B2', 'C']); });
+    language: text/javascript
+examples: ./.resources/Dashboard.resources/examples
+order: 3000

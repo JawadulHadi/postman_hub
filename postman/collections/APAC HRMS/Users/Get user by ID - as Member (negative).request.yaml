@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  RBAC check: a member without `can_manage_users` must be refused.
+
+  **Route:** `GET /user/{{sa_user_id}}`
+
+  **Access:** Permission `can_manage_users`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | Member | Tries to read another employee record | 403 "Insufficient permissions. Missing: can_manage_users" |
+
+  ### Notes
+  - Needs **Login - Member** to have been run.
+url: "{{base_url}}/user/{{sa_user_id}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_member}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 403', function () { pm.expect(pm.response.code).to.be.oneOf([403]); });
+      pm.test('Error envelope has a message', function () { pm.expect(json).to.have.property('message'); });
+    language: text/javascript
+order: 4000

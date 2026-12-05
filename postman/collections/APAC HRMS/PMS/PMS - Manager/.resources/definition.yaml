@@ -1,0 +1,3 @@
+$kind: collection
+description: Performance Management administration. Needs HR or `can_manage_pms` (these requests use the **HR** token - run Login - HR first).
+order: 1000

@@ -1,0 +1,132 @@
+$kind: http-example
+name: Login - Team Lead
+request:
+  url: "{{base_url}}/auth/login"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "username": "{{team_lead_username}}",
+        "password": "{{team_lead_password}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Server: nginx/1.18.0 (Ubuntu)
+    Date: Mon, 16 Nov 2026 03:32:12 GMT
+    Content-Type: application/json; charset=utf-8
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "5"
+    X-RateLimit-Remaining: "4"
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    ETag: W/"b37-k8jAVzw79Q0YD5EpEKIiosMvu30"
+    Content-Encoding: br
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGZhM2ZmODNhNTBmMTE2YzczMTE1ZmUiLCJyb2xlIjoiVEVBTV9MRUFEIiwiZW1haWwiOiJza2hhbjFAbWFpbGluYXRvci5jb20iLCJwZXJtaXNzaW9ucyI6WyJjYW5fc3VibWl0X3JlcXVlc3QiLCJjYW5fbWFuYWdlX215X3JlcXVlc3QiLCJjYW5fbWFuYWdlX2FwYWNfcmVxdWVzdHMiLCJjYW5fYXBhY19jb21tZW50X3JlcXVlc3QiLCJjYW5fc3VibWl0X3dmaF9yZXF1ZXN0IiwiY2FuX21hbmFnZV9teV93ZmhfcmVxdWVzdCIsImNhbl9tYW5hZ2VfYXBhY193ZmhfcmVxdWVzdCIsImNhbl9jb21tZW50X2FwYWNfd2ZoX3JlcXVlc3QiLCJjYW5fdmlld19jb21wYW55X3Jlc291cmNlIiwiY2FuX3ZpZXdfdGVhbV9yZWNvcmRzIiwiY2FuX3ZpZXdfbGVhdmVfYmFuayIsImNhbl9tYW5hZ2VfbGVhdmVfYmFuayJdLCJpYXQiOjE3OTQ3OTk5MzJ9.lbOCnAejxWh0MDttb07md_nB65oa6IpH2uelZXnp9Y4",
+          "user": {
+            "_id": "68fa3ff83a50f116c73115fe",
+            "fullName": "Shahzeb Khan",
+            "employeeId": "MAS-CAN-4002",
+            "email": "skhan1@mailinator.com",
+            "designation": "Senior Team Lead - Recruitment",
+            "role": "Team Lead",
+            "displayRole": "Team Lead",
+            "status": "Active",
+            "cell": "3339742001",
+            "isVerified": true,
+            "lastActivatedAt": "2025-10-23T15:38:25.295Z",
+            "profile": {
+              "_id": "68fa3ff93a50f116c7311600",
+              "userId": "68fa3ff83a50f116c73115fe",
+              "employeeId": "MAS-CAN-4002",
+              "designation": "Senior Team Lead - Recruitment",
+              "fullName": "Shahzeb Khan",
+              "firstName": "Shahzeb",
+              "lastName": "Khan",
+              "email": "skhan1@mailinator.com",
+              "role": "Team Lead",
+              "status": "Active",
+              "contactNumber": "3339742001",
+              "profilePicture": {
+                "_id": "6a54f66db6208b51995dac08",
+                "url": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa3ff83a50f116c73115fe_cropped-image_1783953004622.jpg",
+                "name": "cropped-image.jpg",
+                "category": "profile_picture",
+                "uploadedAt": "2026-07-13T14:30:05.129Z",
+                "createdAt": "2026-07-13T14:30:05.130Z",
+                "updatedAt": "2026-07-13T14:30:05.130Z"
+              },
+              "pmsEnabled": true,
+              "missionStatement": {
+                "statement": "",
+                "status": ""
+              },
+              "documents": []
+            },
+            "department": {
+              "_id": "68d087dd52b91a26b1bf8584",
+              "name": "Global Recruitment",
+              "description": "Handles international talent acquisition, global hiring strategies, and worldwide candidate sourcing.",
+              "isActive": true,
+              "teamLead": "68fa3ff83a50f116c73115fe",
+              "teamLeadDetail": {
+                "fullName": "Shahzaib Khan",
+                "firstName": "Shahzaib",
+                "lastName": "Khan",
+                "username": "shahzaibkhan",
+                "designation": "Senior Team Lead - Recruitment",
+                "email": "skhan1@mailinator.com",
+                "role": "Team Lead",
+                "userId": "68fa3ff83a50f116c73115fe"
+              },
+              "createdAt": "2025-09-21T23:18:53.739Z",
+              "updatedAt": "2025-09-21T23:18:53.739Z"
+            },
+            "permissions": [
+              "can_submit_request",
+              "can_manage_my_request",
+              "can_manage_apac_requests",
+              "can_apac_comment_request",
+              "can_submit_wfh_request",
+              "can_manage_my_wfh_request",
+              "can_manage_apac_wfh_request",
+              "can_comment_apac_wfh_request",
+              "can_view_company_resource",
+              "can_view_team_records",
+              "can_view_leave_bank",
+              "can_manage_leave_bank"
+            ],
+            "loginCount": 61,
+            "createdAt": "2025-10-23T14:47:20.885Z",
+            "updatedAt": "2026-11-06T05:21:34.804Z"
+          }
+        },
+        "message": "🎉 Welcome back! Great to see you again.",
+        "statusCode": 200,
+        "timestamp": "2026-11-16T03:32:12.327Z"
+      }
+order: 2000

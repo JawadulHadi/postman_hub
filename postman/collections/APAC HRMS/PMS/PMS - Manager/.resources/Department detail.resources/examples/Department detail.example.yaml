@@ -1,0 +1,529 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/pms/cycles/{{pms_year}}/departments/{{pms_department_id}}"
+  method: GET
+  queryParams:
+    - key: search
+      value: ""
+      disabled: true
+      description: Name, email or employee id contains this text
+    - key: tier
+      value: A
+      disabled: true
+      description: A | B1 | B2 | C
+    - key: progress
+      value: in_progress
+      disabled: true
+      description: evaluated | in_progress | not_started
+    - key: page
+      value: "1"
+      disabled: true
+      description: Page number
+    - key: limit
+      value: "10"
+      disabled: true
+      description: Members per page (1-100)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "10"
+    X-RateLimit-Remaining: "9"
+    Date: Thu, 12 Nov 2026 22:00:49 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"214e-goI/KcRERCU1ayE6RBYZMImYpLk"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "cycle": {
+            "year": 2026,
+            "title": "2026 APAC Performance",
+            "status": "active",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31",
+            "departmentsCount": 11,
+            "employeesCount": 51,
+            "serviceCount": 4,
+            "nonServiceCount": 47,
+            "assessmentsTotal": 157,
+            "assessmentsEvaluated": 0,
+            "assessmentsPending": 52,
+            "completion": 0,
+            "averageScore": null,
+            "employeesEvaluated": 0,
+            "employeesInProgress": 0,
+            "employeesNotStarted": 51,
+            "employeeCompletion": 0
+          },
+          "department": {
+            "id": "68d087dd52b91a26b1bf8584",
+            "name": "Global Recruitment",
+            "teamLead": {
+              "id": "68fa3ff83a50f116c73115fe",
+              "name": "Shahzeb Khan",
+              "designation": "Senior Team Lead - Recruitment",
+              "email": "skhan1@mailinator.com",
+              "role": "team_lead",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4002",
+              "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa3ff83a50f116c73115fe_cropped-image_1783953004622.jpg",
+              "tier": null
+            },
+            "employeesCount": 12,
+            "serviceCount": 0,
+            "nonServiceCount": 12,
+            "assessmentsTotal": 36,
+            "assessmentsEvaluated": 0,
+            "assessmentsPending": 9,
+            "completion": 0,
+            "averageScore": null,
+            "employeesEvaluated": 0,
+            "employeesInProgress": 0,
+            "employeesNotStarted": 12,
+            "employeeCompletion": 0
+          },
+          "members": [
+            {
+              "id": "68fa3ff83a50f116c73115fe",
+              "name": "Shahzeb Khan",
+              "designation": "Senior Team Lead - Recruitment",
+              "email": "skhan1@mailinator.com",
+              "role": "team_lead",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4002",
+              "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa3ff83a50f116c73115fe_cropped-image_1783953004622.jpg",
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "submitted",
+                  "score": 7.3,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "submitted",
+                  "score": 7.2,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "submitted",
+                  "score": 7.42,
+                  "assigneeName": "Muhammad Usman"
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "68fa42ac3a50f116c7311679",
+              "name": "Abdullah Abbasi",
+              "designation": "Senior Recruitment Executive",
+              "email": "aabasi@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4104",
+              "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa42ac3a50f116c7311679_1763735249418.jpg",
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "submitted",
+                  "score": 5.4,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "assigned",
+                  "score": null,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "assigned",
+                  "score": null,
+                  "assigneeName": "Shahzeb Khan"
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "68fa5ca73a50f116c7311b41",
+              "name": "Alina Arif",
+              "designation": "Recruitment Executive",
+              "email": "aarif@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4118",
+              "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa5ca73a50f116c7311b41_cropped-image_1785855735144.jpg",
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "submitted",
+                  "score": 5.4,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "submitted",
+                  "score": 5.8,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "not_set_up",
+                  "score": null,
+                  "assigneeName": null
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "68fa44783a50f116c73116ca",
+              "name": "Eman Pervaiz",
+              "designation": "Recruitment Associate",
+              "email": "emanpervaiz@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4156",
+              "avatarUrl": null,
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "assigned",
+                  "score": null,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "submitted",
+                  "score": 7.6,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "not_set_up",
+                  "score": null,
+                  "assigneeName": null
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "68fa42723a50f116c7311667",
+              "name": "Farrukh Habib",
+              "designation": "Acting Lead Recruiter",
+              "email": "fhabib@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4088",
+              "avatarUrl": null,
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "submitted",
+                  "score": 7.5,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "submitted",
+                  "score": 8.4,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "submitted",
+                  "score": 7.93,
+                  "assigneeName": "Shahzeb Khan"
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "68fa41eb3a50f116c7311643",
+              "name": "Hamza Ahmed Abbasi",
+              "designation": "Talent Acquisition Executive",
+              "email": "hahmed@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-HR-6015",
+              "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa41eb3a50f116c7311643_1761303933491.jpg",
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "submitted",
+                  "score": 5.8,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "not_set_up",
+                  "score": null,
+                  "assigneeName": null
+                },
+                {
+                  "type": "team_lead",
+                  "status": "not_set_up",
+                  "score": null,
+                  "assigneeName": null
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "68fa59393a50f116c7311aa0",
+              "name": "Javeria Arshad",
+              "designation": "Acting Lead Talent Acquisition & Employee Experience",
+              "email": "jarchid@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-HR-6012",
+              "avatarUrl": null,
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "assigned",
+                  "score": null,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "submitted",
+                  "score": 8,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "submitted",
+                  "score": 8.2,
+                  "assigneeName": "Shahzeb Khan"
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "6945488b0df90c9323172175",
+              "name": "Maha Fatima",
+              "designation": "Amazon E-Commerce Specialist",
+              "email": "mafatima@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4159",
+              "avatarUrl": null,
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "submitted",
+                  "score": 7.2,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "assigned",
+                  "score": null,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "submitted",
+                  "score": 7.31,
+                  "assigneeName": "Shahzeb Khan"
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "68fa58923a50f116c7311a8e",
+              "name": "Muhammad Junaid",
+              "designation": "Recruitment Executive",
+              "email": "mjunaid@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4126",
+              "avatarUrl": null,
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "submitted",
+                  "score": 7.3,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "submitted",
+                  "score": 8.4,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "submitted",
+                  "score": 8.17,
+                  "assigneeName": "Shahzeb Khan"
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "69c51df815fae41f9ee932e9",
+              "name": "Shaiza Noor",
+              "designation": "Talent Acquisition Associate",
+              "email": "snoor@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4166",
+              "avatarUrl": null,
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "submitted",
+                  "score": 9.2,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "assigned",
+                  "score": null,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "assigned",
+                  "score": null,
+                  "assigneeName": "Shahzeb Khan"
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "695bbd2b2a83cd1808111a1e",
+              "name": "Syed Ahmad Abbas Kazmi",
+              "designation": "Lead Recruiter",
+              "email": "ahmad.k@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4160",
+              "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_695bbd2b2a83cd1808111a1e_cropped-image_1782131470237.jpg",
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "submitted",
+                  "score": 6.8,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "assigned",
+                  "score": null,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "submitted",
+                  "score": 6.06,
+                  "assigneeName": "Shahzeb Khan"
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            },
+            {
+              "id": "69c51e5715fae41f9ee93300",
+              "name": "Syed Dilawar Abbas",
+              "designation": "Recruitment Executive",
+              "email": "dilawar@mailinator.com",
+              "role": "member",
+              "isServiceUser": false,
+              "clientName": null,
+              "employeeId": "MAS-CAN-4164",
+              "avatarUrl": "https://storage.googleapis.com/iagility-apac/profile_pic_69c51e5715fae41f9ee93300_cropped-image_1774528205175.jpg",
+              "tier": null,
+              "assessments": [
+                {
+                  "type": "hr",
+                  "status": "assigned",
+                  "score": null,
+                  "assigneeName": "HR Department"
+                },
+                {
+                  "type": "ld",
+                  "status": "submitted",
+                  "score": 8.6,
+                  "assigneeName": "L&D - Operations"
+                },
+                {
+                  "type": "team_lead",
+                  "status": "submitted",
+                  "score": 9,
+                  "assigneeName": "Shahzeb Khan"
+                }
+              ],
+              "overallScore": null,
+              "progress": "not_started"
+            }
+          ],
+          "pagination": {
+            "total": 12,
+            "page": 1,
+            "limit": 12,
+            "totalPages": 1
+          }
+        },
+        "message": "Operation completed successfully",
+        "statusCode": 200,
+        "timestamp": "2026-11-12T22:00:52.832Z"
+      }
+order: 1000

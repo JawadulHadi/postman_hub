@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{API_URL}}/api/getActiveJobList"
+method: POST
+headers:
+  Accept: "*/*"
+  origin: https://www.agilebrains.com
+  User-Agent: Mozilla
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0zeq}}"
+examples: ./.resources/getActiveJobList.resources/examples
+order: 4000

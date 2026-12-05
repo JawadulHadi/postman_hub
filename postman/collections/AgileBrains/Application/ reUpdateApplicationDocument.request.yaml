@@ -1,0 +1,27 @@
+$kind: http-request
+url: localhost:3080/api/reUpdateApplicationDocument
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: applicationId
+      value: 63f89a22103d65001329cdd6
+    - type: file
+      key: background_check
+      src:
+        - /E:/Wallpaper/6b72c88c0e573a54401657fefb557e8a.jpg
+    - type: file
+      key: professional_References
+      src: []
+    - type: file
+      key: drug_test
+      src: []
+    - type: file
+      key: other_file
+      src: []
+auth:
+  type: bearer
+  credentials:
+    token: "{{supabase_service_role_api_key_11kw}}"
+order: 4000

@@ -1,0 +1,133 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/auth/login"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "username": "{{team_lead_username}}",
+        "password": "{{team_lead_password}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Security-Policy: "default-src 'self';base-uri 'self';font-src 'self' data: https:;form-action 'self';frame-ancestors 'self';img-src 'self' data: https: blob:;object-src 'none';script-src 'self' 'unsafe-inline' https://unpkg.com data:;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://unpkg.com;upgrade-insecure-requests;connect-src 'self' http://localhost:* https://*.agilebrains.com"
+    Cross-Origin-Opener-Policy: same-origin
+    Cross-Origin-Resource-Policy: same-origin
+    Origin-Agent-Cluster: ?1
+    Referrer-Policy: no-referrer
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+    X-Content-Type-Options: nosniff
+    X-DNS-Prefetch-Control: off
+    X-Download-Options: noopen
+    X-Frame-Options: SAMEORIGIN
+    X-Permitted-Cross-Domain-Policies: none
+    X-XSS-Protection: "0"
+    X-RateLimit-Limit: "5"
+    X-RateLimit-Remaining: "4"
+    Date: Fri, 13 Nov 2026 19:31:28 GMT
+    X-RateLimit-Reset: "60"
+    Vary: Origin, Accept-Encoding
+    Access-Control-Allow-Credentials: "true"
+    Content-Type: application/json; charset=utf-8
+    ETag: W/"b3d-G43DlO5JyYHmv4dOFdT4wreFJaE"
+    Content-Encoding: br
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+    Transfer-Encoding: chunked
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGZhNWY1YjNhNTBmMTE2YzczMTFjZTgiLCJyb2xlIjoiQ09PIiwiZW1haWwiOiJtdXNtYW5AbWFpbGluYXRvci5jb20iLCJwZXJtaXNzaW9ucyI6WyJjYW5fc3VibWl0X3JlcXVlc3QiLCJjYW5fbWFuYWdlX215X3JlcXVlc3QiLCJjYW5fbWFuYWdlX2FwYWNfcmVxdWVzdHMiLCJjYW5fYXBhY19jb21tZW50X3JlcXVlc3QiLCJjYW5fc3VibWl0X3dmaF9yZXF1ZXN0IiwiY2FuX21hbmFnZV9teV93ZmhfcmVxdWVzdCIsImNhbl9tYW5hZ2VfYXBhY193ZmhfcmVxdWVzdCIsImNhbl9jb21tZW50X2FwYWNfd2ZoX3JlcXVlc3QiLCJjYW5fdmlld19jb21wYW55X3Jlc291cmNlIiwiY2FuX3ZpZXdfdXNlciIsImNhbl9tYW5hZ2VfdXNlcnMiLCJjYW5fbWFuYWdlX2xkX3JlcXVlc3RzIiwiY2FuX3ZpZXdfbGVhdmVfYmFuayIsImNhbl9tYW5hZ2VfbGVhdmVfYmFuayJdLCJpYXQiOjE3OTQ1OTgyODl9.ajywG75Wc7X1TXYpQq_CIEjpRZMTJMUTOzSoCC8jch0",
+          "user": {
+            "_id": "68fa5f5b3a50f116c7311ce8",
+            "fullName": "Muhammad Usman",
+            "employeeId": "MAS-HR-6001",
+            "email": "musman@mailinator.com",
+            "designation": "COO",
+            "role": "COO",
+            "displayRole": "COO",
+            "status": "Active",
+            "cell": "3345020885",
+            "isVerified": true,
+            "lastActivatedAt": "2025-10-23T17:03:08.160Z",
+            "profile": {
+              "_id": "68fa5f5b3a50f116c7311cea",
+              "userId": "68fa5f5b3a50f116c7311ce8",
+              "employeeId": "MAS-HR-6001",
+              "designation": "COO",
+              "fullName": "Muhammad Usman",
+              "firstName": "Muhammad",
+              "lastName": "Usman",
+              "email": "musman@mailinator.com",
+              "role": "COO",
+              "status": "Active",
+              "contactNumber": "3345020885",
+              "profilePicture": {
+                "_id": "6a3bf809ea3d29cf0a2d3fe1",
+                "url": "https://storage.googleapis.com/iagility-apac/profile_pic_68fa5f5b3a50f116c7311ce8_cropped-image_1782315016737.jpg",
+                "name": "cropped-image.jpg",
+                "category": "profile_picture",
+                "uploadedAt": "2026-06-24T15:30:17.320Z",
+                "createdAt": "2026-06-24T15:30:17.320Z",
+                "updatedAt": "2026-06-24T15:30:17.320Z"
+              },
+              "pmsEnabled": false,
+              "missionStatement": {
+                "statement": "",
+                "status": ""
+              },
+              "documents": []
+            },
+            "department": {
+              "_id": "68d0873852b91a26b1bf8576",
+              "name": "Operations",
+              "description": "Manages day-to-day business operations, process optimization, and ensures efficient workflow across all departments.",
+              "isActive": true,
+              "teamLead": "68fa5f5b3a50f116c7311ce8",
+              "teamLeadDetail": {
+                "fullName": "Muhammad Usman",
+                "firstName": "Muhammad",
+                "lastName": "Usman",
+                "username": "muhammadusman",
+                "designation": "Chief Operating Officer",
+                "email": "musman@mailinator.com",
+                "role": "COO",
+                "userId": "68fa5f5b3a50f116c7311ce8"
+              },
+              "createdAt": "2025-09-21T23:16:08.972Z",
+              "updatedAt": "2025-09-21T23:16:08.972Z"
+            },
+            "permissions": [
+              "can_submit_request",
+              "can_manage_my_request",
+              "can_manage_apac_requests",
+              "can_apac_comment_request",
+              "can_submit_wfh_request",
+              "can_manage_my_wfh_request",
+              "can_manage_apac_wfh_request",
+              "can_comment_apac_wfh_request",
+              "can_view_company_resource",
+              "can_view_user",
+              "can_manage_users",
+              "can_manage_ld_requests",
+              "can_view_leave_bank",
+              "can_manage_leave_bank"
+            ],
+            "loginCount": 32,
+            "createdAt": "2025-10-23T17:01:15.147Z",
+            "updatedAt": "2026-11-12T22:12:35.598Z"
+          }
+        },
+        "message": "🎉 Welcome back! Great to see you again.",
+        "statusCode": 200,
+        "timestamp": "2026-11-13T19:31:29.008Z"
+      }
+order: 1000

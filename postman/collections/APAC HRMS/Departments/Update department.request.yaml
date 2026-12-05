@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  Edits the demo department (rename, change lead, deactivate).
+
+  **Route:** `PUT /departments/{{created_department_id}}`
+
+  **Access:** Permission `can_manage_departments`.
+
+  ### Use cases by perspective
+  | Perspective | Scenario | Expected |
+  |---|---|---|
+  | HR Admin | Assign a new team lead / rename | 200 updated `department` |
+  | HR Admin | Deactivate a retired team (`isActive:false`) | 200 |
+url: "{{base_url}}/departments/{{created_department_id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{demo_department_name}} - Updated",
+      "description": "Updated description for the QA automation department.",
+      "isActive": true,
+      "teamLead": "{{team_lead_user_id}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      let json = {}; try { json = pm.response.json(); } catch (e) { /* not JSON */ }
+      const pick = (...paths) => { for (const p of paths) { const v = p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), json.data); if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+      pm.test('Status is 200', function () { pm.expect(pm.response.code).to.be.oneOf([200]); });
+      pm.test('Envelope reports success', function () { pm.expect(json).to.have.property('success', true); });
+    language: text/javascript
+order: 4000

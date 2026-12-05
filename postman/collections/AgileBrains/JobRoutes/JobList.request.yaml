@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{Server 1}}/api/JobList"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "*/*"
+body:
+  type: text
+  content: ""
+examples: ./.resources/JobList.resources/examples
+order: 10000
