@@ -17,13 +17,17 @@ cloudResources:
     ../postman/environments/TalentNix-ATS-Dev.environment.yaml: 31569104-cc655b61-4124-4eab-ab09-dff61957fc70
     ../postman/environments/TalentNix-ATS-Prod.environment.yaml: 31569104-d5c9dd6d-5cc9-46a3-a14d-9abec212f8dc
   specs:
-    ../index.yaml: cf2a5c66-728a-488a-892b-471a1b22538e
+    ../index.yaml: e2ebd3a5-e322-43ca-95f7-d28e9f0b24ec
   flows:
     ../postman/flows/New flow.flow: 69db568289cb1aef8f251dd0
     ../postman/flows/Flow from ATS - API Collection collection.flow: 69db9ff653a04932e2933032
     ../postman/flows/Flow from ATS - API Collection collection (1).flow: 69dba22a9c887c143986d79b
   documents:
-    ../postman/documents/New Document.md: bf378d07-8b31-46db-a23a-55f87b0dca7b
+    ../postman/documents/New Document.md: 7e613b4f-5caa-4964-8deb-588f7415d1cd
+    ../postman/documents/APAC PMS — Design.md: 1a6a12f8-95d0-4a72-ab49-13f0dc5cf88c
+    ../postman/documents/APAC-BE Module Map.md: 2958ceeb-5e9b-4df1-b36e-5fb6480c95c6
+    ../postman/documents/HR-agent.md: 5b9e1cdb-02a6-4d8f-8746-692914091746
+    ../postman/documents/Leave Bank - Architecture.md: 7562ccd5-7300-40a7-a231-259814d46dab
   globals:
     ../postman/globals/workspace.globals.yaml: 893972c5-8cea-4495-8c28-e1ba2ffb297b
 
