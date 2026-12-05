@@ -17,6 +17,9 @@ cloudResources:
     ../postman/environments/TalentNix-ATS-4410.environment.yaml: 31569104-9bbc75c3-0ffa-401b-92b8-9ff356c71814
     ../postman/environments/TalentNix-ATS-Dev.environment.yaml: 31569104-cc655b61-4124-4eab-ab09-dff61957fc70
     ../postman/environments/TalentNix-ATS-Prod.environment.yaml: 31569104-d5c9dd6d-5cc9-46a3-a14d-9abec212f8dc
+    ../postman/environments/APAC-BE-DEV.environment.yaml: 31569104-7dfa2666-37f0-4e33-ae18-eabaa5b52f44
+    ../postman/environments/APAC-BE-LOCAL.environment.yaml: 31569104-47a01826-8a45-4219-883a-a3f6878b4022
+    ../postman/environments/APAC-BE-PROD.environment.yaml: 31569104-5e65ddf9-5e33-4ea5-91c6-88e1bd2502dd
   specs:
     ../index.yaml: e2ebd3a5-e322-43ca-95f7-d28e9f0b24ec
   flows:
