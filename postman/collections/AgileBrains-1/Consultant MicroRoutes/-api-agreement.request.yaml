@@ -1,17 +1,24 @@
 $kind: http-request
 name: /api/agreement
-description: |-
+description: >-
   Route: GET /api/agreement
+
 
   Access: Private [Admin / Consultant]
 
+
   Request Body: { "consultantUserId": ObjectId }
 
-  Response Body: Agreement Body or 404 for no Agreement Document or 403 for no privileges.
+
+  Response Body: Agreement Body or 404 for no Agreement Document or 403 for no
+  privileges.
 
 
 
-  In case of no agreement document, the endpoint will respond with 404 and error message.
+
+  In case of no agreement document, the endpoint will respond with 404 and error
+  message.
+
 
 
 
@@ -19,7 +26,9 @@ description: |-
 
 
 
-  Note: Admin should provide Consultant User ID in the request body while consultant can request without providing one.
+
+  Note: Admin should provide Consultant User ID in the request body while
+  consultant can request without providing one.
 url: "{{Server 1}}/api/agreement"
 method: POST
 body:

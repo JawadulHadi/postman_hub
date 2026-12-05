@@ -1,5 +1,4 @@
 $kind: collection
-name: Talentnix - ATS
 description: |-
   # 🎪 Talentnix || **Applicant Tracking System || Complete Project Guide**
 
@@ -147,6 +146,12 @@ variables:
     value: ""
     secret: false
   - key: supabase_service_role_api_key_0vau
+    secret: true
+  - key: json_web_token_188h
+    secret: true
+  - key: json_web_token_1ayf
+    secret: true
+  - key: json_web_token_0vau
     secret: true
 auth:
   - id: bdfec163-d057-4dc6-bb90-7bb0f7955a93

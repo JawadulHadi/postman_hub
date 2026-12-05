@@ -1,8 +1,11 @@
 $kind: http-request
-description: |-
+description: >-
   ### Overview
 
-  This request retrieves all user profiles visible to the authenticated caller, along with the caller's own profile record. It is a read-only `GET` endpoint.
+
+  This request retrieves all user profiles visible to the authenticated caller,
+  along with the caller's own profile record. It is a read-only `GET` endpoint.
+
 
   - **Method**: `GET`
       
@@ -14,31 +17,44 @@ description: |-
           
       - The caller's own profile under `data.myRecords`.
 
+
+
           
 
   ### Authentication
 
+
   - This endpoint **requires authentication**.
       
-  - It uses the **existing token / Bearer setup** already configured for this collection/environment.
+  - It uses the **existing token / Bearer setup** already configured for this
+  collection/environment.
       
-  - Ensure you are logged in and that the active environment provides a valid token (for example, via `{{token}}` / bearer token configuration).
+  - Ensure you are logged in and that the active environment provides a valid
+  token (for example, via `{{token}}` / bearer token configuration).
       
 
   ### Environment & Base URL
 
-  - The request uses the environment variable **`{{baseUrl}}`** as the **base URL**.
+
+  - The request uses the environment variable **`{{baseUrl}}`** as the **base
+  URL**.
       
   - The final URL is resolved by combining `{{baseUrl}}` with `profiles/all`.
       
-  - To switch between environments (e.g., dev / staging / prod), update the `{{baseUrl}}` variable value in the active environment; the request path remains the same.
+  - To switch between environments (e.g., dev / staging / prod), update the
+  `{{baseUrl}}` variable value in the active environment; the request path
+  remains the same.
       
 
   ### Successful Response (200 OK)
 
-  On success, the API responds with a `200 OK` status code and a JSON body with the following high-level structure:
+
+  On success, the API responds with a `200 OK` status code and a JSON body with
+  the following high-level structure:
+
 
   ``` jsonc
+
   {
     "success": true,
     "data": {
@@ -123,7 +139,9 @@ description: |-
 
   Key points:
 
-  - **`data.records`** contains **all visible profiles** (e.g., project team members, finance users), including:
+
+  - **`data.records`** contains **all visible profiles** (e.g., project team
+  members, finance users), including:
       
       - Core identity fields (IDs, name, email, department, role, designation, status, contact number).
           
@@ -133,8 +151,11 @@ description: |-
           
       - Optional `teamLeadDetail` object for members that belong to a team lead.
 
+
+
           
-  - **`data.myRecords`** contains the **current authenticated user's profile**, with similar fields and its own `successIndicators` array.
+  - **`data.myRecords`** contains the **current authenticated user's profile**,
+  with similar fields and its own `successIndicators` array.
       
   - **`successIndicators`** **per quarter**:
       
@@ -152,15 +173,21 @@ description: |-
               
           - Movement/transfer flags and metadata: `isMoved`, `isTransferred`, `to`, `from`, `key`, `id`.
 
+
+
               
 
   ### Existing Tests
 
+
   This request already has tests configured (do not modify them here):
+
 
   1. **Status code validation**
       
       - Asserts that the response status is **successful** (within the 2xx–3xx range).
+
+
 
           
   2. **Performance check**
@@ -169,9 +196,12 @@ description: |-
           
       - This assertion may **fail when latency is high** (e.g., current runs have shown response times above 9000 ms), even though the status code and payload are valid.
 
+
+
           
 
-  Use these tests to monitor both functional correctness (successful status) and basic performance characteristics for this endpoint.
+  Use these tests to monitor both functional correctness (successful status) and
+  basic performance characteristics for this endpoint.
 url: "{{baseUrl}}profiles/all"
 method: GET
 auth:
@@ -180,9 +210,11 @@ auth:
     token: "{{token}}"
 scripts:
   - type: afterResponse
-    code: |-
+    code: >-
       // Visualization Script - HTML Table
+
       const template = `
+
       <style>
         .records-table {
           width: 100%;
@@ -220,6 +252,7 @@ scripts:
         }
       </style>
 
+
       {{#if error}}
         <div class="error-message">{{error}}</div>
       {{else}}
@@ -253,7 +286,9 @@ scripts:
           </tbody>
         </table>
       {{/if}}
+
       `;
+
 
       function constructVisualizerPayload() {
         var json;
@@ -282,6 +317,7 @@ scripts:
 
         return { records: records };
       }
+
 
       pm.visualizer.set(template, constructVisualizerPayload());
     language: text/javascript

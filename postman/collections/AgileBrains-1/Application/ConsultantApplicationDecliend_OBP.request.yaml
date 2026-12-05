@@ -9,7 +9,8 @@ body:
 
     \        \"_id\": \"646d1011f2ea85001488ef8d\",\r
 
-    \        \"status\": \"Consultant_Declined_Offer-Decision_Review_sent(OBP)\"\r
+    \        \"status\":
+    \"Consultant_Declined_Offer-Decision_Review_sent(OBP)\"\r
 
     \    }\r
 
@@ -17,5 +18,5 @@ body:
 auth:
   type: bearer
   credentials:
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRoRGF0YSI6eyJpZCI6IjYzMTBhNDA5YTgzNjVkMDAzMjJlOWM2MiIsInBlcm1pc3Npb24iOiJhZG1pbiIsInVzZXJUeXBlIjoiYWRtaW4iLCJMb2dpbkNvdW50IjozMTEsIkxhc3RMb2dpbiI6IldlZCBNYXkgMjQgMjAyMyAwNjoyODozNyBHTVQrMDAwMCAoQ29vcmRpbmF0ZWQgVW5pdmVyc2FsIFRpbWUpIiwiZW1haWwiOiJqYXdhZEBpYWdpbGl0eS5jb20iLCJuYW1lIjoiQWRtaW4gIn0sImlhdCI6MTY4NDkwOTcxNywiZXhwIjoyMjM5OTA5NzE3fQ.4oM_V5Y2q2ewLaf1gKCTkji--qV8y_xOtocpOFdRUns
+    token: "{{json_web_token_165y}}"
 order: 26000

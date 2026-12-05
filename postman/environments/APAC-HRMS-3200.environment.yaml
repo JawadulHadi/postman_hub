@@ -1,678 +1,456 @@
-owner: "31569104"
-team: "5864687"
-lastUpdatedBy: "31569104"
-lastRevision: 1784080319000
 name: APAC-HRMS-3200
-color: 180
 values:
   - key: baseUrl
-    value: http://localhost:3200/
-    enabled: true
-    description: CANONICAL base URL for the APAC API. Keep the trailing slash — requests concatenate the path onto it. Use {{baseUrl}} everywhere.
+    value: 'http://localhost:3200/'
+    description: 'CANONICAL base URL for the APAC API. Keep the trailing slash — requests concatenate the path onto it. Use {{baseUrl}} everywhere.'
   - key: username
     value: sadmin@apac.microagility.com
-    enabled: true
     description: Login username (email). Replace with your own account locally.
   - key: password
-    value: ""
-    enabled: true
-    description: "Login password. SET LOCALLY ONLY — never commit a real value. (type: secret)"
+    value: ''
+    description: 'Login password. SET LOCALLY ONLY — never commit a real value. (type: secret)'
   - key: token
-    value: ""
-    enabled: true
-    description: "CANONICAL bearer token. Auto-populated by Auth - Login. (type: secret)"
+    value: ''
+    description: 'CANONICAL bearer token. Auto-populated by Auth - Login. (type: secret)'
   - key: userId
-    value: ""
-    enabled: true
-    description: User ID for path params (e.g. /user/:userId).
+    value: ''
+    description: 'User ID for path params (e.g. /user/:userId).'
   - key: createdUserId
-    value: ""
-    enabled: true
+    value: ''
     description: User ID captured after Create User (renamed from USER_ID_FROM_CREATED_USER for consistency).
   - key: userEmail
     value: jane.doe@example.com
-    enabled: true
     description: Email for creating a new user (placeholder).
   - key: firstName
     value: Jane
-    enabled: true
     description: First name for creating a user (placeholder).
   - key: lastName
     value: Doe
-    enabled: true
     description: Last name for creating a user (placeholder).
   - key: designation
     value: Software Engineer
-    enabled: true
     description: Designation for creating a user.
   - key: departmentId
-    value: ""
-    enabled: true
+    value: ''
     description: Department ID (user creation and department requests).
   - key: cell
-    value: "+12345678901"
-    enabled: true
+    value: '+12345678901'
     description: Cell phone number (format +XXXXXXXXXXX).
   - key: role
     value: MEMBER
-    enabled: true
-    description: Role for creating a user (MEMBER, TEAM_LEAD, HR, ...). Renamed from 'Role' to lowercase for consistency.
+    description: 'Role for creating a user (MEMBER, TEAM_LEAD, HR, ...). Renamed from ''Role'' to lowercase for consistency.'
   - key: requestId
-    value: ""
-    enabled: true
+    value: ''
     description: Request ID for request action/remarks endpoints (renamed from 'RequestID').
   - key: candidateId
-    value: ""
-    enabled: true
+    value: ''
     description: Candidate ID for recruitment endpoints (renamed from 'CandidateId').
   - key: recordId
-    value: ""
-    enabled: true
+    value: ''
     description: Generic record ID used in archive/onboard endpoints (renamed from 'id' to avoid collisions).
   - key: publicToken
-    value: ""
-    enabled: true
+    value: ''
     description: Token used in public recruitment routes.
   - key: employeeId
     value: MAS-XXX-0000
-    enabled: true
     description: Employee ID (leave bank / timesheet queries) — placeholder.
   - key: month
     value: december
-    enabled: true
-    description: Month for leave bank queries (january, february, ...).
+    description: 'Month for leave bank queries (january, february, ...).'
   - key: year
-    value: "2026"
-    enabled: true
+    value: '2026'
     description: Year for leave bank queries.
   - key: timesheetId
-    value: ""
-    enabled: true
-    description: Timesheet MongoDB ObjectId for /timesheets/:id routes.
+    value: ''
+    description: 'Timesheet MongoDB ObjectId for /timesheets/:id routes.'
   - key: auth_secret_0qsh
-    enabled: true
     secret: true
   - key: auth_secret_0zg6
-    enabled: true
     secret: true
   - key: auth_secret_09hw
-    enabled: true
     secret: true
   - key: auth_secret_0xk3
-    enabled: true
     secret: true
   - key: auth_secret_0h4t
-    enabled: true
     secret: true
   - key: auth_secret_0uuq
-    enabled: true
     secret: true
   - key: auth_secret_1c6c
-    enabled: true
     secret: true
   - key: auth_secret_08lq
-    enabled: true
     secret: true
   - key: auth_secret_194k
-    enabled: true
     secret: true
   - key: auth_secret_056d
-    enabled: true
     secret: true
   - key: auth_secret_0uuf
-    enabled: true
     secret: true
   - key: auth_secret_0322
-    enabled: true
     secret: true
   - key: auth_secret_0av4
-    enabled: true
     secret: true
   - key: auth_secret_0dud
-    enabled: true
     secret: true
   - key: auth_secret_0kju
-    enabled: true
     secret: true
   - key: auth_secret_11b0
-    enabled: true
     secret: true
   - key: auth_secret_17ms
-    enabled: true
     secret: true
   - key: auth_secret_00sa
-    enabled: true
     secret: true
   - key: auth_secret_0s75
-    enabled: true
     secret: true
   - key: auth_secret_0wh6
-    enabled: true
     secret: true
   - key: auth_secret_08dq
-    enabled: true
     secret: true
   - key: auth_secret_0p4n
-    enabled: true
     secret: true
   - key: auth_secret_11kw
-    enabled: true
     secret: true
   - key: auth_secret_0sas
-    enabled: true
     secret: true
   - key: auth_secret_0ec9
-    enabled: true
     secret: true
   - key: auth_secret_06by
-    enabled: true
     secret: true
   - key: auth_secret_0qf7
-    enabled: true
     secret: true
   - key: auth_secret_05z3
-    enabled: true
     secret: true
   - key: auth_secret_0s3t
-    enabled: true
     secret: true
   - key: auth_secret_0ipo
-    enabled: true
     secret: true
   - key: auth_secret_070t
-    enabled: true
     secret: true
   - key: auth_secret_0b4n
-    enabled: true
     secret: true
   - key: auth_secret_15ku
-    enabled: true
     secret: true
   - key: auth_secret_0l1p
-    enabled: true
     secret: true
   - key: auth_secret_0a2n
-    enabled: true
     secret: true
   - key: auth_secret_0jov
-    enabled: true
     secret: true
   - key: auth_secret_0z7z
-    enabled: true
     secret: true
   - key: auth_secret_06x4
-    enabled: true
     secret: true
   - key: auth_secret_03jx
-    enabled: true
     secret: true
   - key: auth_secret_09lw
-    enabled: true
     secret: true
   - key: auth_secret_0zq7
-    enabled: true
     secret: true
   - key: auth_secret_1drs
-    enabled: true
     secret: true
   - key: auth_secret_11n2
-    enabled: true
     secret: true
   - key: auth_secret_0vcf
-    enabled: true
     secret: true
   - key: auth_secret_088v
-    enabled: true
     secret: true
   - key: auth_secret_0hte
-    enabled: true
     secret: true
   - key: auth_secret_07j7
-    enabled: true
     secret: true
   - key: auth_secret_0owa
-    enabled: true
     secret: true
   - key: auth_secret_1cpl
-    enabled: true
     secret: true
   - key: auth_secret_05zg
-    enabled: true
     secret: true
   - key: auth_secret_0v3q
-    enabled: true
     secret: true
   - key: auth_secret_11jb
-    enabled: true
     secret: true
   - key: auth_secret_0164
-    enabled: true
     secret: true
   - key: auth_secret_0ejf
-    enabled: true
     secret: true
   - key: auth_secret_0bxm
-    enabled: true
     secret: true
   - key: auth_secret_0f7e
-    enabled: true
     secret: true
   - key: auth_secret_0duv
-    enabled: true
     secret: true
   - key: auth_secret_0k91
-    enabled: true
     secret: true
   - key: auth_secret_0dkj
-    enabled: true
     secret: true
   - key: auth_secret_1bxu
-    enabled: true
     secret: true
   - key: auth_secret_10ms
-    enabled: true
     secret: true
   - key: auth_secret_1b8s
-    enabled: true
     secret: true
   - key: auth_secret_17vd
-    enabled: true
     secret: true
   - key: auth_secret_11xo
-    enabled: true
     secret: true
   - key: auth_secret_0wa9
-    enabled: true
     secret: true
   - key: auth_secret_14m8
-    enabled: true
     secret: true
   - key: auth_secret_1dut
-    enabled: true
     secret: true
   - key: auth_secret_0wai
-    enabled: true
     secret: true
   - key: auth_secret_0oed
-    enabled: true
     secret: true
   - key: auth_secret_12g1
-    enabled: true
     secret: true
   - key: auth_secret_0uq8
-    enabled: true
     secret: true
   - key: auth_secret_04i6
-    enabled: true
     secret: true
   - key: auth_secret_0vlo
-    enabled: true
     secret: true
   - key: auth_secret_13pn
-    enabled: true
     secret: true
   - key: auth_secret_0bln
-    enabled: true
     secret: true
   - key: auth_secret_0ep2
-    enabled: true
     secret: true
   - key: auth_secret_0o0j
-    enabled: true
     secret: true
   - key: auth_secret_1buc
-    enabled: true
     secret: true
   - key: auth_secret_1920
-    enabled: true
     secret: true
   - key: auth_secret_0fr1
-    enabled: true
     secret: true
   - key: auth_secret_04t2
-    enabled: true
     secret: true
   - key: auth_secret_013j
-    enabled: true
     secret: true
   - key: auth_secret_0eqh
-    enabled: true
     secret: true
   - key: auth_secret_0u3n
-    enabled: true
     secret: true
   - key: auth_secret_0ot8
-    enabled: true
     secret: true
   - key: auth_secret_06z2
-    enabled: true
     secret: true
   - key: auth_secret_145q
-    enabled: true
     secret: true
   - key: auth_secret_0wnj
-    enabled: true
     secret: true
   - key: auth_secret_11p9
-    enabled: true
     secret: true
   - key: auth_secret_0hnq
-    enabled: true
     secret: true
   - key: auth_secret_0uhy
-    enabled: true
     secret: true
   - key: auth_secret_0rrp
-    enabled: true
     secret: true
   - key: auth_secret_0cht
-    enabled: true
     secret: true
   - key: auth_secret_1efq
-    enabled: true
     secret: true
   - key: auth_secret_057c
-    enabled: true
     secret: true
   - key: auth_secret_0dv4
-    enabled: true
     secret: true
   - key: auth_secret_0n9t
-    enabled: true
     secret: true
   - key: auth_secret_182k
-    enabled: true
     secret: true
   - key: auth_secret_06ry
-    enabled: true
     secret: true
   - key: auth_secret_08j0
-    enabled: true
     secret: true
   - key: auth_secret_07sv
-    enabled: true
     secret: true
   - key: auth_secret_0be1
-    enabled: true
     secret: true
   - key: auth_secret_0ycy
-    enabled: true
     secret: true
   - key: auth_secret_04c7
-    enabled: true
     secret: true
   - key: auth_secret_0zin
-    enabled: true
     secret: true
   - key: auth_secret_0eko
-    enabled: true
     secret: true
   - key: auth_secret_0zeq
-    enabled: true
     secret: true
   - key: auth_secret_0rq6
-    enabled: true
     secret: true
   - key: auth_secret_0hpc
-    enabled: true
     secret: true
   - key: auth_secret_0f7i
-    enabled: true
     secret: true
   - key: auth_secret_15x8
-    enabled: true
     secret: true
   - key: auth_secret_14cb
-    enabled: true
     secret: true
   - key: auth_secret_0jng
-    enabled: true
     secret: true
   - key: auth_secret_0qam
-    enabled: true
     secret: true
   - key: auth_secret_12zw
-    enabled: true
     secret: true
   - key: auth_secret_1bnl
-    enabled: true
     secret: true
   - key: auth_secret_04ds
-    enabled: true
     secret: true
   - key: auth_secret_148d
-    enabled: true
     secret: true
   - key: auth_secret_00hz
-    enabled: true
     secret: true
   - key: json_web_token_0r0q
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0bkc
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_097x
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0g8u
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0htd
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0bnz
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_094q
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_079g
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0ogs
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_16oc
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_1agm
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_15os
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_00jz
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0smv
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0k8y
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_08fk
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0328
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_19n7
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_02zl
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0p08
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_126a
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0l46
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0p12
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_13sp
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0t89
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0zty
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_17ot
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0ndc
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_01mk
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_07bs
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_19tl
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0uk7
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0ogu
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0heu
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_175g
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_05a2
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_17ph
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_13sl
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0ca9
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_138i
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_00ba
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_1d9q
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_134z
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0utu
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0197
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_1e0n
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0i2j
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_1431
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0g58
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_05sg
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_1146
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0yjc
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_10wp
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0bjk
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0w8b
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0c0z
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_045j
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_05ol
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0mhe
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0nzo
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0y5b
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0vyv
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0yt7
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0g80
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_02h1
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0qne
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_14ck
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_1d2q
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_07rx
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0v59
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_1e6l
-    enabled: true
     secret: true
   - key: supabase_service_role_api_key_0d0r
-    enabled: true
     secret: true
   - key: bearer_token_0y8e
-    enabled: true
     secret: true
   - key: bearer_token_0abr
-    enabled: true
     secret: true
   - key: bearer_token_1c0o
-    enabled: true
     secret: true
   - key: auth_secret_0l11
-    enabled: true
     secret: true
-createdAt: 2026-07-14T10:33:25.000Z
-updatedAt: 2026-07-15T01:51:59.000Z
+color: 180

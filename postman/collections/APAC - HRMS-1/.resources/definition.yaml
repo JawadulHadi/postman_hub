@@ -14,10 +14,19 @@ description: |-
 
   All requests use the `{{baseUrl}}` environment variable to target the configured server base URL, supporting Local, Dev, and PROD environment configurations.
 variables:
-  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGZhNjEwYzNhNTBmMTE2YzczMTFkNzMiLCJyb2xlIjoiTUVNQkVSIiwiZW1haWwiOiJqaGFkaUBtYWlsaW5hdG9yLmNvbSIsInBlcm1pc3Npb25zIjpbImNhbl9zdWJtaXRfcmVxdWVzdCIsImNhbl9tYW5hZ2VfbXlfcmVxdWVzdCIsImNhbl9zdWJtaXRfd2ZoX3JlcXVlc3QiLCJjYW5fbWFuYWdlX215X3dmaF9yZXF1ZXN0IiwiY2FuX3ZpZXdfY29tcGFueV9yZXNvdXJjZSIsImNhbl92aWV3X2xlYXZlX2JhbmsiXSwiaWF0IjoxNzY4MjI4MDUzLCJleHAiOjE3NjgzMTQ0NTN9.I9LSOEIFU8jmtMM4f0_i3MlDnOwX8kGkeFgiPr7bc-0
-  ApAc: https://apacbe-dev.agilebrains.com/
-  username: sadmin@apac.microagility.com
-  password: cluster+@srV01
+  - key: token
+    secret: true
+  - key: ApAc
+    value: https://apacbe-dev.agilebrains.com/
+    secret: false
+  - key: username
+    value: sadmin@apac.microagility.com
+    secret: false
+  - key: password
+    value: cluster+@srV01
+    secret: false
+  - key: bearer_token_11ti
+    secret: true
 scripts:
   - type: http:afterResponse
     code: |-

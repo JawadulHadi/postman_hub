@@ -1,36 +1,58 @@
 $kind: http-request
-description: |-
+description: >-
   ## Get Timesheet
 
-  Fetches a single timesheet record by its unique ID. Only the owner of the timesheet can access it. Returns the full timesheet object including processing status, file URLs, and extracted spreadsheet data.
+
+  Fetches a single timesheet record by its unique ID. Only the owner of the
+  timesheet can access it. Returns the full timesheet object including
+  processing status, file URLs, and extracted spreadsheet data.
+
 
   **Endpoint:** `GET {{baseUrl}}timesheets/:id`
 
+
   ---
+
 
   ### Authentication
+
   Requires a valid Bearer token passed via the `Authorization` header.
+
   - **Header:** `Authorization: Bearer {{token}}`
 
+
   ---
+
 
   ### Path Parameters
 
+
   | Parameter | Type | Required | Description |
+
   |-----------|------|----------|-------------|
-  | `id` | String (ObjectId) | ✅ Yes | The unique MongoDB ObjectId of the timesheet to retrieve. Set via the `timesheetId` environment variable. |
+
+  | `id` | String (ObjectId) | ✅ Yes | The unique MongoDB ObjectId of the
+  timesheet to retrieve. Set via the `timesheetId` environment variable. |
+
 
   ---
+
 
   ### Request Body
+
   None required.
 
+
   ---
+
 
   ### Response
 
+
   #### ✅ 200 OK — Timesheet Found
+
   ```json
+
   {
     "status": "success",
     "data": {
@@ -52,37 +74,67 @@ description: |-
       "updatedAt": "2025-01-15T12:00:00.000Z"
     }
   }
+
   ```
 
+
   ---
+
 
   ### Error Responses
 
+
   | Status | Reason |
+
   |--------|--------|
-  | `400 Bad Request` | The provided `:id` is not a valid MongoDB ObjectId format. |
-  | `403 Forbidden` | The authenticated user does not own this timesheet — access denied. |
-  | `404 Not Found` | No timesheet found with the given `:id`, or it has been soft-deleted. |
+
+  | `400 Bad Request` | The provided `:id` is not a valid MongoDB ObjectId
+  format. |
+
+  | `403 Forbidden` | The authenticated user does not own this timesheet —
+  access denied. |
+
+  | `404 Not Found` | No timesheet found with the given `:id`, or it has been
+  soft-deleted. |
+
   | `401 Unauthorized` | Missing or invalid Bearer token. |
 
+
   ---
+
 
   ### Processing Status Values
 
+
   | Status | Description |
+
   |--------|-------------|
+
   | `PENDING` | Timesheet has been received but processing has not started. |
+
   | `PROCESSING` | Data extraction and Excel generation are in progress. |
-  | `COMPLETED` | Processing is complete. File URLs and spreadsheet data are available. |
+
+  | `COMPLETED` | Processing is complete. File URLs and spreadsheet data are
+  available. |
+
   | `FAILED` | Processing failed (OCR or conversion error). |
+
 
   ---
 
+
   ### Notes
-  - Use the `timesheetId` environment variable (automatically set by the Upload Timesheet test script) to populate the `:id` path parameter.
+
+  - Use the `timesheetId` environment variable (automatically set by the Upload
+  Timesheet test script) to populate the `:id` path parameter.
+
   - Soft-deleted timesheets (`isDeleted: true`) return `404 Not Found`.
-  - The `spreadsheetUrl` field contains a direct GCS link to download the generated Excel file.
-  - Use this endpoint to verify processing status after uploading a timesheet before attempting to update or download it.
+
+  - The `spreadsheetUrl` field contains a direct GCS link to download the
+  generated Excel file.
+
+  - Use this endpoint to verify processing status after uploading a timesheet
+  before attempting to update or download it.
 url: "{{baseUrl}}timesheets/:id"
 method: GET
 pathVariables:

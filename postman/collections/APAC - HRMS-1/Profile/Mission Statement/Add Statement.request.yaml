@@ -1,28 +1,42 @@
 $kind: http-request
-description: |-
+description: >-
   # Add Mission Statement
 
-  This endpoint allows users to update their mission statement within the profile. By sending a PUT request to `{{baseUrl}}profiles/mission`, users can modify the content of their mission statement.
+
+  This endpoint allows users to update their mission statement within the
+  profile. By sending a PUT request to `{{baseUrl}}profiles/mission`, users can
+  modify the content of their mission statement.
+
 
   ### Request
+
 
   - **Method**: PUT
       
   - **Endpoint**: `{{baseUrl}}profiles/mission`
       
-  - **Request Body**: The request body must be in JSON format and should contain the following parameter:
+  - **Request Body**: The request body must be in JSON format and should contain
+  the following parameter:
       
       - `content` (string): The new mission statement content that the user wishes to set.
+
+
+
+
 
           
 
   ### Response
 
-  Upon a successful update, the API responds with a JSON object containing the following structure:
+
+  Upon a successful update, the API responds with a JSON object containing the
+  following structure:
+
 
   - `success` (boolean): Indicates whether the update was successful.
       
-  - `data` (object): Contains details about the updated mission statement and the authenticated user.
+  - `data` (object): Contains details about the updated mission statement and
+  the authenticated user.
       
       - `missionStatement` (object): Details of the mission statement.
           
@@ -74,11 +88,17 @@ description: |-
           
           - Various user details including ID, email, username, role, permissions, and profile information.
 
+
+
+
+
               
 
   ### Example Response
 
+
   ``` json
+
   {
     "success": true,
     "data": {
@@ -236,7 +256,7 @@ headers:
   Authorization: "{{token}}"
 body:
   type: json
-  content: |-
+  content: >-
     {
        "content": "To hunt for new horizons and nurture lasting alliances, closing deals that spark growth and fostering a team where every pitch is a story and every win is a shared victory."
     }

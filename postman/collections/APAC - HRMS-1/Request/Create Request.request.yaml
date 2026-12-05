@@ -1,129 +1,292 @@
 $kind: http-request
-description: |-
+description: >-
   # Request Module – API Network–style overview
 
-  Request Module (APAC HRMS)The Request Module manages employee requests for leave, time off, and flexible work arrangements in the APAC HRMS. It provides:- Multi-stage approval workflow- Request status tracking and audit trail- Remarks and comments- Integration with leave balance and user/department data
+
+  Request Module (APAC HRMS)The Request Module manages employee requests for
+  leave, time off, and flexible work arrangements in the APAC HRMS. It
+  provides:- Multi-stage approval workflow- Request status tracking and audit
+  trail- Remarks and comments- Integration with leave balance and
+  user/department data
+
 
   Base URL & AuthenticationAll endpoints use the environment-driven base URL:
 
+
   \`\`\`text{{baseUrl}} = https:///
+
 
   All endpoints require a valid JWT:
 
+
   Authorization: Bearer {{token}}  
+
   Endpoints  
+
   Method Path Description  
+
   POST /requests Create a new request  
+
   GET /requests/all Get all requests (with filters)  
+
   GET /requests/:id Get a specific request by ID  
+
   GET /requests/my/request Get current user's own requests  
+
   PUT /requests/:id/remarks Add remarks to a request  
+
   PUT /requests/:id/action Approve or disapprove a request  
+
   These paths map to the following Postman requests in the APAC collection:
 
+
   Create Request –  
+
   POST /requests  
+
   Get ALL Requests –  
+
   GET /requests/all  
+
   Get Request by ID – (Create a new GET request to {{baseUrl}}requests/:id)  
-  Get My Requests – (Create a new GET request to {{baseUrl}}requests/my/request)  
+
+  Get My Requests – (Create a new GET request to
+  {{baseUrl}}requests/my/request)  
+
   Add Remarks –  
+
   PUT /requests/:id/remarks  
+
   Process Action –  
+
   PUT /requests/:id/action  
+
   Core Data Structures  
+
   CreateRequestDto  
-  { type: RequestType; // Required: Request type enum startDate: Date; // Required: Request start date endDate: Date; // Required: Request end date (>= startDate) reason ?: string; // Optional: Reason for request description ?: string; // Optional: Additional details attachments ?: string\[\]; // Optional: Document URLs}  
+
+  { type: RequestType; // Required: Request type enum startDate: Date; //
+  Required: Request start date endDate: Date; // Required: Request end date (>=
+  startDate) reason ?: string; // Optional: Reason for request description ?:
+  string; // Optional: Additional details attachments ?: string\[\]; //
+  Optional: Document URLs}  
+
   AddRemarksDto  
+
   { comment: string; // Required: Remark text}  
+
   ProcessActionDto  
-  { action: ActionType; // Required: APPROVED or DISAPPROVED comment ?: string; // Optional: Action comment}  
+
+  { action: ActionType; // Required: APPROVED or DISAPPROVED comment ?: string;
+  // Optional: Action comment}  
+
   Typical Workflow  
+
   Employee submits a request with POST /requests.  
-  System initializes a multi-stage approval workflow; status starts as PENDING.  
-  Approvers review using GET /requests/all, GET /requests/:id, or their dashboard.  
+
+  System initializes a multi-stage approval workflow; status starts as
+  PENDING.  
+
+  Approvers review using GET /requests/all, GET /requests/:id, or their
+  dashboard.  
+
   Approvers act with PUT /requests/:id/action (approve/disapprove).  
+
   Remarks can be added with PUT /requests/:id/remarks.  
+
   Employee views their own history via GET /requests/my/request.  
+
   Integration  
+
   User & Profile Modules – identity, department, manager chain.  
+
   Leave Bank – balance checks and deductions.  
+
   Email Service – notifications on create, approve/reject, remarks.  
-  \---## 2. New request: `GET /requests/:id` – Get Request by IDCreate a new request in the **Request** folder with:- Method: `GET`\- URL: `{{baseUrl}}requests/:id`Then paste this into the **Description**:``markdown# Get Request by IDFetch a single request by its unique identifier.- **Method:** `GET`- **URL:** `{{baseUrl}}requests/:id`- **Auth:** `Authorization: Bearer {{token}}`## Path Parameter- `id` – The request ID, e.g. `507f1f77bcf86cd799439011`.Example URL:``text{{baseUrl}}requests/507f1f77bcf86cd799439011  
+
+  \---## 2. New request: `GET /requests/:id` – Get Request by IDCreate a new
+  request in the **Request** folder with:- Method: `GET`\- URL:
+  `{{baseUrl}}requests/:id`Then paste this into the **Description**:``markdown#
+  Get Request by IDFetch a single request by its unique identifier.- **Method:**
+  `GET`- **URL:** `{{baseUrl}}requests/:id`- **Auth:** `Authorization: Bearer
+  {{token}}`## Path Parameter- `id` – The request ID, e.g.
+  `507f1f77bcf86cd799439011`.Example
+  URL:``text{{baseUrl}}requests/507f1f77bcf86cd799439011  
+
   Behavior  
+
   Returns full details for a single request entity.  
+
   Access is controlled by role:  
+
   Requester can view their own request.  
+
   Managers/HR can view requests they manage/oversee.  
+
   Admins may have broader access.  
+
   Example cURL  
-  curl -X GET "{{baseUrl}}requests/ 507f1f77bcf86cd799439011" \\ -H "Authorization: Bearer "  
+
+  curl -X GET "{{baseUrl}}requests/ 507f1f77bcf86cd799439011" \\ -H
+  "Authorization: Bearer "  
+
   Example Response  
-  { "success": true, "statusCode": 200, "data": { "id": "507f1f77bcf86cd799439011", "type": "CASUAL_LEAVE", "startDate": "2024-02-01", "endDate": "2024-02-03", "reason": "Personal matters", "description": "Need time off for family event", "status": "PENDING", "createdBy": "[user@example.com](https://mailto:user@example.com)", "createdAt": "2024-01-15T10:00:00. "updatedAt": "2024-01-15T10:00:00. "remarks": \[ { "comment": "Please provide more details about the "createdBy": "manager@example. "createdAt": "2024-01-18T11:00:00.000Z" } \], "workflow": { "currentStage": 1, "totalStages": 2, "approvers": \[ { "stage": 1, "userId": "managerId", "status": "APPROVED" }, { "stage": 2, "userId": "hrId", "status": "PENDING" } 000Z", 000Z", dates", com", \] } }}  
+
+  { "success": true, "statusCode": 200, "data": { "id":
+  "507f1f77bcf86cd799439011", "type": "CASUAL_LEAVE", "startDate": "2024-02-01",
+  "endDate": "2024-02-03", "reason": "Personal matters", "description": "Need
+  time off for family event", "status": "PENDING", "createdBy":
+  "[user@example.com](https://mailto:user@example.com)", "createdAt":
+  "2024-01-15T10:00:00. "updatedAt": "2024-01-15T10:00:00. "remarks": \[ {
+  "comment": "Please provide more details about the "createdBy":
+  "manager@example. "createdAt": "2024-01-18T11:00:00.000Z" } \], "workflow": {
+  "currentStage": 1, "totalStages": 2, "approvers": \[ { "stage": 1, "userId":
+  "managerId", "status": "APPROVED" }, { "stage": 2, "userId": "hrId", "status":
+  "PENDING" } 000Z", 000Z", dates", com", \] } }}  
+
   Error Responses  
-  404 Not Found – Request with the given id does not exist, or not visible to the caller.  
+
+  404 Not Found – Request with the given id does not exist, or not visible to
+  the caller.  
+
   403 Forbidden – Caller is not allowed to view this request.  
+
   401 Unauthorized – Missing or invalid JWT.
 
-  ### Suggested Examples (for the Examples tab)Create 2 examples on this request:1. **200 – Request Found** - Path: `/requests/ 507f1f77bcf86cd799439011` - Response body: JSON above.2. **404 – Not Found** - Path: `/requests/invalid-id` - Response body:\`\`\`json{ "success": false, "statusCode": 404, "message": "Request not found"}
+
+  ### Suggested Examples (for the Examples tab)Create 2 examples on this
+  request:1. **200 – Request Found** - Path: `/requests/
+  507f1f77bcf86cd799439011` - Response body: JSON above.2. **404 – Not Found** -
+  Path: `/requests/invalid-id` - Response body:\`\`\`json{ "success": false,
+  "statusCode": 404, "message": "Request not found"}
+
 
   These examples can later back a mock server.
+
 
   1. New request: GET /requests/my/request – Get My Requests  
       Create another request in the Request folder:
 
+
+
       
 
   Method: GET  
+
   URL: {{baseUrl}}requests/my/request  
+
   Then paste this into the Description:
 
-  # Get My RequestsRetrieve all requests created by the currently authenticated user.- **Method:** `GET`\- **URL:** `{{baseUrl}}requests/my/request`\- **Auth:** `Authorization: Bearer {{token}}`\## Purpose- Show an employee their own request history.- Drive “My Requests” or “My Time Off” views in UI.- Allow self-service tracking of statuses (PENDING, APPROVED, DISAPPROVED, etc.).## Query Parameters (optional)Implementation-dependent, but common filters:- `status` – Filter by status (`PENDING`, `APPROVED`, `DISAPPROVED`, `WITHDRAWN`).- `type` – Filter by request type (e.g. `CASUAL_LEAVE`, `WORK_FROM_HOME`).- `fromDate` / `toDate` – Filter by date range.Example:\`\`\`bashcurl -X GET "{{baseUrl}}requests/my/request?status=PENDING" \\ -H "Authorization: Bearer "
+
+  # Get My RequestsRetrieve all requests created by the currently authenticated
+  user.- **Method:** `GET`\- **URL:** `{{baseUrl}}requests/my/request`\-
+  **Auth:** `Authorization: Bearer {{token}}`\## Purpose- Show an employee their
+  own request history.- Drive “My Requests” or “My Time Off” views in UI.- Allow
+  self-service tracking of statuses (PENDING, APPROVED, DISAPPROVED, etc.).##
+  Query Parameters (optional)Implementation-dependent, but common filters:-
+  `status` – Filter by status (`PENDING`, `APPROVED`, `DISAPPROVED`,
+  `WITHDRAWN`).- `type` – Filter by request type (e.g. `CASUAL_LEAVE`,
+  `WORK_FROM_HOME`).- `fromDate` / `toDate` – Filter by date
+  range.Example:\`\`\`bashcurl -X GET
+  "{{baseUrl}}requests/my/request?status=PENDING" \\ -H "Authorization: Bearer "
+
 
   Example Response  
-  { "success": true, "statusCode": 200, "data": \[ { "id": "507f1f77bcf86cd799439011", "type": "CASUAL_LEAVE", "startDate": "2024-02-01", "endDate": "2024-02-03", "reason": "Personal matters", "status": "PENDING", "createdAt": "2024-01-15T10:00:00. }, { "id": "507f1f77bcf86cd799439013", "type": "WORK_FROM_HOME", "startDate": "2024-03-10", "endDate": "2024-03-10", "reason": "Home internet upgrade", "status": "APPROVED", "createdAt": "2024-02-20T09:30:00. } 000Z" 000Z" \]}  
+
+  { "success": true, "statusCode": 200, "data": \[ { "id":
+  "507f1f77bcf86cd799439011", "type": "CASUAL_LEAVE", "startDate": "2024-02-01",
+  "endDate": "2024-02-03", "reason": "Personal matters", "status": "PENDING",
+  "createdAt": "2024-01-15T10:00:00. }, { "id": "507f1f77bcf86cd799439013",
+  "type": "WORK_FROM_HOME", "startDate": "2024-03-10", "endDate": "2024-03-10",
+  "reason": "Home internet upgrade", "status": "APPROVED", "createdAt":
+  "2024-02-20T09:30:00. } 000Z" 000Z" \]}  
+
   Notes  
+
   Always scoped to the currently authenticated user.  
+
   Managers/HR should use GET /requests/all for broader visibility.  
+
   For very large histories, pagination (page, limit) is recommended.
 
-  ### Suggested ExamplesOn this request, add:1. **200 – My Requests (Mixed Status)** - Query: `?status=` (none) - Response: the example JSON above.2. **200 – My Pending Requests** - Query: `?status=PENDING` - Response:\`\`\`json{ "success": true, "statusCode": 200, "data": \[ { "id": "507f1f77bcf86cd799439011", "type": "CASUAL_LEAVE", "startDate": "2024-02-01", "endDate": "2024-02-03", "reason": "Personal matters", "status": "PENDING", "createdAt": "2024-01-15T10:00:00.000Z" } \]}
+
+  ### Suggested ExamplesOn this request, add:1. **200 – My Requests (Mixed
+  Status)** - Query: `?status=` (none) - Response: the example JSON above.2.
+  **200 – My Pending Requests** - Query: `?status=PENDING` -
+  Response:\`\`\`json{ "success": true, "statusCode": 200, "data": \[ { "id":
+  "507f1f77bcf86cd799439011", "type": "CASUAL_LEAVE", "startDate": "2024-02-01",
+  "endDate": "2024-02-03", "reason": "Personal matters", "status": "PENDING",
+  "createdAt": "2024-01-15T10:00:00.000Z" } \]}
+
 
   1. Add examples to existing requests (for mocks & better docs)  
       You already have descriptions for these, but to align with the README-style guide and enable mock servers, add clear Examples:
 
+
+
       
 
   a) Create Request –  
+
   POST /requests  
+
   Example name: 201 – Request Created
 
+
   Request body: your CreateRequestDto example  
+
   Response body:  
-  { "success": true, "statusCode": 201, "message": "Request created successfully", "data": { "id": "507f1f77bcf86cd799439011", "type": "CASUAL_LEAVE", "startDate": "2024-02-01", "endDate": "2024-02-03", "reason": "Personal matters", "description": "Need time off for family event", "status": "PENDING", "createdBy": "[user@example.com](https://mailto:user@example.com)", "createdAt": "2024-01-15T10:00:00. "updatedAt": "2024-01-15T10:00:00. 000Z", 000Z" }}  
+
+  { "success": true, "statusCode": 201, "message": "Request created
+  successfully", "data": { "id": "507f1f77bcf86cd799439011", "type":
+  "CASUAL_LEAVE", "startDate": "2024-02-01", "endDate": "2024-02-03", "reason":
+  "Personal matters", "description": "Need time off for family event", "status":
+  "PENDING", "createdBy": "[user@example.com](https://mailto:user@example.com)",
+  "createdAt": "2024-01-15T10:00:00. "updatedAt": "2024-01-15T10:00:00. 000Z",
+  000Z" }}  
+
   Example name: 400 – Invalid Date Range
 
-  { "success": false, "statusCode": 400, "message": "End date must be after start date"}  
+
+  { "success": false, "statusCode": 400, "message": "End date must be after
+  start date"}  
+
   b) Get ALL Requests –  
+
   GET /requests/all  
+
   Example name: 200 – All Requests
+
 
   Body: the array-of-requests JSON you already outlined in previous messages.
 
+
   Example name: 200 – Pending Requests Only  
+
   Query: ?status=PENDING
 
+
   c) Process Action –  
+
   PUT /requests/:id/action  
+
   Two separate examples:
 
+
   200 – Approved  
+
   200 – Disapproved  
-  Re-use the bodies you already had in your README (APPROVED / DISAPPROVED with comments) and the success response structures I gave previously.
+
+  Re-use the bodies you already had in your README (APPROVED / DISAPPROVED with
+  comments) and the success response structures I gave previously.
+
 
   d) Add Remarks –  
+
   PUT /requests/:id/remarks  
+
   Example name: 200 – Remark Added  
+
   Use the AddRemarks example from your README.
 url: "{{baseUrl}}requests"
 method: POST
@@ -132,7 +295,7 @@ headers:
   Authorization: Bearer <your-token>
 body:
   type: json
-  content: |-
+  content: >-
     {
         "requestType": "CASUAL",
         "requestedDates": [
@@ -141,34 +304,70 @@ body:
         ],
         "reason": "(Ghair-Zaroori Chutti)"
     }
+
     // CASUAL LEAVE (Ghair-Zaroori Chutti)
-    // REASON: “Dimagh ko restart karna hai – neend aur snacks ke zariye system update ho raha hai”
-    // APPROVED: “Manzoor – Umeed hai office ke computers se behtar RAM leke wapas aaoge”
+
+    // REASON: “Dimagh ko restart karna hai – neend aur snacks ke zariye system
+    update ho raha hai”
+
+    // APPROVED: “Manzoor – Umeed hai office ke computers se behtar RAM leke
+    wapas aaoge”
+
     // REJECTED: “Namaqool – Tumhara dimagh office hours mein hi crash karega”
+
     // REASON: “Zaroori mission: Poora season ek din mein binge-watch karna”
-    // APPROVED: “Manzoor – Umeed hai cliffhanger tumhare kaam par asar na daale”
-    // REJECTED: “Namaqool – Netflix intezar kar sakta hai, tumhare pending kaam nahi”
+
+    // APPROVED: “Manzoor – Umeed hai cliffhanger tumhare kaam par asar na
+    daale”
+
+    // REJECTED: “Namaqool – Netflix intezar kar sakta hai, tumhare pending kaam
+    nahi”
+
     // SICK LEAVE (Bemaari ki Chutti)
+
     // REASON: “Somvaar-itis ka shikaar – bohat tezi se phailne wali bimari”
+
     // APPROVED: “Manzoor – Door raho! Puri office epidemic nahi le sakte”
+
     // REJECTED: “Namaqool – Iske liye humare paas coffee hai”
+
     // REASON: “Hafta-end ke khaane ke adventures se ‘Food Coma’ mein hoon”
+
     // APPROVED: “Manzoor – Teesri biryani ki plate chhod deni chahiye thi”
+
     // REJECTED: “Namaqool – Tumhari deadlines behtareen hazma ki dawa hain”
+
     // WORK FROM HOME (Ghar Se Kaam)
+
     // REASON: “Pajamas zor laga rahe hain – ab inki na-sunai nahi ho sakti”
+
     // APPROVED: “Manzoor – Bas video calls ke liye pants pehen lena”
+
     // REJECTED: “Namaqool – Tumhare office kapde tumhe yaad kar rahe hain”
-    // REASON: “Pet ne darham barham kar diya – akela chhoda toh important files delete kar dega”
+
+    // REASON: “Pet ne darham barham kar diya – akela chhoda toh important files
+    delete kar dega”
+
     // APPROVED: “Manzoor – Risk nahi le sakte, kahi billi IT head na ban jaye”
+
     // REJECTED: “Namaqool – Pet ko batao ke hamare paas asal IT security hai”
-    // REASON: “Yeh test karna hai ke ghar ka WiFi kaam + Netflix ek saath sambhal sakta hai ya nahi”
+
+    // REASON: “Yeh test karna hai ke ghar ka WiFi kaam + Netflix ek saath
+    sambhal sakta hai ya nahi”
+
     // APPROVED: “Manzoor – Sirf research ke liye (kaam par dhiyan dena!)”
+
     // REJECTED: “Namaqool – Hamara firewall Netflix block karta hai”
+
     // Extra Zyada Mazaydar Wale:
-    // SICK LEAVE: “Subah ke alarms se allergy hai – doctor ne aaraam karne ka hukum diya”
+
+    // SICK LEAVE: “Subah ke alarms se allergy hai – doctor ne aaraam karne ka
+    hukum diya”
+
     // CASUAL LEAVE: “Shakhsi zindagi se recovery ke liye shakhsi din”
-    // WFH: “Social battery drain ho gayi hai – ghar mein isolation charging chal raha hai”
+
+    // WFH: “Social battery drain ho gayi hai – ghar mein isolation charging
+    chal raha hai”
 auth:
   type: bearer
   credentials:

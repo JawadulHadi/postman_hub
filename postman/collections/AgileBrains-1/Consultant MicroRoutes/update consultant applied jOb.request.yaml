@@ -1,5 +1,6 @@
 $kind: http-request
-description: "As per the requirment consultant_profile can only be multiple types...other file fieldswill be singal file "
+description: "As per the requirment consultant_profile can only be multiple
+  types...other file fieldswill be singal file "
 url: localhost:3080/api/updateconsultantappliedjOb
 method: POST
 headers:

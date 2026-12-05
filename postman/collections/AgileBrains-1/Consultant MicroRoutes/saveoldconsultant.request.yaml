@@ -696,7 +696,8 @@ scripts:
 
       if (id && id.length > 0){\r
 
-      \    postman.setNextRequest(\"http://localhost:5005/user/saveoldconsultant\");\r
+      \    postman.setNextRequest(\"http://localhost:5005/user/saveoldconsultant\
+      \");\r
 
       } else {\r
 

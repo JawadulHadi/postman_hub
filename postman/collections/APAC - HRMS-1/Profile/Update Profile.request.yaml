@@ -6,7 +6,7 @@ headers:
   Content-Type: application/json
 body:
   type: json
-  content: |-
+  content: >-
     {
         "dateOfBirth": "1992-11-26",
         "contactNumber": "+923467248414",

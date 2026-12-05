@@ -1,25 +1,38 @@
 $kind: http-request
-description: |-
+description: >-
   ## Endpoint: Login User
 
-  This endpoint is used to authenticate a user by logging them into the system. It accepts a username and password, and upon successful authentication, it returns an access token along with user details.
+
+  This endpoint is used to authenticate a user by logging them into the system.
+  It accepts a username and password, and upon successful authentication, it
+  returns an access token along with user details.
+
 
   ### Request
 
+
   **Method:** POST  
+
   **URL:** `{{URL}}auth/login`
 
-  **Request Body:**  
-  The request body should be in JSON format and include the following parameters:
 
-  - **username** (string): The username or email of the user attempting to log in.
+  **Request Body:**  
+
+  The request body should be in JSON format and include the following
+  parameters:
+
+
+  - **username** (string): The username or email of the user attempting to log
+  in.
       
   - **password** (string): The password associated with the user account.
       
 
   **Example Request Body:**
 
+
   ``` json
+
   {
       "username": "{{username}}",
       "password": "{{password}}"
@@ -29,7 +42,9 @@ description: |-
 
   ### Response
 
+
   Upon a successful login, the server responds with a JSON object containing:
+
 
   - **success** (boolean): Indicates whether the login was successful.
       
@@ -91,6 +106,8 @@ description: |-
                   
               - **__v** (number): Version key for the profile.
 
+
+
                   
   - **message** (string): A message related to the login attempt.
       
@@ -101,7 +118,9 @@ description: |-
 
   **Example Response:**
 
+
   ``` json
+
   {
     "success": true,
     "data": {

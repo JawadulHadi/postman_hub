@@ -1,13 +1,20 @@
 $kind: http-request
-description: |-
+description: >-
   # FInd All
 
+
   Retrieve a paginated list of all requests in the APAC system.  
-  Use this endpoint for administrative, reporting, or oversight views where you need to see every request currently stored, regardless of owner or status (subject to backend rules and your permissions).
+
+  Use this endpoint for administrative, reporting, or oversight views where you
+  need to see every request currently stored, regardless of owner or status
+  (subject to backend rules and your permissions).
+
 
   ---
 
+
   #### Request
+
 
   - **Method:** `GET`
       
@@ -16,6 +23,8 @@ description: |-
       - `{{baseUrl}}` is the base URL for the APAC API, configured in your active environment (for example: `https://apac.example.com/api/`).  
           This endpoint does not define path parameters.  
           Optional query parameters (if supported by the backend) may include:
+
+
 
           
   - `page` – Page index (e.g., `0`, `1`, `2`…)
@@ -27,16 +36,23 @@ description: |-
 
   ---
 
+
   #### Authentication
+
 
   - **Type:** Bearer Token
       
   - **Header:**  
       `Authorization: Bearer {{token}}`
 
+
+
       
-  - `{{token}}` should be set in your active environment (commonly via a login/auth request in this collection).  
+  - `{{token}}` should be set in your active environment (commonly via a
+  login/auth request in this collection).  
       Make sure:
+
+
 
       
 
@@ -48,11 +64,15 @@ description: |-
           
       - `token` – JWT or bearer token for the current user.
 
+
+
           
 
   ---
 
+
   #### Successful Response
+
 
   - **Status:** `200 OK`
       
@@ -91,15 +111,23 @@ description: |-
       
        ```
 
+
+
       
 
   ---
 
-  The actual response may include additional fields like `remarks`, `teamLeadData`, audit metadata (`createdAt`, `updatedAt`, `createdBy`, `updatedBy`), and more.
+
+  The actual response may include additional fields like `remarks`,
+  `teamLeadData`, audit metadata (`createdAt`, `updatedAt`, `createdBy`,
+  `updatedBy`), and more.
+
 
   ---
 
+
   #### Example Usage
+
 
   1. Select environment `ApAc-3200` (or your target environment).
       
@@ -109,6 +137,8 @@ description: |-
           
       - `token` is populated (for example, by running the **Auth - Login** request first).
 
+
+
           
   3. Open this request **Get ALL Requests**.
       
@@ -117,6 +147,8 @@ description: |-
       - `page = 0`
           
       - `size = 20`
+
+
 
           
   5. Send the request.

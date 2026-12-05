@@ -1,18 +1,28 @@
 $kind: http-request
-description: |-
+description: >-
   ## Create Department
 
-  This endpoint allows you to create a new department within the system. It is a **POST** request to the following URL: `{{URL}}department/create`.
+
+  This endpoint allows you to create a new department within the system. It is a
+  **POST** request to the following URL: `{{URL}}department/create`.
+
 
   ### Request Parameters
 
-  The request does not require any URL parameters. Instead, it utilizes a raw JSON payload in the body of the request.
+
+  The request does not require any URL parameters. Instead, it utilizes a raw
+  JSON payload in the body of the request.
+
 
   ### Request Body
 
-  The request body should be formatted as a JSON object with the following structure:
+
+  The request body should be formatted as a JSON object with the following
+  structure:
+
 
   ``` json
+
   {
     "name": "string",
     "description": "string",
@@ -23,14 +33,17 @@ description: |-
 
   - **name** (string): The name of the department you wish to create.
       
-  - **description** (string): A brief description of the department's purpose or responsibilities.
+  - **description** (string): A brief description of the department's purpose or
+  responsibilities.
       
   - **isActive** (boolean): Indicates whether the department is active.
       
 
   **Example Request Body:**
 
+
   ``` json
+
   {
     "name": "Human Resource",
     "description": "Handles employee relations, development, and welfare.",
@@ -41,9 +54,15 @@ description: |-
 
   ### Expected Response
 
-  Upon a successful creation of the department, the server will respond with a status code of **201** and a JSON object containing the details of the newly created department along with a success message. The response will have the following structure:
+
+  Upon a successful creation of the department, the server will respond with a
+  status code of **201** and a JSON object containing the details of the newly
+  created department along with a success message. The response will have the
+  following structure:
+
 
   ``` json
+
   {
     "success": true,
     "data": {
@@ -87,6 +106,8 @@ description: |-
               
           - **__v** (integer): The version key for the document.
 
+
+
               
   - **message** (string): A message indicating the result of the operation.
       
@@ -97,7 +118,9 @@ description: |-
 
   ### Example Response:
 
+
   ``` json
+
   {
     "success": true,
     "data": {
@@ -119,19 +142,30 @@ description: |-
 
    ```
 
-  This endpoint is essential for managing the organizational structure by allowing the addition of new departments.
+  This endpoint is essential for managing the organizational structure by
+  allowing the addition of new departments.
 
-  This endpoint allows you to create a new department within the system. It is a **POST** request to the following URL: `{{URL}}departments/create`.
+
+  This endpoint allows you to create a new department within the system. It is a
+  **POST** request to the following URL: `{{URL}}departments/create`.
+
 
   ### Request Parameters
 
-  The request does not require any URL parameters. Instead, it utilizes a raw JSON payload in the body of the request.
+
+  The request does not require any URL parameters. Instead, it utilizes a raw
+  JSON payload in the body of the request.
+
 
   ### Request Body
 
-  The request body should be formatted as a JSON object with the following structure:
+
+  The request body should be formatted as a JSON object with the following
+  structure:
+
 
   ``` json
+
   {
     "name": "string",
     "description": "string"
@@ -141,12 +175,15 @@ description: |-
 
   - **name** (string): The name of the department you wish to create.
       
-  - **description** (string): A brief description of the department's purpose or responsibilities.
+  - **description** (string): A brief description of the department's purpose or
+  responsibilities.
       
 
   **Example Request Body:**
 
+
   ``` json
+
   {
     "name": "Business Development",
     "description": "Oversees recruitment, employee ..."
@@ -156,9 +193,14 @@ description: |-
 
   ### Expected Response
 
-  Upon a successful creation of the department, the server will respond with a status code of **201** and a JSON object containing the details of the newly created department. The response will have the following structure:
+
+  Upon a successful creation of the department, the server will respond with a
+  status code of **201** and a JSON object containing the details of the newly
+  created department. The response will have the following structure:
+
 
   ``` json
+
   {
     "_id": "string",
     "name": "string",
@@ -188,7 +230,9 @@ description: |-
 
   ### Example Response:
 
+
   ``` json
+
   {
     "_id": "",
     "name": "",
@@ -201,11 +245,15 @@ description: |-
 
    ```
 
-  This endpoint is essential for managing the organizational structure by allowing the addition of new departments.
+  This endpoint is essential for managing the organizational structure by
+  allowing the addition of new departments.
+
 
   This endpoint allows you to create a new department within the system.
 
+
   ### Request
+
 
   - **Method**: `POST`
       
@@ -214,16 +262,24 @@ description: |-
 
   ### Request Body
 
-  The request body must be in JSON format and should include the following parameters:
 
-  - **name** (string): The name of the department (e.g., "Business Development").
+  The request body must be in JSON format and should include the following
+  parameters:
+
+
+  - **name** (string): The name of the department (e.g., "Business
+  Development").
       
-  - **description** (string): A brief description of the department's responsibilities (e.g., "Oversees recruitment, employee ...").
+  - **description** (string): A brief description of the department's
+  responsibilities (e.g., "Oversees recruitment, employee ...").
       
 
   ### Response
 
-  Upon successful creation of a department, the API will return a response with the following structure:
+
+  Upon successful creation of a department, the API will return a response with
+  the following structure:
+
 
   - **_id** (string): The unique identifier for the department.
       
@@ -242,7 +298,9 @@ description: |-
 
   ### Example Response
 
+
   ``` json
+
   {
     "_id": "",
     "name": "",
@@ -257,12 +315,16 @@ description: |-
 
   ### Status Codes
 
+
   - **201 Created**: The department was successfully created.
       
 
-  This endpoint allows you to create a new department in the system. It uses the HTTP GET method to retrieve the necessary data for the creation process.
+  This endpoint allows you to create a new department in the system. It uses the
+  HTTP GET method to retrieve the necessary data for the creation process.
+
 
   ### Request
+
 
   - **Method**: POST
       
@@ -271,7 +333,11 @@ description: |-
 
   ### Response
 
-  Upon a successful request, the server will respond with a status code of **201** indicating that the department has been successfully created. The response will be in JSON format and will include the following fields:
+
+  Upon a successful request, the server will respond with a status code of
+  **201** indicating that the department has been successfully created. The
+  response will be in JSON format and will include the following fields:
+
 
   - **_id**: A unique identifier for the department.
       
@@ -290,7 +356,9 @@ description: |-
 
   ### Example Response
 
+
   ``` json
+
   {
       "_id": "",
       "name": "",
@@ -303,7 +371,8 @@ description: |-
 
    ```
 
-  This response structure allows you to confirm the successful creation of a department along with its details.
+  This response structure allows you to confirm the successful creation of a
+  department along with its details.
 url: "{{baseUrl}}departments/create"
 method: POST
 body:
@@ -341,11 +410,14 @@ scripts:
 
       \r
 
-      pm.test(\"Response contains the correct department structure\", function () {\r
+      pm.test(\"Response contains the correct department structure\", function
+      () {\r
 
       \    var responseData = pm.response.json().data.department;\r
 
-      \    pm.expect(responseData).to.have.all.keys('_id', 'name', 'description', 'isActive', 'teamLeadId', 'createdAt', 'updatedAt', '__v');\r
+      \    pm.expect(responseData).to.have.all.keys('_id', 'name',
+      'description', 'isActive', 'teamLeadId', 'createdAt', 'updatedAt',
+      '__v');\r
 
       });\r
 
@@ -353,7 +425,8 @@ scripts:
 
       pm.test(\"Department name is correct\", function () {\r
 
-      \    pm.expect(pm.response.json().data.department.name).to.equal(\"Administration\");\r
+      \    pm.expect(pm.response.json().data.department.name).to.equal(\"Admini\
+      stration\");\r
 
       });\r
 
@@ -361,7 +434,9 @@ scripts:
 
       pm.test(\"Department description is correct\", function () {\r
 
-      \    pm.expect(pm.response.json().data.department.description).to.equal(\"Manages recruitment, employee development, and talent acquisition strategies effectively\");\r
+      \    pm.expect(pm.response.json().data.department.description).to.equal(\
+      \"Manages recruitment, employee development, and talent acquisition
+      strategies effectively\");\r
 
       });\r
 
@@ -369,7 +444,8 @@ scripts:
 
       pm.test(\"isActive property is true\", function () {\r
 
-      \    pm.expect(pm.response.json().data.department.isActive).to.equal(\"true\");\r
+      \    pm.expect(pm.response.json().data.department.isActive).to.equal(\"tr\
+      ue\");\r
 
       });\r
 
@@ -377,7 +453,8 @@ scripts:
 
       pm.test(\"Response message is correct\", function () {\r
 
-      \    pm.expect(pm.response.json()).to.have.property('message', \"Department created successfully\");\r
+      \    pm.expect(pm.response.json()).to.have.property('message',
+      \"Department created successfully\");\r
 
       });\r
 

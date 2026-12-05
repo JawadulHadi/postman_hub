@@ -1,16 +1,25 @@
 $kind: http-request
-description: |-
+description: >-
   ## Upload Leave Bank Data
 
-  This endpoint allows users to upload leave bank data to the server. It is a **POST** request sent to `{{baseUrl}}leavebank/upload`.
+
+  This endpoint allows users to upload leave bank data to the server. It is a
+  **POST** request sent to `{{baseUrl}}leavebank/upload`.
+
 
   ### Request Parameters
 
-  The request uses a **form-data** body type. Currently, there are no specific parameters required in the request body.
+
+  The request uses a **form-data** body type. Currently, there are no specific
+  parameters required in the request body.
+
 
   ### Expected Response
 
-  Upon a successful request, the API will respond with a JSON object containing the following structure:
+
+  Upon a successful request, the API will respond with a JSON object containing
+  the following structure:
+
 
   - **success**: A boolean indicating whether the upload was successful.
       
@@ -24,17 +33,23 @@ description: |-
               
           - **errorDetails**: An array containing details about any errors that occurred.
 
+
+
               
-  - **message**: A string that may contain additional information about the request.
+  - **message**: A string that may contain additional information about the
+  request.
       
   - **statusCode**: A numeric code representing the status of the request.
       
-  - **timestamp**: A string indicating the time at which the response was generated.
+  - **timestamp**: A string indicating the time at which the response was
+  generated.
       
 
   ### Example Response
 
+
   ``` json
+
   {
       "success": true,
       "data": {
@@ -897,7 +912,8 @@ description: |-
 
    ```
 
-  This endpoint is designed to provide feedback on the upload process, including how many items were processed and if any errors occurred.
+  This endpoint is designed to provide feedback on the upload process, including
+  how many items were processed and if any errors occurred.
 url: "{{baseUrl}}leavebank/upload"
 method: POST
 headers:
@@ -918,13 +934,17 @@ scripts:
 
       \    <style type=\"text/css\">\r
 
-      \        .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}\r
+      \        .tftable {font-size:14px;color:#333333;width:100%;border-width:
+      1px;border-color: #87ceeb;border-collapse: collapse;}\r
 
-      \        .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}\r
+      \        .tftable th
+      {font-size:18px;background-color:#87ceeb;border-width: 1px;padding:
+      8px;border-style: solid;border-color: #87ceeb;text-align:left;}\r
 
       \        .tftable tr {background-color:#ffffff;}\r
 
-      \        .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}\r
+      \        .tftable td {font-size:14px;border-width: 1px;padding:
+      8px;border-style: solid;border-color: #87ceeb;}\r
 
       \        .tftable tr:hover {background-color:#e0ffff;}\r
 
@@ -960,9 +980,11 @@ scripts:
 
       \            <td>{{response.data.summary.errors}}</td>\r
 
-      \            <td>{{#each response.data.summary.errorDetails}}<p>{{this}}</p>{{/each}}</td>\r
+      \            <td>{{#each
+      response.data.summary.errorDetails}}<p>{{this}}</p>{{/each}}</td>\r
 
-      \            <td>{{#each response.data.summary.processedUserEmails}}<p>{{this}}</p>{{/each}}</td>\r
+      \            <td>{{#each
+      response.data.summary.processedUserEmails}}<p>{{this}}</p>{{/each}}</td>\r
 
       \            <td>{{response.data.summary.createdCount}}</td>\r
 
@@ -998,7 +1020,8 @@ scripts:
 
       \r
 
-      \    pm.test(\"Response contains a success field that is a boolean\", function () {\r
+      \    pm.test(\"Response contains a success field that is a boolean\",
+      function () {\r
 
       \        const responseData = pm.response.json();\r
 
@@ -1006,7 +1029,8 @@ scripts:
 
       \        pm.expect(responseData).to.be.an('object');\r
 
-      \        pm.expect(responseData).to.have.property('success').that.is.a('boolean');\r
+      \        pm.expect(responseData).to.have.property('success').that.is.a('b\
+      oolean');\r
 
       \    });\r
 
@@ -1020,11 +1044,13 @@ scripts:
 
       \        pm.expect(responseData).to.be.an('object');\r
 
-      \        pm.expect(responseData).to.have.all.keys('success', 'data', 'message', 'statusCode');\r
+      \        pm.expect(responseData).to.have.all.keys('success', 'data',
+      'message', 'statusCode');\r
 
       \r
 
-      \        pm.expect(responseData.data).to.be.an('object').that.has.property('summary');\r
+      \        pm.expect(responseData.data).to.be.an('object').that.has.propert\
+      y('summary');\r
 
       \    });\r
 
@@ -1044,19 +1070,23 @@ scripts:
 
       \        \r
 
-      \        pm.expect(responseData).to.be.an('object').that.has.all.keys('success', 'data', 'message', 'statusCode', 'timestamp');\r
+      \        pm.expect(responseData).to.be.an('object').that.has.all.keys('su\
+      ccess', 'data', 'message', 'statusCode', 'timestamp');\r
 
       \        \r
 
       \        const summary = responseData.data.summary;\r
 
-      \        pm.expect(summary).to.be.an('object').that.includes.keys('processed', 'errors', 'errorDetails');\r
+      \        pm.expect(summary).to.be.an('object').that.includes.keys('proces\
+      sed', 'errors', 'errorDetails');\r
 
       \        \r
 
-      \        pm.expect(summary.processed).to.be.a('number').that.is.at.least(0, \"Processed should be a non-negative integer\");\r
+      \        pm.expect(summary.processed).to.be.a('number').that.is.at.least(\
+      0, \"Processed should be a non-negative integer\");\r
 
-      \        pm.expect(summary.errors).to.be.a('number').that.is.at.least(0, \"Errors should be a non-negative integer\");\r
+      \        pm.expect(summary.errors).to.be.a('number').that.is.at.least(0,
+      \"Errors should be a non-negative integer\");\r
 
       \    });\r
 

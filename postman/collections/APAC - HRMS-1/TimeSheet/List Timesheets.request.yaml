@@ -1,33 +1,54 @@
 $kind: http-request
-description: |-
+description: >-
   ## List Timesheets
 
-  Returns a paginated list of timesheets belonging to the authenticated user. Supports filtering by processing status and pagination controls. The response includes full pagination metadata: `total`, `page`, `limit`, and `pages`.
+
+  Returns a paginated list of timesheets belonging to the authenticated user.
+  Supports filtering by processing status and pagination controls. The response
+  includes full pagination metadata: `total`, `page`, `limit`, and `pages`.
+
 
   **Endpoint:** `GET {{baseUrl}}timesheets`
 
+
   ---
+
 
   ### Authentication
+
   Requires a valid Bearer token passed via the `Authorization` header.
+
   - **Header:** `Authorization: Bearer {{token}}`
 
+
   ---
+
 
   ### Query Parameters
 
+
   | Parameter | Type | Required | Default | Description |
+
   |-----------|------|----------|---------|-------------|
+
   | `page` | Integer | No | `1` | The page number to retrieve (1-based). |
+
   | `limit` | Integer | No | `20` | Number of records per page. |
-  | `processingStatus` | String | No | — | Filter by processing status. Allowed values: `PENDING`, `PROCESSING`, `COMPLETED`, `FAILED`. |
+
+  | `processingStatus` | String | No | — | Filter by processing status. Allowed
+  values: `PENDING`, `PROCESSING`, `COMPLETED`, `FAILED`. |
+
 
   ---
 
+
   ### Response
 
+
   #### ✅ 200 OK — Success
+
   ```json
+
   {
     "status": "success",
     "data": {
@@ -46,35 +67,62 @@ description: |-
       "pages": 3
     }
   }
+
   ```
 
+
   ---
+
 
   ### Pagination Fields
 
+
   | Field | Type | Description |
+
   |-------|------|-------------|
+
   | `total` | Integer | Total number of timesheet records matching the filter. |
+
   | `page` | Integer | Current page number returned. |
+
   | `limit` | Integer | Number of records per page as requested. |
-  | `pages` | Integer | Total number of pages available (`ceil(total / limit)`). |
+
+  | `pages` | Integer | Total number of pages available (`ceil(total / limit)`).
+  |
+
   | `data` | Array | Array of timesheet objects for the current page. |
 
+
   ---
+
 
   ### Error Responses
 
+
   | Status | Reason |
+
   |--------|--------|
+
   | `401 Unauthorized` | Missing or invalid Bearer token. |
-  | `400 Bad Request` | Invalid query parameter values (e.g., non-numeric `page` or `limit`). |
+
+  | `400 Bad Request` | Invalid query parameter values (e.g., non-numeric `page`
+  or `limit`). |
+
 
   ---
 
+
   ### Notes
-  - Only timesheets owned by the authenticated user are returned — no cross-user data is exposed.
-  - Use `processingStatus=COMPLETED` to retrieve only fully processed timesheets ready for download.
-  - Combine `page` and `limit` to implement client-side pagination. Use the `pages` field to determine when you've reached the last page.
+
+  - Only timesheets owned by the authenticated user are returned — no cross-user
+  data is exposed.
+
+  - Use `processingStatus=COMPLETED` to retrieve only fully processed timesheets
+  ready for download.
+
+  - Combine `page` and `limit` to implement client-side pagination. Use the
+  `pages` field to determine when you've reached the last page.
+
   - Default example uses `page=1`, `limit=20`, and `processingStatus=COMPLETED`.
 url: "{{baseUrl}}timesheets"
 method: GET
@@ -95,9 +143,11 @@ auth:
     token: "{{token}}"
 scripts:
   - type: afterResponse
-    code: |-
+    code: >-
       pm.test('status 200', () => pm.expect(pm.response.code).to.eql(200));
+
       const d = pm.response.json().data;
+
       pm.test('has pagination fields incl. pages', () => {
         ['data','total','page','limit','pages'].forEach(k => pm.expect(d).to.have.property(k));
       });

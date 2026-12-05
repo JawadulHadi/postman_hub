@@ -9,7 +9,8 @@ body:
   content:
     - type: file
       key: consultant_profile
-      src: /E:/Personal Data/Trans/Pics/120315464_680075159278212_4857735015688721003_n.jpg
+      src: /E:/Personal
+        Data/Trans/Pics/120315464_680075159278212_4857735015688721003_n.jpg
     - type: text
       key: PortFolio_Title
       value: Jawad July

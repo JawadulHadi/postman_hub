@@ -1,13 +1,18 @@
 $kind: http-request
-description: |-
+description: >-
   # Request: Add Profile Picture
+
 
   `POST {{baseUrl}}profiles/profile-picture`
 
+
   **Purpose**  
+
   Upload or set the profile picture for the currently authenticated user.
 
+
   **Headers**
+
 
   - `Authorization: Bearer {{token}}`
       
@@ -16,22 +21,36 @@ description: |-
 
   **Body (form-data)**
 
+
   | Key | Type | Required | Description |
+
   | --- | --- | --- | --- |
+
   | `file` | File | Yes | Image file to be used as avatar. |
+
   | `cropX` | Text | No | Optional crop start X coordinate. |
+
   | `cropY` | Text | No | Optional crop start Y coordinate. |
+
   | `cropWidth` | Text | No | Optional crop width. |
+
   | `cropHeight` | Text | No | Optional crop height. |
+
 
   **Sample Response (200)**
 
+
   ``` json
-  {    "message": "Profile picture uploaded successfully",    "profile": {        "id": "123",        "fullName": "John Doe",        "email": "john.doe@example.com",        "avatarUrl": "https://.../avatars/123.png"    }}
+
+  {    "message": "Profile picture uploaded successfully",    "profile":
+  {        "id": "123",        "fullName": "John Doe",        "email":
+  "john.doe@example.com",        "avatarUrl":
+  "https://.../avatars/123.png"    }}
 
    ```
 
   **Error Responses**
+
 
   - `400 Bad Request` – Invalid file or unsupported format.
       
@@ -42,29 +61,43 @@ description: |-
 
   ---
 
+
   ## Request: Remove Profile Picture
+
 
   `DELETE {{baseUrl}}profiles/profile-picture`
 
+
   **Purpose**  
-  Remove the current user’s profile picture and optionally revert to a default avatar.
+
+  Remove the current user’s profile picture and optionally revert to a default
+  avatar.
+
 
   **Headers**
+
 
   - `Authorization: Bearer {{token}}`
       
 
   **Body**  
+
   No body.
+
 
   **Sample Response (200)**
 
+
   ``` json
-  {    "message": "Profile picture removed successfully",    "profile": {        "id": "123",        "fullName": "John Doe",        "email": "john.doe@example.com",        "avatarUrl": null    }}
+
+  {    "message": "Profile picture removed successfully",    "profile":
+  {        "id": "123",        "fullName": "John Doe",        "email":
+  "john.doe@example.com",        "avatarUrl": null    }}
 
    ```
 
   **Error Responses**
+
 
   - `401 Unauthorized` – Missing/invalid auth token.
       

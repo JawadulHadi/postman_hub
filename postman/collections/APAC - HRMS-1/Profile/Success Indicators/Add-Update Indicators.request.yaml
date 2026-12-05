@@ -1,16 +1,21 @@
 $kind: http-request
 name: Add/Update Indicators
-description: |-
+description: >-
   ### Overview
+
 
   This endpoint adds or updates success indicators for a specific user profile.
 
-  - **Purpose**: Create or modify quarterly success indicators associated with a user.
+
+  - **Purpose**: Create or modify quarterly success indicators associated with a
+  user.
       
-  - **Entity**: Success indicators grouped by quarter and year for a single user.
+  - **Entity**: Success indicators grouped by quarter and year for a single
+  user.
       
 
   ### HTTP Method and Path
+
 
   - **Method**: `POST`
       
@@ -20,9 +25,14 @@ description: |-
       
       - `:userId` (string, required) – The unique identifier of the user whose success indicators are being added or updated.
 
+
+
+
+
           
 
   ### Authentication
+
 
   - **Type**: Bearer token
       
@@ -30,11 +40,17 @@ description: |-
       
       - `Authorization: Bearer {{token}}`
 
+
+
+
+
           
-  - The `{{token}}` variable should be set in the active environment before sending the request.
+  - The `{{token}}` variable should be set in the active environment before
+  sending the request.
       
 
   ### Request Body
+
 
   - **Content Type**: `application/json`
       
@@ -42,11 +58,17 @@ description: |-
       
       - `successIndicators` (array, required)
 
+
+
+
+
           
 
   Each item in `successIndicators` represents one quarter for a given year:
 
+
   ``` json
+
   {
     "successIndicators": [
       {
@@ -85,26 +107,38 @@ description: |-
 
   #### Field Details
 
+
   - `successIndicators` (array)
       
       - List of quarterly success indicator groups for the user.
+
+
+
+
 
           
   - `quarter` (number) – Quarter of the year (1–4).
       
   - `year` (number) – Calendar year of the indicators.
       
-  - `isActive` (boolean) – Indicates whether this quarter is currently active for the user.
+  - `isActive` (boolean) – Indicates whether this quarter is currently active
+  for the user.
       
   - `indicators` (array)
       
       - List of individual success indicators for the given quarter.
 
+
+
+
+
           
 
   Each item in `indicators` has:
 
-  - `key` (number) – Client/key identifier for the indicator (often used for UI ordering).
+
+  - `key` (number) – Client/key identifier for the indicator (often used for UI
+  ordering).
       
   - `id` (number) – Server‑side or logical identifier of the indicator.
       
@@ -118,23 +152,36 @@ description: |-
           
       - (Other values may be supported by the API, depending on server rules.)
 
+
+
+
+
           
-  - `isMoved` (boolean) – Indicates if the indicator has been moved to another quarter or context.
+  - `isMoved` (boolean) – Indicates if the indicator has been moved to another
+  quarter or context.
       
-  - `isTransferred` (boolean) – Indicates if the indicator has been transferred (e.g., to another owner or period).
+  - `isTransferred` (boolean) – Indicates if the indicator has been transferred
+  (e.g., to another owner or period).
       
-  - `reason` (string or null) – Optional reason for moving/transferring or for an unmet status.
+  - `reason` (string or null) – Optional reason for moving/transferring or for
+  an unmet status.
       
-  - `to` (string or null) – Optional destination (e.g., target quarter/period) when moved/transferred.
+  - `to` (string or null) – Optional destination (e.g., target quarter/period)
+  when moved/transferred.
       
-  - `from` (string or null) – Optional source (e.g., original quarter/period) when moved/transferred.
+  - `from` (string or null) – Optional source (e.g., original quarter/period)
+  when moved/transferred.
       
 
   ### Response
 
-  A successful creation/update returns HTTP **201** with the following shape (fields based on the latest response):
+
+  A successful creation/update returns HTTP **201** with the following shape
+  (fields based on the latest response):
+
 
   ``` json
+
   {
     "success": true,
     "data": [
@@ -195,6 +242,7 @@ description: |-
 
   #### Response Field Details
 
+
   - `success` (boolean) – Indicates whether the operation succeeded.
       
   - `data` (array)
@@ -209,21 +257,32 @@ description: |-
               
           - `indicators` (array of indicators with the same structure as the request, but with server‑formatted `status` values such as `In Progress` / `Unmet`).
 
+
+
+
+
               
   - `message` (string) – Human‑readable status message about the operation.
       
-  - `statusCode` (number) – Application‑level status code (e.g., `200` for success) returned in the body.
+  - `statusCode` (number) – Application‑level status code (e.g., `200` for
+  success) returned in the body.
       
-  - `timestamp` (string, ISO 8601) – Server timestamp when the operation was processed.
+  - `timestamp` (string, ISO 8601) – Server timestamp when the operation was
+  processed.
       
 
   ### Notes
 
-  - Status values may be sent in uppercase (e.g., `IN_PROGRESS`, `UNMET`) and returned with formatting (e.g., `In Progress`, `Unmet`).
+
+  - Status values may be sent in uppercase (e.g., `IN_PROGRESS`, `UNMET`) and
+  returned with formatting (e.g., `In Progress`, `Unmet`).
       
-  - Ensure the `:userId` in the path matches the user whose indicators you want to add or update.
+  - Ensure the `:userId` in the path matches the user whose indicators you want
+  to add or update.
       
-  - Only the request description (this documentation panel) is intended to be modified; other settings (URL, method, headers, body, tests, and examples) should remain unchanged.
+  - Only the request description (this documentation panel) is intended to be
+  modified; other settings (URL, method, headers, body, tests, and examples)
+  should remain unchanged.
 url: "{{baseUrl}}profiles/indicators/:userId"
 method: POST
 pathVariables:
@@ -250,7 +309,8 @@ body:
 
     \               \"id\": 1,\r
 
-    \               \"content\": \"Define and document overall architecture roadmap for the year\",\r
+    \               \"content\": \"Define and document overall architecture
+    roadmap for the year\",\r
 
     \               \"status\": \"IN_PROGRESS\",\r
 
@@ -288,7 +348,8 @@ body:
 
     \               \"id\": 1,\r
 
-    \               \"content\": \"Implement core microservices and baseline CI/CD pipeline\",\r
+    \               \"content\": \"Implement core microservices and baseline
+    CI/CD pipeline\",\r
 
     \               \"status\": \"IN_PROGRESS\",\r
 
@@ -310,7 +371,8 @@ body:
 
     \               \"id\": 2,\r
 
-    \               \"content\": \"Introduce observability (logging, metrics, tracing) for core flows\",\r
+    \               \"content\": \"Introduce observability (logging, metrics,
+    tracing) for core flows\",\r
 
     \               \"status\": \"IN_PROGRESS\",\r
 
@@ -346,7 +408,8 @@ body:
 
     \               \"id\": 1,\r
 
-    \               \"content\": \"Scale services for performance and reliability (load tests, SLOs)\",\r
+    \               \"content\": \"Scale services for performance and
+    reliability (load tests, SLOs)\",\r
 
     \               \"status\": \"IN_PROGRESS\",\r
 
@@ -368,7 +431,8 @@ body:
 
     \               \"id\": 2,\r
 
-    \               \"content\": \"Improve developer experience (tooling, templates, documentation)\",\r
+    \               \"content\": \"Improve developer experience (tooling,
+    templates, documentation)\",\r
 
     \               \"status\": \"IN_PROGRESS\",\r
 
@@ -404,7 +468,8 @@ body:
 
     \               \"id\": 1,\r
 
-    \               \"content\": \"Stabilize platform, address tech debt and harden security posture\",\r
+    \               \"content\": \"Stabilize platform, address tech debt and
+    harden security posture\",\r
 
     \               \"status\": \"IN_PROGRESS\",\r
 
@@ -426,7 +491,8 @@ body:
 
     \               \"id\": 2,\r
 
-    \               \"content\": \"Plan next-year roadmap based on usage metrics and stakeholder feedback\",\r
+    \               \"content\": \"Plan next-year roadmap based on usage metrics
+    and stakeholder feedback\",\r
 
     \               \"status\": \"IN_PROGRESS\",\r
 

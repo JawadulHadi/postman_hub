@@ -90,13 +90,16 @@ auth:
     token: "{{token}}"
 scripts:
   - type: afterResponse
-    code: |-
+    code: >-
       // Get All Candidates
+
       pm.test("Status code is 200", function () {
           pm.expect(pm.response.code).to.eql(200);
       });
 
+
       var jsonData = pm.response.json();
+
       pm.test("Response is array or has candidates field", function () {
           pm.expect(Array.isArray(jsonData) || jsonData.hasOwnProperty('candidates')).to.be.true;
       });

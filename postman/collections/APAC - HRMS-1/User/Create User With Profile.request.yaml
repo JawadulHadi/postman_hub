@@ -47,17 +47,21 @@ auth:
     token: "{{token}}"
 scripts:
   - type: afterResponse
-    code: |-
+    code: >-
       // Create User With Profile - Request-level Tests
 
-      pm.test("Response status is successful (201 Created or 200 OK)", function () {
+
+      pm.test("Response status is successful (201 Created or 200 OK)", function
+      () {
           pm.expect(pm.response.code).to.be.oneOf([200, 201]);
       });
+
 
       pm.test("Content-Type is application/json", function () {
           pm.response.to.have.header("Content-Type");
           pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
       });
+
 
       pm.test("Response has valid structure", function () {
           const jsonData = pm.response.json();
@@ -68,7 +72,9 @@ scripts:
           pm.expect(jsonData).to.have.property("statusCode");
       });
 
+
       // JSON Schema validation for create user response
+
       const createUserResponseSchema = {
           type: "object",
           required: ["success", "data", "message", "statusCode"],
@@ -97,12 +103,15 @@ scripts:
           }
       };
 
+
       pm.test("Response matches JSON schema", function () {
           const jsonData = pm.response.json();
           pm.expect(tv4.validate(jsonData, createUserResponseSchema)).to.be.true;
       });
 
+
       // Extract and store the created user ID for subsequent requests
+
       pm.test("Extract and store created user ID", function () {
           const jsonData = pm.response.json();
           if (jsonData.data && jsonData.data.user && jsonData.data.user._id) {
@@ -115,6 +124,7 @@ scripts:
               pm.expect(jsonData.data._id).to.be.a("string");
           }
       });
+
 
       pm.test("Created user has required fields", function () {
           const jsonData = pm.response.json();

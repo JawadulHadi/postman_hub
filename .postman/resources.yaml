@@ -8,16 +8,24 @@ cloudResources:
     ../postman/collections/Iagility: 31569104-5429a37c-7e5d-4def-861d-1ee10ed17b18
     ../postman/collections/Talentnix - ATS: 31569104-240c3b57-a179-4ad0-b572-a6083fe9af01
     ../postman/collections/AgileBrains-1: 31569104-50b08364-b687-48a4-a1b7-78ea6717eac5
-    ../postman/collections/APAC - HRMS-1: 31569104-75f2a5ff-2475-4d62-9a72-18790a35168c
+    ../postman/collections/APAC - HRMS-1: 31569104-dde69ebf-6d8b-4bc5-9d96-eaac568fb168
   environments:
-    ../postman/environments/APAC-HRMS-3200.environment.yaml: 31569104-bc6a406a-1014-44b1-927e-62d28835a162
-    ../postman/environments/APAC-HRMS-DEV.environment.yaml: 31569104-50e15ff3-4998-422e-84b9-2670acd31851
+    ../postman/environments/APAC-HRMS-3200.environment.yaml: 31569104-3586405e-6a50-4541-8d47-c46ae30f227b
+    ../postman/environments/APAC-HRMS-DEV.environment.yaml: 31569104-121ade24-44b7-4bea-a021-388ce5ea2863
     ../postman/environments/TalentNix-ATS-3030.environment.yaml: 31569104-60c111b0-3a98-4b08-a9f7-b79fead03f52
     ../postman/environments/TalentNix-ATS-4410.environment.yaml: 31569104-9bbc75c3-0ffa-401b-92b8-9ff356c71814
     ../postman/environments/TalentNix-ATS-Dev.environment.yaml: 31569104-cc655b61-4124-4eab-ab09-dff61957fc70
     ../postman/environments/TalentNix-ATS-Prod.environment.yaml: 31569104-d5c9dd6d-5cc9-46a3-a14d-9abec212f8dc
   specs:
     ../index.yaml: cf2a5c66-728a-488a-892b-471a1b22538e
+  flows:
+    ../postman/flows/New flow.flow: 69db568289cb1aef8f251dd0
+    ../postman/flows/Flow from ATS - API Collection collection.flow: 69db9ff653a04932e2933032
+    ../postman/flows/Flow from ATS - API Collection collection (1).flow: 69dba22a9c887c143986d79b
+  documents:
+    ../postman/documents/New Document.md: bf378d07-8b31-46db-a23a-55f87b0dca7b
+  globals:
+    ../postman/globals/workspace.globals.yaml: 893972c5-8cea-4495-8c28-e1ba2ffb297b
 
 localResources:
   specs:

@@ -1,5 +1,6 @@
 $kind: http-request
-url: "{{baseUrl}}documents/gcs-to-base64/https%3A%2F%2Fstorage.googleapis.com%2Fiagility-apac%2Fdoc_fd793958-2763-4407-9f88-3501070bace2.png/iagility-apac"
+url: "{{baseUrl}}documents/gcs-to-base64/https%3A%2F%2Fstorage.googleapis.com%2\
+  Fiagility-apac%2Fdoc_fd793958-2763-4407-9f88-3501070bace2.png/iagility-apac"
 method: GET
 headers:
   Authorization: Bearer YOUR_TOKEN

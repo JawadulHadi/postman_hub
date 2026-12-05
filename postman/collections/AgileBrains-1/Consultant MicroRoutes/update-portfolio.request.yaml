@@ -9,7 +9,8 @@ body:
       value: 62fe322ce93b3e003316d48a
     - type: file
       key: Portfolio_File_URL
-      src: /E:/Personal Data/Trans/Pics/120315464_680075159278212_4857735015688721003_n.jpg
+      src: /E:/Personal
+        Data/Trans/Pics/120315464_680075159278212_4857735015688721003_n.jpg
     - type: text
       key: Portfolio_Title
       value: xxxxxxxxx

@@ -1,9 +1,13 @@
 $kind: http-request
-description: |-
+description: >-
   # Health Check
 
+
   This endpoint exposes a lightweight health check for the APAC service.  
-  It is a read-only GET endpoint primarily intended for uptime monitoring, load balancers, and observability tools.
+
+  It is a read-only GET endpoint primarily intended for uptime monitoring, load
+  balancers, and observability tools.
+
 
   - **Method:** `GET`
       
@@ -14,9 +18,11 @@ description: |-
 
   ## Use Cases
 
+
   - Check if the service is up and responding.
       
-  - Verify deployment status in different environments (`development`, `staging`, `production`, etc.).
+  - Verify deployment status in different environments (`development`,
+  `staging`, `production`, etc.).
       
   - Integrate with monitoring/alerting systems.
       
@@ -25,18 +31,24 @@ description: |-
 
   ## Request Details
 
+
   - **Path:** `/health`
       
   - **Query params:** None
       
-  - **Headers:** None required by default (unless your environment adds auth/security layers).
+  - **Headers:** None required by default (unless your environment adds
+  auth/security layers).
       
 
   ## Example Response
 
-  On success, the endpoint returns HTTP **200 OK** with a JSON body in the following shape:
+
+  On success, the endpoint returns HTTP **200 OK** with a JSON body in the
+  following shape:
+
 
   ``` json
+
 
   {
     "success": true,
@@ -55,9 +67,11 @@ url: "{{baseUrl}}health"
 method: GET
 scripts:
   - type: afterResponse
-    code: |-
+    code: >-
       // Visualization Script
+
       var template = `
+
       <div>
         <h3>Health Check Uptime</h3>
         <p><strong>Environment:</strong> {{response.environmentLabel}}</p>
@@ -100,6 +114,7 @@ scripts:
         </script>
       </div>`;
 
+
       function constructVisualizerPayload() {
           var body;
           try {
@@ -122,6 +137,7 @@ scripts:
               }
           };
       }
+
 
       pm.visualizer.set(template, constructVisualizerPayload());
     language: text/javascript

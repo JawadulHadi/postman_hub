@@ -20,12 +20,40 @@ description: |-
 
   Requests target both local development servers (via `{{Server 1}}` variable) and the live `devserver.iagility.com` endpoint.
 variables:
-  Server 1: http://35.190.41.205
-  Server 2: localhost:3080/api
-  id: ""
-  ids: ""
-  email: ""
-  emails: ""
+  - key: Server 1
+    value: http://35.190.41.205
+    secret: false
+  - key: Server 2
+    value: localhost:3080/api
+    secret: false
+  - key: id
+    value: ""
+    secret: false
+  - key: ids
+    value: ""
+    secret: false
+  - key: email
+    value: ""
+    secret: false
+  - key: emails
+    value: ""
+    secret: false
+  - key: auth_secret_05o4
+    secret: true
+  - key: auth_secret_0g4b
+    secret: true
+  - key: auth_secret_15a9
+    secret: true
+  - key: auth_secret_1cwv
+    secret: true
+  - key: json_web_token_165y
+    secret: true
+  - key: json_web_token_0v9d
+    secret: true
+  - key: json_web_token_06b4
+    secret: true
+  - key: json_web_token_19za
+    secret: true
 auth:
   - id: d57429f4-2580-4a5d-bbd0-7a9277b919dc
     type: bearer
