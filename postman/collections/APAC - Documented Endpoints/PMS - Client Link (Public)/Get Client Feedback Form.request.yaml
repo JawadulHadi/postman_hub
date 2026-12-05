@@ -1,0 +1,8 @@
+$kind: http-request
+name: 'Get Client Feedback Form'
+description: 'The form as the client sees it. No auth.'
+url: '{{baseUrl}}pms-public/feedback/{{publicToken}}'
+method: GET
+auth:
+  type: noauth
+order: 1000

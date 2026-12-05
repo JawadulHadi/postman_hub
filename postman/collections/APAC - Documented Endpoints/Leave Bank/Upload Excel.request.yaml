@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'Upload Excel'
+description: 'Upload and process Excel file. Requires CAN_MANAGE_LEAVE_BANK.'
+url: '{{baseUrl}}leavebank/upload'
+method: POST
+body:
+  type: formdata
+  content:
+    - key: file
+      type: file
+      src: ''
+order: 2000

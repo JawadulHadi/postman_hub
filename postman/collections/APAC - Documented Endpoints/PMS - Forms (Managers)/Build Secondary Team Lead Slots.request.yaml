@@ -1,0 +1,10 @@
+$kind: http-request
+name: 'Build Secondary Team Lead Slots'
+description: 'Build every secondary Team Lead slot.'
+url: '{{baseUrl}}pms/cycles/{{year}}/members/{{memberId}}/assessments/secondary-team-leads/build'
+method: PUT
+body:
+  type: json
+  content: |-
+    {}
+order: 4000

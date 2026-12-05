@@ -1,0 +1,10 @@
+$kind: http-request
+name: 'Handle Employee Notifications'
+description: 'Handle employee notifications. Requires CAN_MANAGE_LEAVE_BANK.'
+url: '{{baseUrl}}leavebank/emails/{{employeeId}}'
+method: POST
+body:
+  type: json
+  content: |-
+    {}
+order: 5000

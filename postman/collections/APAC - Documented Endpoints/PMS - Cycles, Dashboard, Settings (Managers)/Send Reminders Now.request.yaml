@@ -1,0 +1,6 @@
+$kind: http-request
+name: 'Send Reminders Now'
+description: 'Send Team Lead and Client reminders now.'
+url: '{{baseUrl}}pms/cycles/{{year}}/reminders/send'
+method: POST
+order: 4000

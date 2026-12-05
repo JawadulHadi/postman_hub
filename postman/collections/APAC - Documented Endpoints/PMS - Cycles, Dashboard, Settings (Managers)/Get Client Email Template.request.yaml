@@ -1,0 +1,6 @@
+$kind: http-request
+name: 'Get Client Email Template'
+description: 'Read HR''s client email template.'
+url: '{{baseUrl}}pms/settings/client-email-template'
+method: GET
+order: 9000

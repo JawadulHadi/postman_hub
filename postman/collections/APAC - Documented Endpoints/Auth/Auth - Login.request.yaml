@@ -1,0 +1,22 @@
+$kind: http-request
+name: 'Auth - Login'
+description: 'Login. Saves the token.'
+url: '{{baseUrl}}auth/login'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "username": "{{username}}",
+      "password": "{{password}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const j = pm.response.json();
+      const t = (j.data && (j.data.accessToken || j.data.token)) || j.accessToken || j.token;
+      if (t) pm.environment.set('token', t);
+order: 1000

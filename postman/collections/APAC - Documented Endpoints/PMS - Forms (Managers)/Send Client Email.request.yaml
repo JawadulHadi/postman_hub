@@ -1,0 +1,6 @@
+$kind: http-request
+name: 'Send Client Email'
+description: 'Send the client email with HR''s template.'
+url: '{{baseUrl}}pms/cycles/{{year}}/members/{{memberId}}/assessments/{{formType}}/send-email'
+method: POST
+order: 5000

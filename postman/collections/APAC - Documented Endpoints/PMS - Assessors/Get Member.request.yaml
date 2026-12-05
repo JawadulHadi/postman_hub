@@ -1,0 +1,6 @@
+$kind: http-request
+name: 'Get Member'
+description: 'One employee: forms, canSubmit per form.'
+url: '{{baseUrl}}pms/cycles/{{year}}/members/{{memberId}}'
+method: GET
+order: 3000

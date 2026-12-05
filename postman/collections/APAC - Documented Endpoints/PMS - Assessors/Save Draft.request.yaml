@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'Save Draft'
+description: 'Save a draft (can_take_pms_action).'
+url: '{{baseUrl}}pms/cycles/{{year}}/members/{{memberId}}/assessments/{{formType}}/draft'
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "items": []
+    }
+order: 7000

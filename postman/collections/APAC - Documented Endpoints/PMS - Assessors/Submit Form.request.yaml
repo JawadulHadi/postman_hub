@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'Submit Form'
+description: 'Evaluate the form (can_take_pms_action).'
+url: '{{baseUrl}}pms/cycles/{{year}}/members/{{memberId}}/assessments/{{formType}}/submit'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "items": []
+    }
+order: 8000

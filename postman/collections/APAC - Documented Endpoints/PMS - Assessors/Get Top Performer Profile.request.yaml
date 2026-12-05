@@ -1,0 +1,6 @@
+$kind: http-request
+name: 'Get Top Performer Profile'
+description: 'A top performer''s profile card.'
+url: '{{baseUrl}}pms/cycles/{{year}}/top-performers/{{memberId}}'
+method: GET
+order: 6000

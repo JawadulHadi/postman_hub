@@ -1,0 +1,13 @@
+$kind: http-request
+name: 'Build All Client Slots'
+description: 'Build every client slot (up to clientsCount).'
+url: '{{baseUrl}}pms/cycles/{{year}}/members/{{memberId}}/assessments/clients/build'
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "kpis": [],
+      "clients": []
+    }
+order: 3000

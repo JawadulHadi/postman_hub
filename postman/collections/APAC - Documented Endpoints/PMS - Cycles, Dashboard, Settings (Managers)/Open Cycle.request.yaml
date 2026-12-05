@@ -1,0 +1,13 @@
+$kind: http-request
+name: 'Open Cycle'
+description: 'Open a cycle.'
+url: '{{baseUrl}}pms/cycles'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "year": 2026,
+      "name": "2026 APAC Performance"
+    }
+order: 1000

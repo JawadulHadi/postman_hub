@@ -1,0 +1,14 @@
+$kind: http-request
+name: 'Build or Edit Team Lead / Client Form'
+description: 'kpis; for client also clientName, clientEmail.'
+url: '{{baseUrl}}pms/cycles/{{year}}/members/{{memberId}}/assessments/{{formType}}/form'
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "kpis": [],
+      "clientName": "",
+      "clientEmail": ""
+    }
+order: 2000

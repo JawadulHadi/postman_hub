@@ -1,0 +1,20 @@
+$kind: http-request
+name: 'Get Performers'
+description: 'All eligible employees ranked.'
+url: '{{baseUrl}}pms/cycles/{{year}}/performers?page=1&limit=20'
+method: GET
+queryParams:
+  - key: tier
+    value: ''
+    disabled: true
+  - key: search
+    value: ''
+    disabled: true
+  - key: sort
+    value: ''
+    disabled: true
+  - key: page
+    value: '1'
+  - key: limit
+    value: '20'
+order: 7000

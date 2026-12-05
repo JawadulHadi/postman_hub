@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'Set Cycle Reminders'
+description: 'Set up to two reminder dates; [] turns them off.'
+url: '{{baseUrl}}pms/cycles/{{year}}/reminders'
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "reminders": []
+    }
+order: 3000

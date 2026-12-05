@@ -1,0 +1,13 @@
+$kind: http-request
+name: 'Get Cycle Dashboard'
+description: 'KPIs, distributions, top performers, service mix.'
+url: '{{baseUrl}}pms/cycles/{{year}}/dashboard'
+method: GET
+queryParams:
+  - key: tier
+    value: ''
+    disabled: true
+  - key: sort
+    value: ''
+    disabled: true
+order: 6000

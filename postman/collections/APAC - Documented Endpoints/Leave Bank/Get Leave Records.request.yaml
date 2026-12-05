@@ -1,0 +1,13 @@
+$kind: http-request
+name: 'Get Leave Records'
+description: 'Fetch leave records with filters. All users.'
+url: '{{baseUrl}}leavebank?month={{month}}&year={{year}}&employeeId={{employeeId}}'
+method: GET
+queryParams:
+  - key: month
+    value: '{{month}}'
+  - key: year
+    value: '{{year}}'
+  - key: employeeId
+    value: '{{employeeId}}'
+order: 1000

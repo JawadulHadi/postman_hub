@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'Update Cycle'
+description: 'Close, reopen or change dates.'
+url: '{{baseUrl}}pms/cycles/{{year}}'
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "status": "closed"
+    }
+order: 2000

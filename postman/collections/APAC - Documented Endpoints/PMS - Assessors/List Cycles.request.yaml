@@ -1,0 +1,6 @@
+$kind: http-request
+name: 'List Cycles'
+description: 'Cycles with headline numbers.'
+url: '{{baseUrl}}pms/cycles'
+method: GET
+order: 2000

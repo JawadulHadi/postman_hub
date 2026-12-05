@@ -1,0 +1,10 @@
+$kind: http-request
+name: 'Send Bulk Emails'
+description: 'Send bulk emails. Requires CAN_MANAGE_LEAVE_BANK.'
+url: '{{baseUrl}}leavebank/emails/bulk'
+method: POST
+body:
+  type: json
+  content: |-
+    {}
+order: 3000

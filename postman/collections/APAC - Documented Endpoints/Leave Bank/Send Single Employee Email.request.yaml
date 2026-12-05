@@ -1,0 +1,10 @@
+$kind: http-request
+name: 'Send Single Employee Email'
+description: 'Send single employee email. Requires CAN_MANAGE_LEAVE_BANK.'
+url: '{{baseUrl}}leavebank/emails/single/{{employeeId}}'
+method: POST
+body:
+  type: json
+  content: |-
+    {}
+order: 4000

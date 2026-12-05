@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'Get My Assessments'
+description: 'The caller''s queue across open cycles.'
+url: '{{baseUrl}}pms/my-assessments?year={{year}}'
+method: GET
+queryParams:
+  - key: status
+    value: ''
+    disabled: true
+  - key: year
+    value: '{{year}}'
+order: 5000

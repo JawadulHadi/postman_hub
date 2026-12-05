@@ -1,0 +1,15 @@
+$kind: http-request
+name: 'Submit Client Feedback'
+description: 'Submit ratings and remarks. No auth.'
+url: '{{baseUrl}}pms-public/feedback/{{publicToken}}'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "items": [],
+      "remarks": ""
+    }
+auth:
+  type: noauth
+order: 2000

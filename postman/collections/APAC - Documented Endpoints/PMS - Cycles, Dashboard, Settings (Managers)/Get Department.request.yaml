@@ -1,0 +1,20 @@
+$kind: http-request
+name: 'Get Department'
+description: 'Team lead and members with each form status.'
+url: '{{baseUrl}}pms/cycles/{{year}}/departments/{{departmentId}}?page=1&limit=20'
+method: GET
+queryParams:
+  - key: search
+    value: ''
+    disabled: true
+  - key: tier
+    value: ''
+    disabled: true
+  - key: progress
+    value: ''
+    disabled: true
+  - key: page
+    value: '1'
+  - key: limit
+    value: '20'
+order: 8000

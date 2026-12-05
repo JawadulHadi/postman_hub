@@ -1,0 +1,10 @@
+$kind: http-request
+name: 'Assign HR or L&D Form'
+description: 'Assign the HR or L&D form (optional assessorId).'
+url: '{{baseUrl}}pms/cycles/{{year}}/members/{{memberId}}/assessments/{{formType}}/assign'
+method: POST
+body:
+  type: json
+  content: |-
+    {}
+order: 1000

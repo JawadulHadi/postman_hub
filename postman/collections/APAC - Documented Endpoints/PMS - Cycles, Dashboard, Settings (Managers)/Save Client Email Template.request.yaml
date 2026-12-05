@@ -1,0 +1,13 @@
+$kind: http-request
+name: 'Save Client Email Template'
+description: 'Save HR''s client email template.'
+url: '{{baseUrl}}pms/settings/client-email-template'
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "subject": "",
+      "body": ""
+    }
+order: 10000

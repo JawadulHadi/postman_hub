@@ -1,0 +1,6 @@
+$kind: http-request
+name: 'Delete All Records'
+description: 'Delete all leave bank records. Requires CAN_MANAGE_LEAVE_BANK.'
+url: '{{baseUrl}}leavebank/all'
+method: DELETE
+order: 6000
